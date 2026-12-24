@@ -1,0 +1,87 @@
+op0: ExternKernelSchedulerNode(ExternKernelOut)
+op0.writes = [StarDep(name='buf0', mode=None)]
+op0.unmet_dependencies = []
+op0.met_dependencies = [StarDep(name='tangents_1', mode=None), StarDep(name='view_1', mode=None)]
+op0.outputs = [
+    buf0: ExternKernelOut
+    buf0.layout = FixedLayout('cuda:0', torch.bfloat16, size=[64, 108], stride=[108, 1])
+    buf0.users = [NodeUser(node=SchedulerNode(name='op1'), can_inplace=True, is_weak=False)]
+]
+op0.node.kernel = extern_kernels.mm
+
+
+op1: SchedulerNode(ComputedBuffer)
+op1.writes = [MemoryDep('buf1', c0, {c0: 6912})]
+op1.unmet_dependencies = [MemoryDep('buf0', c0, {c0: 6912})]
+op1.met_dependencies = []
+op1.outputs = [
+    buf1: ComputedBuffer
+    buf1.layout = FixedLayout('cuda:0', torch.float32, size=[64, 108], stride=[108, 1])
+    buf1.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op1.group.device = cuda:0
+op1.group.iteration = (6912, 1)
+op1.sizes = ((6912,), ())
+buf0_layout = FixedLayout('cuda:0', torch.bfloat16, size=[64, 108], stride=[108, 1])
+buf1_layout = FixedLayout('cuda:0', torch.float32, size=[64, 108], stride=[108, 1])
+class op1_loop_body:
+    var_ranges = {p0: 6912}
+    index0 = p0
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('buf0', get_index)
+        to_dtype = ops.to_dtype(load, torch.float32, src_dtype = torch.bfloat16)
+        get_index_1 = self.get_index('index0')
+        store = ops.store('buf1', get_index_1, to_dtype, None)
+        return store
+
+
+op2: SchedulerNode(ComputedBuffer)
+op2.writes = [MemoryDep('buf2', c0, {c0: 9437184})]
+op2.unmet_dependencies = []
+op2.met_dependencies = 
+    [   MemoryDep('tangents_1', c0 + 18874368, {c0: 9437184}),
+        MemoryDep('tangents_1', c0 + 28311552, {c0: 9437184}),
+        MemoryDep('tangents_1', c0 + 9437184, {c0: 9437184}),
+        MemoryDep('tangents_1', c0, {c0: 9437184})]
+op2.outputs = [
+    buf2: ComputedBuffer
+    buf2.layout = FixedLayout('cuda:0', torch.bfloat16, size=[1, 1, 384, 384, 64], stride=[9437184, 1, 24576, 64, 1])
+    buf2.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op2.group.device = cuda:0
+op2.group.iteration = (9437184, 1)
+op2.sizes = ((9437184,), ())
+tangents_1_layout = FixedLayout('cuda:0', torch.bfloat16, size=[4, 384, 384, 64], stride=[9437184, 24576, 64, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.bfloat16, size=[4, 384, 384, 64], stride=[9437184, 24576, 64, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.bfloat16, size=[4, 384, 384, 64], stride=[9437184, 24576, 64, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.bfloat16, size=[4, 384, 384, 64], stride=[9437184, 24576, 64, 1])
+buf2_layout = FixedLayout('cuda:0', torch.bfloat16, size=[1, 1, 384, 384, 64], stride=[9437184, 1, 24576, 64, 1])
+class op2_loop_body:
+    var_ranges = {p0: 9437184}
+    index0 = p0
+    index1 = p0 + 9437184
+    index2 = p0 + 18874368
+    index3 = p0 + 28311552
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('tangents_1', get_index)
+        to_dtype = ops.to_dtype(load, torch.float32, src_dtype = torch.bfloat16)
+        get_index_1 = self.get_index('index1')
+        load_1 = ops.load('tangents_1', get_index_1)
+        to_dtype_1 = ops.to_dtype(load_1, torch.float32, src_dtype = torch.bfloat16)
+        add = ops.add(to_dtype, to_dtype_1)
+        get_index_2 = self.get_index('index2')
+        load_2 = ops.load('tangents_1', get_index_2)
+        to_dtype_2 = ops.to_dtype(load_2, torch.float32, src_dtype = torch.bfloat16)
+        add_1 = ops.add(add, to_dtype_2)
+        get_index_3 = self.get_index('index3')
+        load_3 = ops.load('tangents_1', get_index_3)
+        to_dtype_3 = ops.to_dtype(load_3, torch.float32, src_dtype = torch.bfloat16)
+        add_2 = ops.add(add_1, to_dtype_3)
+        to_dtype_4 = ops.to_dtype(add_2, torch.bfloat16, src_dtype = torch.float32)
+        get_index_4 = self.get_index('index0')
+        store = ops.store('buf2', get_index_4, to_dtype_4, None)
+        return store
+
+

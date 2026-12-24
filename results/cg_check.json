@@ -1,0 +1,104 @@
+{
+ "mode": "eager",
+ "noise_floor": {
+  "loss_a": 7.77074670791626,
+  "loss_b": 7.77074670791626,
+  "global_rel": 0.0012653851881623268,
+  "worst": [
+   [
+    "input_embedder.atom_feats_to_pooled_token.proj.0.weight",
+    0.08503122627735138
+   ],
+   [
+    "input_embedder.atom_transformer.layers.1.2.fn.attn.to_q.bias",
+    0.024284623563289642
+   ],
+   [
+    "input_embedder.atom_transformer.layers.2.2.fn.to_attn_bias.0.linear_weight",
+    0.022190770134329796
+   ],
+   [
+    "input_embedder.atom_transformer.layers.2.2.fn.attn.to_q.bias",
+    0.0205850750207901
+   ],
+   [
+    "input_embedder.atom_transformer.layers.0.2.adaptive_norm.to_gamma.0.weight",
+    0.02040236070752144
+   ]
+  ],
+  "missing": []
+ },
+ "capture_step": {
+  "loss_a": 7.77074670791626,
+  "loss_b": 7.77074670791626,
+  "global_rel": 0.0012829984771087766,
+  "worst": [
+   [
+    "input_embedder.atom_feats_to_pooled_token.proj.0.weight",
+    0.08552545309066772
+   ],
+   [
+    "input_embedder.atom_transformer.layers.1.2.fn.attn.to_q.bias",
+    0.021553128957748413
+   ],
+   [
+    "input_embedder.atom_transformer.layers.2.2.fn.attn.to_q.bias",
+    0.021473506465554237
+   ],
+   [
+    "input_embedder.atom_transformer.layers.2.2.fn.to_attn_bias.0.linear_weight",
+    0.0205155648291111
+   ],
+   [
+    "input_embedder.atom_transformer.layers.1.2.fn.to_attn_bias.0.linear_weight",
+    0.017785068601369858
+   ]
+  ],
+  "missing": []
+ },
+ "replay_step": {
+  "loss_a": 7.77074670791626,
+  "loss_b": 7.77074670791626,
+  "global_rel": 0.0012240083888173103,
+  "worst": [
+   [
+    "input_embedder.atom_feats_to_pooled_token.proj.0.weight",
+    0.08011667430400848
+   ],
+   [
+    "input_embedder.atom_transformer.layers.1.2.fn.attn.to_q.bias",
+    0.023754572495818138
+   ],
+   [
+    "input_embedder.atom_transformer.layers.2.2.fn.to_attn_bias.0.linear_weight",
+    0.0211839247494936
+   ],
+   [
+    "input_embedder.atom_transformer.layers.2.2.fn.attn.to_q.bias",
+    0.020099438726902008
+   ],
+   [
+    "input_embedder.atom_transformer.layers.1.2.fn.to_attn_bias.0.linear_weight",
+    0.018906528130173683
+   ]
+  ],
+  "missing": []
+ },
+ "stats": {
+  "escape_guards": 6,
+  "ckpt_calls:template": 16,
+  "input_copies": 334,
+  "shared_buf_MiB": 1036,
+  "captured_units": 186,
+  "capture_ms": 7698,
+  "F_replays": 2088,
+  "save_copies": 2474,
+  "escape_clones": 102,
+  "ckpt_calls:msa": 128,
+  "ckpt_calls:diffusion": 1560,
+  "bwd_input_copies": 4940,
+  "B_replays": 1692,
+  "grad_in_clones": 4144
+ },
+ "log": []
+}

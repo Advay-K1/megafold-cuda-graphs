@@ -1,0 +1,1 @@
+{"preToPost": {"atompair_feats": ["add"]}, "postToPre": {"add": ["atompair_feats"]}, "cppCodeToPost": {"triton_poi_fused_add_0:1": ["add"]}, "postToCppCode": {"add": ["triton_poi_fused_add_0:1"]}}

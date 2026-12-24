@@ -1,0 +1,189 @@
+name, driver_version, memory.total [MiB], clocks.max.sm [MHz]
+NVIDIA GH200 120GB, 595.112.13, 97871 MiB, 1980 MHz
+NVIDIA Nsight Systems version 2025.3.1.90-253135822126v0
+=================== selftest (17:16:37) ===================
+selftest exit=0
+[PASS] eager vs eager (noise floor): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.08e-03 param=5.95e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] pairformer k=1 step1 (capture): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.50e-03 param=6.26e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] pairformer k=1 step2 (replay): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=3.76e-03 param=5.73e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] pairformer k=1 step3 (replay): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.50e-03 param=6.33e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] pairformer k=2 step1 (capture): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.50e-03 param=6.24e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] pairformer k=2 step2 (replay): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=3.76e-03 param=5.74e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] pairformer k=2 step3 (replay): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.50e-03 param=6.29e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] ckpt-interceptor (sublayer) step1: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.51e-03 param=6.32e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] ckpt-interceptor (sublayer) step2: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=2.82e-03 param=5.02e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] multi-call x3 pairformer k=1 step1: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=1.99e-03 param=3.41e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] multi-call x3 pairformer k=1 step2: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=2.24e-03 param=3.63e-03 worst_param=layers.0.0.tri_attn_ending.fn.attn.to_q.weight missing=0
+[PASS] multi-call x3 pairformer k=2 step1: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=1.99e-03 param=3.42e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] multi-call x3 pairformer k=2 step2: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=1.78e-03 param=3.30e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] multi-call x3 ckpt-interceptor step1: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=1.91e-03 param=3.37e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] multi-call x3 ckpt-interceptor step2: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=2.04e-03 param=3.40e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] dropout: recompute (B graph) == forward (F graph) output, max|diff|=0.000e+00 over 8 tensors
+[PASS] dropout: recompute (B graph) == forward (F graph) output, max|diff|=0.000e+00 over 8 tensors
+[PASS] dropout masks change between steps: rel diff of outputs=1.805e-02
+SELFTEST PASSED
+=================== cg-check (17:17:28) ===================
+cg-check exit=0
+[check] eager vs eager: loss 7.770747 vs 7.770747 (rel 0.00e+00); global grad rel diff 1.27e-03; params compared 3798, mismatched-presence 0; worst: input_embedder.atom_feats_to_pooled_token.proj.0.weight=8.5e-02, input_embedder.atom_transformer.layers.1.2.fn.attn.to_q.bias=2.4e-02, input_embedder.atom_transformer.layers.2.2.fn.to_attn_bias.0.linear_weight=2.2e-02, input_embedder.atom_transformer.layers.2.2.fn.attn.to_q.bias=2.1e-02, input_embedder.atom_transformer.layers.0.2.adaptive_norm.to_gamma.0.weight=2.0e-02
+[check] eager vs eager+CG (capture step): loss 7.770747 vs 7.770747 (rel 0.00e+00); global grad rel diff 1.28e-03; params compared 3798, mismatched-presence 0; worst: input_embedder.atom_feats_to_pooled_token.proj.0.weight=8.6e-02, input_embedder.atom_transformer.layers.1.2.fn.attn.to_q.bias=2.2e-02, input_embedder.atom_transformer.layers.2.2.fn.attn.to_q.bias=2.1e-02, input_embedder.atom_transformer.layers.2.2.fn.to_attn_bias.0.linear_weight=2.1e-02, input_embedder.atom_transformer.layers.1.2.fn.to_attn_bias.0.linear_weight=1.8e-02
+[check] eager vs eager+CG (replay step): loss 7.770747 vs 7.770747 (rel 0.00e+00); global grad rel diff 1.22e-03; params compared 3798, mismatched-presence 0; worst: input_embedder.atom_feats_to_pooled_token.proj.0.weight=8.0e-02, input_embedder.atom_transformer.layers.1.2.fn.attn.to_q.bias=2.4e-02, input_embedder.atom_transformer.layers.2.2.fn.to_attn_bias.0.linear_weight=2.1e-02, input_embedder.atom_transformer.layers.2.2.fn.attn.to_q.bias=2.0e-02, input_embedder.atom_transformer.layers.1.2.fn.to_attn_bias.0.linear_weight=1.9e-02
+=================== sweep base (17:18:51) ===================
+exit=0
+[eager] step   0     9891.8 ms  loss 7.69924
+[eager] step   1     8710.1 ms  loss 7.54639
+[eager] step   2     8687.3 ms  loss 7.20699
+[eager] step   3     8801.2 ms  loss 7.11024
+[eager] step   4     8556.3 ms  loss 6.90847
+[eager] step   5     8765.3 ms  loss 6.87681
+[eager] step   6     8487.7 ms  loss 6.82311
+[eager] step   7     8879.1 ms  loss 6.77829
+=================== sweep pf_sub (17:20:19) ===================
+exit=0
+[eager] step   0    14801.7 ms  loss 7.73064
+[eager] step   1     8184.9 ms  loss 7.37258
+[eager] step   2     8265.8 ms  loss 7.10397
+[eager] step   3     8183.2 ms  loss 7.00477
+[eager] step   4     8210.2 ms  loss 6.77822
+[eager] step   5     8218.2 ms  loss 6.80141
+[eager] step   6     7979.5 ms  loss 6.75454
+[eager] step   7     8370.0 ms  loss 6.82730
+=================== sweep pf_k1 (17:21:48) ===================
+exit=0
+[eager] step   0    13731.0 ms  loss 7.73406
+[eager] step   1     7991.3 ms  loss 7.37534
+[eager] step   2     8232.9 ms  loss 7.10559
+[eager] step   3     8280.5 ms  loss 7.00702
+[eager] step   4     8276.2 ms  loss 6.77964
+[eager] step   5     8081.0 ms  loss 6.80149
+[eager] step   6     8206.6 ms  loss 6.75734
+[eager] step   7     8121.3 ms  loss 6.82659
+=================== sweep pf_k2 (17:23:16) ===================
+exit=0
+[eager] step   0    13837.7 ms  loss 7.73322
+[eager] step   1     8116.1 ms  loss 7.37298
+[eager] step   2     8120.3 ms  loss 7.10708
+[eager] step   3     8366.6 ms  loss 7.00531
+[eager] step   4     8299.9 ms  loss 6.77752
+[eager] step   5     8024.3 ms  loss 6.80217
+[eager] step   6     8016.3 ms  loss 6.75524
+[eager] step   7     8200.4 ms  loss 6.82618
+=================== sweep pf_k4 (17:24:44) ===================
+exit=0
+[eager] step   0    13612.8 ms  loss 7.73013
+[eager] step   1     8074.5 ms  loss 7.37344
+[eager] step   2     8018.7 ms  loss 7.10603
+[eager] step   3     8032.1 ms  loss 7.00452
+[eager] step   4     8155.6 ms  loss 6.77834
+[eager] step   5     7748.6 ms  loss 6.80425
+[eager] step   6     7758.3 ms  loss 6.75483
+[eager] step   7     7935.6 ms  loss 6.82753
+=================== sweep pf_k8 (17:26:11) ===================
+exit=0
+[eager] step   0    13797.1 ms  loss 7.73328
+[eager] step   1     8049.3 ms  loss 7.37595
+[eager] step   2     8256.9 ms  loss 7.10597
+[eager] step   3     8282.1 ms  loss 7.00484
+[eager] step   4     8172.1 ms  loss 6.77995
+[eager] step   5     7903.0 ms  loss 6.80597
+[eager] step   6     7891.6 ms  loss 6.75440
+[eager] step   7     8068.4 ms  loss 6.82673
+=================== sweep pf_k1_rest (17:27:38) ===================
+exit=0
+[eager] step   0    13540.5 ms  loss 7.83697
+[eager] step   1     5137.1 ms  loss 7.37159
+[eager] step   2     5133.4 ms  loss 7.09733
+[eager] step   3     5310.3 ms  loss 7.11778
+[eager] step   4     5134.3 ms  loss 6.91890
+[eager] step   5     5132.8 ms  loss 6.93800
+[eager] step   6     5135.4 ms  loss 6.83470
+[eager] step   7     5134.0 ms  loss 6.59506
+=================== sweep all_sub (17:28:47) ===================
+exit=0
+[eager] step   0    13974.8 ms  loss 7.83645
+[eager] step   1     5165.3 ms  loss 7.36824
+[eager] step   2     5481.4 ms  loss 7.09622
+[eager] step   3     5156.3 ms  loss 7.11647
+[eager] step   4     5157.8 ms  loss 6.91766
+[eager] step   5     5158.5 ms  loss 6.94029
+[eager] step   6     5156.6 ms  loss 6.83174
+[eager] step   7     5156.5 ms  loss 6.59539
+=================== nsys cg_pf_k1_rest_sections (17:29:54) ===================
+profile exit=0
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:347.)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:357.)
+[eager] step   0    14336.2 ms  loss 7.83697
+[eager] step   1     5155.4 ms  loss 7.37147
+[eager] step   2     5309.3 ms  loss 7.09725 (profiled)
+[eager] step   3     5335.7 ms  loss 7.11775
+[eager] step   4     5169.8 ms  loss 6.91890
+[eager] step   5     5164.4 ms  loss 6.93797
+Processing 417285 events: [1%                                                  ]Processing 417285 events: [2%                                                  ]Processing 417285 events: [3%                                                  ]Processing 417285 events: [4%                                                  ]Processing 417285 events: [5%                                                  ]Processing 417285 events: [=6%                                                 ]Processing 417285 events: [=7%                                                 ]Processing 417285 events: [==8%                                                ]Processing 417285 events: [==9%                                                ]Processing 417285 events: [==10%                                               ]Processing 417285 events: [==11%                                               ]Processing 417285 events: [===12%                                              ]Processing 417285 events: [===13%                                              ]Processing 417285 events: [====14%                                             ]Processing 417285 events: [====15%                                             ]Processing 417285 events: [=====16%                                            ]Processing 417285 events: [=====17%                                            ]Processing 417285 events: [======18%                                           ]Processing 417285 events: [======19%                                           ]Processing 417285 events: [=======20%                                          ]Processing 417285 events: [=======21%                                          ]Processing 417285 events: [========22%                                         ]Processing 417285 events: [========23%                                         ]Processing 417285 events: [=========24%                                        ]Processing 417285 events: [==========25%                                       ]Processing 417285 events: [==========26%                                       ]Processing 417285 events: [===========27%                                      ]Processing 417285 events: [===========28%                                      ]Processing 417285 events: [============29%                                     ]Processing 417285 events: [============30%                                     ]Processing 417285 events: [=============31%                                    ]Processing 417285 events: [=============32%                                    ]Processing 417285 events: [==============33%                                   ]Processing 417285 events: [==============34%                                   ]Processing 417285 events: [===============35%                                  ]Processing 417285 events: [===============36%                                  ]Processing 417285 events: [================37%                                 ]Processing 417285 events: [================38%                                 ]Processing 417285 events: [=================39%                                ]Processing 417285 events: [=================40%                                ]Processing 417285 events: [==================41%                               ]Processing 417285 events: [==================42%                               ]Processing 417285 events: [===================43%                              ]Processing 417285 events: [===================44%                              ]Processing 417285 events: [====================45%                             ]Processing 417285 events: [====================46%                             ]Processing 417285 events: [=====================47%                            ]Processing 417285 events: [=====================48%                            ]Processing 417285 events: [======================49%                           ]Processing 417285 events: [=======================50%                          ]Processing 417285 events: [=======================51%                          ]Processing 417285 events: [========================52%                         ]Processing 417285 events: [========================53%                         ]Processing 417285 events: [=========================54%                        ]Processing 417285 events: [=========================55%                        ]Processing 417285 events: [==========================56%                       ]Processing 417285 events: [==========================57%                       ]Processing 417285 events: [===========================58%                      ]Processing 417285 events: [===========================59%                      ]Processing 417285 events: [============================60%                     ]Processing 417285 events: [============================61%                     ]Processing 417285 events: [=============================62%                    ]Processing 417285 events: [=============================63%                    ]Processing 417285 events: [==============================64%                   ]Processing 417285 events: [==============================65%                   ]Processing 417285 events: [===============================66%                  ]Processing 417285 events: [===============================67%                  ]Processing 417285 events: [================================68%                 ]Processing 417285 events: [================================69%                 ]Processing 417285 events: [=================================70%                ]Processing 417285 events: [=================================71%                ]Processing 417285 events: [==================================72%               ]Processing 417285 events: [==================================73%               ]Processing 417285 events: [===================================74%              ]Processing 417285 events: [====================================75%             ]Processing 417285 events: [====================================76%             ]Processing 417285 events: [=====================================77%            ]Processing 417285 events: [=====================================78%            ]Processing 417285 events: [======================================79%           ]Processing 417285 events: [======================================80%           ]Processing 417285 events: [=======================================81%          ]Processing 417285 events: [=======================================82%          ]Processing 417285 events: [========================================83%         ]Processing 417285 events: [========================================84%         ]Processing 417285 events: [=========================================85%        ]Processing 417285 events: [=========================================86%        ]Processing 417285 events: [==========================================87%       ]Processing 417285 events: [==========================================88%       ]Processing 417285 events: [===========================================89%      ]Processing 417285 events: [===========================================90%      ]Processing 417285 events: [============================================91%     ]Processing 417285 events: [============================================92%     ]Processing 417285 events: [=============================================93%    ]Processing 417285 events: [=============================================94%    ]Processing 417285 events: [==============================================95%   ]Processing 417285 events: [==============================================96%   ]Processing 417285 events: [===============================================97%  ]Processing 417285 events: [===============================================98%  ]Processing 417285 events: [================================================99% ]Processing 417285 events: [================================================100%]
+profiling/results/cg_pf_k1_rest_sections.sqlite: ops=193863 kernels=161291 launch_api=3740.02ms host_issue=4784.236ms gpu_idle=319.89ms span=5309.296ms
+=================== compile cg-check (17:31:10) ===================
+ccg-check exit=0
+[check] compile vs compile: loss 7.655298 vs 7.655180 (rel 1.54e-05); global grad rel diff 3.37e-03; params compared 3798, mismatched-presence 0; worst: diffusion_module.atom_feat_to_atom_pos_update.BIAS=6.5e-01, pairformer.layers.1.1.fn.attn.to_q.bias=1.5e-02, pairformer.layers.10.1.fn.attn.to_q.bias=1.4e-02, pairformer.layers.42.1.fn.attn.to_q.bias=1.3e-02, pairformer.layers.2.1.fn.attn.to_q.bias=1.3e-02
+[check] compile vs compile+CG (capture step): loss 7.655298 vs 7.655235 (rel 8.22e-06); global grad rel diff 3.26e-03; params compared 3798, mismatched-presence 0; worst: diffusion_module.atom_feat_to_atom_pos_update.BIAS=7.3e-01, pairformer.layers.8.1.fn.attn.to_q.bias=1.4e-02, pairformer.layers.10.1.fn.attn.to_q.bias=1.3e-02, pairformer.layers.47.1.fn.attn.to_q.bias=1.3e-02, pairformer.layers.2.2.ff.0.WEIGHT=1.2e-02
+[check] compile vs compile+CG (replay step): loss 7.655298 vs 7.655320 (rel 2.87e-06); global grad rel diff 3.48e-03; params compared 3798, mismatched-presence 0; worst: diffusion_module.atom_feat_to_atom_pos_update.BIAS=8.1e-01, pairformer.layers.26.1.fn.attn.to_q.bias=1.7e-02, pairformer.layers.8.1.fn.attn.to_q.bias=1.6e-02, pairformer.layers.10.1.fn.attn.to_q.bias=1.5e-02, pairformer.layers.17.1.fn.attn.to_q.bias=1.3e-02
+=================== compile sweep base (17:34:07) ===================
+exit=0
+[compile] step   0    47035.2 ms  loss 7.79929
+[compile] step   1    10864.0 ms  loss 7.28084
+[compile] step   2    10903.6 ms  loss 7.10082
+[compile] step   3     9581.8 ms  loss 7.06697
+[compile] step   4     9727.0 ms  loss 6.99609
+[compile] step   5    10427.1 ms  loss 6.60770
+[compile] step   6     9831.2 ms  loss 6.79663
+[compile] step   7    10162.2 ms  loss 6.96474
+=================== compile sweep pf_k1 (17:36:27) ===================
+exit=0
+[compile] step   0    47654.4 ms  loss 7.82434
+[compile] step   1     9182.4 ms  loss 7.40012
+[compile] step   2     8488.6 ms  loss 7.11436
+[compile] step   3     8496.8 ms  loss 6.79880
+[compile] step   4     8819.3 ms  loss 7.04117
+[compile] step   5     8447.2 ms  loss 6.87097
+[compile] step   6     9051.4 ms  loss 6.96376
+[compile] step   7     8382.2 ms  loss 6.81530
+=================== compile sweep pf_k4 (17:38:35) ===================
+exit=0
+[compile] step   0    47169.6 ms  loss 7.82029
+[compile] step   1     9311.4 ms  loss 7.39836
+[compile] step   2     8495.4 ms  loss 7.11447
+[compile] step   3     8535.8 ms  loss 6.79649
+[compile] step   4     9271.3 ms  loss 7.03968
+[compile] step   5     8498.8 ms  loss 6.87387
+[compile] step   6     9067.1 ms  loss 6.96136
+[compile] step   7     8351.1 ms  loss 6.81602
+=================== compile sweep pf_k1_rest (17:40:44) ===================
+exit=0
+[compile] step   0    45586.4 ms  loss 7.77900
+[compile] step   1     5349.8 ms  loss 7.44400
+[compile] step   2     5745.3 ms  loss 7.12817
+[compile] step   3     5565.3 ms  loss 6.97689
+[compile] step   4     5204.2 ms  loss 6.94393
+[compile] step   5     5224.6 ms  loss 6.66193
+[compile] step   6     5174.3 ms  loss 6.83675
+[compile] step   7     5178.7 ms  loss 6.84729
+=================== compile sweep all_sub (17:42:29) ===================
+exit=0
+[compile] step   0    44949.3 ms  loss 7.77854
+[compile] step   1     5359.3 ms  loss 7.44123
+[compile] step   2     5921.4 ms  loss 7.12757
+[compile] step   3     5345.8 ms  loss 6.97547
+[compile] step   4     5180.8 ms  loss 6.94266
+[compile] step   5     5243.5 ms  loss 6.66447
+[compile] step   6     5184.5 ms  loss 6.83376
+[compile] step   7     5190.7 ms  loss 6.84749
+=================== nsys ccg_pf_k1_rest_sections (17:44:13) ===================
+profile exit=0
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:347.)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:357.)
+[compile] step   0    59339.5 ms  loss 7.77892
+[compile] step   1     5461.5 ms  loss 7.44409
+[compile] step   2     5566.6 ms  loss 7.12821 (profiled)
+[compile] step   3     5282.5 ms  loss 6.97692
+[compile] step   4     5231.5 ms  loss 6.94395
+[compile] step   5     5290.8 ms  loss 6.66193
+Processing 411302 events: [1%                                                  ]Processing 411302 events: [2%                                                  ]Processing 411302 events: [3%                                                  ]Processing 411302 events: [4%                                                  ]Processing 411302 events: [5%                                                  ]Processing 411302 events: [=6%                                                 ]Processing 411302 events: [=7%                                                 ]Processing 411302 events: [==8%                                                ]Processing 411302 events: [==9%                                                ]Processing 411302 events: [==10%                                               ]Processing 411302 events: [==11%                                               ]Processing 411302 events: [===12%                                              ]Processing 411302 events: [===13%                                              ]Processing 411302 events: [====14%                                             ]Processing 411302 events: [====15%                                             ]Processing 411302 events: [=====16%                                            ]Processing 411302 events: [=====17%                                            ]Processing 411302 events: [======18%                                           ]Processing 411302 events: [======19%                                           ]Processing 411302 events: [=======20%                                          ]Processing 411302 events: [=======21%                                          ]Processing 411302 events: [========22%                                         ]Processing 411302 events: [========23%                                         ]Processing 411302 events: [=========24%                                        ]Processing 411302 events: [==========25%                                       ]Processing 411302 events: [==========26%                                       ]Processing 411302 events: [===========27%                                      ]Processing 411302 events: [===========28%                                      ]Processing 411302 events: [============29%                                     ]Processing 411302 events: [============30%                                     ]Processing 411302 events: [=============31%                                    ]Processing 411302 events: [=============32%                                    ]Processing 411302 events: [==============33%                                   ]Processing 411302 events: [==============34%                                   ]Processing 411302 events: [===============35%                                  ]Processing 411302 events: [===============36%                                  ]Processing 411302 events: [================37%                                 ]Processing 411302 events: [================38%                                 ]Processing 411302 events: [=================39%                                ]Processing 411302 events: [=================40%                                ]Processing 411302 events: [==================41%                               ]Processing 411302 events: [==================42%                               ]Processing 411302 events: [===================43%                              ]Processing 411302 events: [===================44%                              ]Processing 411302 events: [====================45%                             ]Processing 411302 events: [====================46%                             ]Processing 411302 events: [=====================47%                            ]Processing 411302 events: [=====================48%                            ]Processing 411302 events: [======================49%                           ]Processing 411302 events: [=======================50%                          ]Processing 411302 events: [=======================51%                          ]Processing 411302 events: [========================52%                         ]Processing 411302 events: [========================53%                         ]Processing 411302 events: [=========================54%                        ]Processing 411302 events: [=========================55%                        ]Processing 411302 events: [==========================56%                       ]Processing 411302 events: [==========================57%                       ]Processing 411302 events: [===========================58%                      ]Processing 411302 events: [===========================59%                      ]Processing 411302 events: [============================60%                     ]Processing 411302 events: [============================61%                     ]Processing 411302 events: [=============================62%                    ]Processing 411302 events: [=============================63%                    ]Processing 411302 events: [==============================64%                   ]Processing 411302 events: [==============================65%                   ]Processing 411302 events: [===============================66%                  ]Processing 411302 events: [===============================67%                  ]Processing 411302 events: [================================68%                 ]Processing 411302 events: [================================69%                 ]Processing 411302 events: [=================================70%                ]Processing 411302 events: [=================================71%                ]Processing 411302 events: [==================================72%               ]Processing 411302 events: [==================================73%               ]Processing 411302 events: [===================================74%              ]Processing 411302 events: [====================================75%             ]Processing 411302 events: [====================================76%             ]Processing 411302 events: [=====================================77%            ]Processing 411302 events: [=====================================78%            ]Processing 411302 events: [======================================79%           ]Processing 411302 events: [======================================80%           ]Processing 411302 events: [=======================================81%          ]Processing 411302 events: [=======================================82%          ]Processing 411302 events: [========================================83%         ]Processing 411302 events: [========================================84%         ]Processing 411302 events: [=========================================85%        ]Processing 411302 events: [=========================================86%        ]Processing 411302 events: [==========================================87%       ]Processing 411302 events: [==========================================88%       ]Processing 411302 events: [===========================================89%      ]Processing 411302 events: [===========================================90%      ]Processing 411302 events: [============================================91%     ]Processing 411302 events: [============================================92%     ]Processing 411302 events: [=============================================93%    ]Processing 411302 events: [=============================================94%    ]Processing 411302 events: [==============================================95%   ]Processing 411302 events: [==============================================96%   ]Processing 411302 events: [===============================================97%  ]Processing 411302 events: [===============================================98%  ]Processing 411302 events: [================================================99% ]Processing 411302 events: [================================================100%]
+profiling/results/ccg_pf_k1_rest_sections.sqlite: ops=191563 kernels=159538 launch_api=3040.882ms host_issue=5099.168ms gpu_idle=622.325ms span=5566.174ms
+done Wed Dec 23 05:46:14 PM CST 2026

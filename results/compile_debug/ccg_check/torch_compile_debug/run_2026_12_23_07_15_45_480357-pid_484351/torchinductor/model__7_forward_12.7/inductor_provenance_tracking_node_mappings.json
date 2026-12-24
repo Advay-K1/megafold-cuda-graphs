@@ -1,0 +1,1 @@
+{"preToPost": {"attn_bias": ["add"]}, "postToPre": {"add": ["attn_bias"]}, "cppCodeToPost": {"triton_poi_fused_add_0:1": ["add"]}, "postToCppCode": {"add": ["triton_poi_fused_add_0:1"]}}

@@ -1,0 +1,1 @@
+{"preToPost": {"max_len": ["amax"]}, "postToPre": {"amax": ["max_len"]}, "cppCodeToPost": {"triton_per_fused_amax_0:1": ["amax"]}, "postToCppCode": {"amax": ["triton_per_fused_amax_0:1"]}}

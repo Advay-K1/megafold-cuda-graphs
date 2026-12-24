@@ -1,0 +1,1 @@
+{"preToPost": {"rearrange": ["permute"], "add": ["add"]}, "postToPre": {"permute": ["rearrange"], "add": ["add"]}, "cppCodeToPost": {"triton_poi_fused_add_permute_0:1": ["add", "permute"]}, "postToCppCode": {"add": ["triton_poi_fused_add_permute_0:1"], "permute": ["triton_poi_fused_add_permute_0:1"]}}

@@ -1,0 +1,1 @@
+{"preToPost": {"indices": ["iota"], "indices_1": ["unsqueeze", "expand"]}, "postToPre": {"iota": ["indices"], "unsqueeze": ["indices_1"], "expand": ["indices_1"]}, "cppCodeToPost": {"triton_poi_fused_arange_0:1": ["iota"]}, "postToCppCode": {"iota": ["triton_poi_fused_arange_0:1"]}}

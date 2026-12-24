@@ -1,0 +1,1 @@
+{"preToPost": {"is_ligand_atom_res_idx": ["full_default"]}, "postToPre": {"full_default": ["is_ligand_atom_res_idx"]}, "cppCodeToPost": {"triton_poi_fused_full_like_0:1": ["full_default"]}, "postToCppCode": {"full_default": ["triton_poi_fused_full_like_0:1"]}}

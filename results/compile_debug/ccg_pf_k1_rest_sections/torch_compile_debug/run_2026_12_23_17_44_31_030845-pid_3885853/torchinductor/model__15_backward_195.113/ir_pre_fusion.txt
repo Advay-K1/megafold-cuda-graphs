@@ -1,0 +1,160 @@
+op0: SchedulerNode(ComputedBuffer)
+op0.writes = [   MemoryDep('buf0', 23328*d0 + 864*d1 + 16*d2 + d3, {d0: 129, d1: 27, d2: 54, d3: 16})]
+op0.unmet_dependencies = []
+op0.met_dependencies = [   MemoryDep('tangents_2', 23328*d0 + 864*d1 + 16*d2 + d3, {d0: 129, d1: 27, d2: 54, d3: 16})]
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('cuda:0', torch.bfloat16, size=[1, 129, 27, 54, 16], stride=[3009312, 23328, 864, 16, 1])
+    buf0.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op0.group.device = cuda:0
+op0.group.iteration = (3009312, 1)
+op0.sizes = ([129, 27, 54, 16], [])
+tangents_2_layout = FixedLayout('cuda:0', torch.float32, size=[1, 129, 27, 54, 16], stride=[3009312, 23328, 864, 16, 1])
+buf0_layout = FixedLayout('cuda:0', torch.bfloat16, size=[1, 129, 27, 54, 16], stride=[3009312, 23328, 864, 16, 1])
+class op0_loop_body:
+    var_ranges = {p0: 129, p1: 27, p2: 54, p3: 16}
+    index0 = 23328*p0 + 864*p1 + 16*p2 + p3
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('tangents_2', get_index)
+        to_dtype = ops.to_dtype(load, torch.bfloat16, src_dtype = torch.float32)
+        get_index_1 = self.get_index('index0')
+        store = ops.store('buf0', get_index_1, to_dtype, None)
+        return store
+
+
+op1: SchedulerNode(ComputedBuffer)
+op1.writes = [   MemoryDep('buf1', 3009312*d0 + 23328*d1 + 864*d2 + 16*d3 + d4, {d0: 129, d1: 129, d2: 27, d3: 54, d4: 16})]
+op1.unmet_dependencies = []
+op1.met_dependencies = []
+op1.outputs = [
+    buf1: ComputedBuffer
+    buf1.layout = FixedLayout('cuda:0', torch.float32, size=[1, 129, 129, 27, 54, 16], stride=[388201248, 3009312, 23328, 864, 16, 1])
+    buf1.users = [NodeUser(node=SchedulerNode(name='op2'), can_inplace=False, is_weak=False)]
+]
+op1.group.device = cuda:0
+op1.group.iteration = (388201248, 1)
+op1.sizes = ([129, 129, 27, 54, 16], [])
+buf1_layout = FixedLayout('cuda:0', torch.float32, size=[1, 129, 129, 27, 54, 16], stride=[388201248, 3009312, 23328, 864, 16, 1])
+class op1_loop_body:
+    var_ranges = {p0: 129, p1: 129, p2: 27, p3: 54, p4: 16}
+    index0 = 3009312*p0 + 23328*p1 + 864*p2 + 16*p3 + p4
+    def body(self, ops):
+        constant = ops.constant(0.0, torch.float32)
+        get_index = self.get_index('index0')
+        store = ops.store('buf1', get_index, constant, None)
+        return store
+
+
+op2: SchedulerNode(ComputedBuffer)
+op2.writes = [   MemoryDep('buf2', 864*d1 + 16*d2 + d3 + 3009312*tmp0 + 23328*tmp1, {d0: 129, d1: 27, d2: 54, d3: 16}, atomic_add)]
+op2.unmet_dependencies = [StarDep(name='buf1', mode='atomic_add')]
+op2.met_dependencies = 
+    [   MemoryDep('iota', d0, {d0: 129}),
+        MemoryDep('tangents_2', 23328*d0 + 864*d1 + 16*d2 + d3, {d0: 129, d1: 27, d2: 54, d3: 16})]
+op2.outputs = [
+    buf2: ComputedBuffer
+    buf2.layout = MutationLayoutSHOULDREMOVE('cuda:0', torch.float32, size=[1, 129, 129, 27, 54, 16], stride=[388201248, 3009312, 23328, 864, 16, 1])
+    buf2.mutations = ['buf1']
+    buf2.users = [NodeUser(node=SchedulerNode(name='op3'), can_inplace=False, is_weak=False)]
+]
+op2.group.device = cuda:0
+op2.group.iteration = (3009312, 1)
+op2.sizes = ([129, 27, 54, 16], [])
+iota_layout = FixedLayout('cuda:0', torch.int64, size=[129], stride=[1])
+tangents_2_layout = FixedLayout('cuda:0', torch.float32, size=[1, 129, 27, 54, 16], stride=[3009312, 23328, 864, 16, 1])
+buf1_layout = FixedLayout('cuda:0', torch.float32, size=[1, 129, 129, 27, 54, 16], stride=[388201248, 3009312, 23328, 864, 16, 1])
+buf2_layout = MutationLayoutSHOULDREMOVE('cuda:0', torch.float32, size=[1, 129, 129, 27, 54, 16], stride=[388201248, 3009312, 23328, 864, 16, 1])
+class op2_loop_body:
+    var_ranges = {p0: 129, p1: 27, p2: 54, p3: 16}
+    index0 = p0
+    index1 = 23328*p0 + 864*p1 + 16*p2 + p3
+    index2 = 3009312*indirect0 + 23328*indirect1 + 864*p1 + 16*p2 + p3
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('iota', get_index)
+        set_indirect0 = self.set_indirect0(load)
+        get_index_1 = self.get_index('index0')
+        load_1 = ops.load('iota', get_index_1)
+        set_indirect1 = self.set_indirect1(load_1)
+        get_index_2 = self.get_index('index1')
+        load_2 = ops.load('tangents_2', get_index_2)
+        get_index_3 = self.get_index('index2')
+        store = ops.store('buf2', get_index_3, load_2, 'atomic_add')
+        return store
+
+
+op3: SchedulerNode(ComputedBuffer)
+op3.writes = [MemoryDep('buf3', 55696*d0 + 16*d1 + d2, {d0: 3481, d1: 3481, d2: 16})]
+op3.unmet_dependencies = 
+    [   MemoryDep('buf2', d2 + 3009312*((d0//27)) + 23328*((d1//27)) + 864*(ModularIndexing(d0, 1, 27)) + 16*(ModularIndexing(d1, 1, 27)) + 23328, {d0: 3481, d1: 3481, d2: 16}),
+        MemoryDep('buf2', d2 + 3009312*((d0//27)) + 23328*((d1//27)) + 864*(ModularIndexing(d0, 1, 27)) + 16*(ModularIndexing(d1, 1, 27)) + 432, {d0: 3481, d1: 3481, d2: 16})]
+op3.met_dependencies = []
+op3.outputs = [
+    buf3: ComputedBuffer
+    buf3.layout = FixedLayout('cuda:0', torch.float32, size=[1, 3481, 3481, 16], stride=[193877776, 55696, 16, 1])
+    buf3.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op3.group.device = cuda:0
+op3.group.iteration = (193877776, 1)
+op3.sizes = ([3481, 3481, 16], [])
+buf2_layout = MutationLayoutSHOULDREMOVE('cuda:0', torch.float32, size=[1, 129, 129, 27, 54, 16], stride=[388201248, 3009312, 23328, 864, 16, 1])
+buf2_layout = MutationLayoutSHOULDREMOVE('cuda:0', torch.float32, size=[1, 129, 129, 27, 54, 16], stride=[388201248, 3009312, 23328, 864, 16, 1])
+buf3_layout = FixedLayout('cuda:0', torch.float32, size=[1, 3481, 3481, 16], stride=[193877776, 55696, 16, 1])
+class op3_loop_body:
+    var_ranges = {p0: 3481, p1: 3481, p2: 16}
+    index0 = p0
+    index1 = p1
+    index2 = ((p1//27)) + 1
+    index3 = p2 + 3009312*((p0//27)) + 23328*((p1//27)) + 864*(ModularIndexing(p0, 1, 27)) + 16*(ModularIndexing(p1, 1, 27)) + 432
+    index4 = p2 + 3009312*((p0//27)) + 23328*((p1//27)) + 864*(ModularIndexing(p0, 1, 27)) + 16*(ModularIndexing(p1, 1, 27)) + 23328
+    index5 = 55696*p0 + 16*p1 + p2
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        index_expr = ops.index_expr(get_index, torch.int64)
+        constant = ops.constant(3483, torch.int64)
+        lt = ops.lt(index_expr, constant)
+        get_index_1 = self.get_index('index1')
+        index_expr_1 = ops.index_expr(get_index_1, torch.int64)
+        constant_1 = ops.constant(3483, torch.int64)
+        lt_1 = ops.lt(index_expr_1, constant_1)
+        and_ = ops.and_(lt, lt_1)
+        masked_subblock1 = self.masked_subblock1(and_, 0.0)
+        get_index_2 = self.get_index('index5')
+        store = ops.store('buf3', get_index_2, masked_subblock1, None)
+        return store
+    def masked_subblock3(self, ops):
+        get_index = self.get_index('index3')
+        load = ops.load('buf1', get_index)
+        return load
+    def masked_subblock4(self, ops):
+        get_index = self.get_index('index4')
+        load = ops.load('buf1', get_index)
+        return load
+    def masked_subblock2(self, ops):
+        get_index = self.get_index('index2')
+        index_expr = ops.index_expr(get_index, torch.int64)
+        constant = ops.constant(1, torch.int64)
+        ge = ops.ge(index_expr, constant)
+        masked_subblock3 = self.masked_subblock3(ge, 0.0)
+        constant_1 = ops.constant(0.0, torch.float32)
+        where = ops.where(ge, masked_subblock3, constant_1)
+        get_index_1 = self.get_index('index2')
+        index_expr_1 = ops.index_expr(get_index_1, torch.int64)
+        constant_2 = ops.constant(129, torch.int64)
+        lt = ops.lt(index_expr_1, constant_2)
+        masked_subblock4 = self.masked_subblock4(lt, 0.0)
+        constant_3 = ops.constant(0.0, torch.float32)
+        where_1 = ops.where(lt, masked_subblock4, constant_3)
+        add = ops.add(where, where_1)
+        return add
+    def masked_subblock1(self, ops):
+        get_index = self.get_index('index2')
+        index_expr = ops.index_expr(get_index, torch.int64)
+        constant = ops.constant(0, torch.int64)
+        ge = ops.ge(index_expr, constant)
+        masked_subblock2 = self.masked_subblock2(ge, 0.0)
+        return masked_subblock2
+
+

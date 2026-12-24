@@ -1,0 +1,419 @@
+[2026-12-23 17:20:25,506] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Type checking is disabled.
+Debugging is disabled.
+Loading CCD component SMILES strings from data/ccd_data/components_smiles.json.
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:347.)
+  accum.append(directions[dim_slice])
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:357.)
+  accum.append(directions[dim_slice])
+[cg] per-sublayer graphs for stacks: ['pairformer']
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage before templateembedder:  | mem_allocated: 2.7709 GB | max_mem_allocated: 6.1894 GB | cache_allocated: 6.3535 GB | max_cache_allocated: 6.3535 GB
+Time taken template embedder: 0.0717923641204834
+Memory usage after templateembedder:  | mem_allocated: 3.3691 GB | max_mem_allocated: 6.2575 GB | cache_allocated: 8.0430 GB | max_cache_allocated: 8.0430 GB
+Memory usage before msamodule:  | mem_allocated: 3.3691 GB | max_mem_allocated: 6.2575 GB | cache_allocated: 8.0430 GB | max_cache_allocated: 8.0430 GB
+Time taken msa module: 0.06382942199707031
+Memory usage after msamodule:  | mem_allocated: 4.2960 GB | max_mem_allocated: 6.2575 GB | cache_allocated: 8.0430 GB | max_cache_allocated: 8.0430 GB
+Memory usage before pairformer:  | mem_allocated: 4.2960 GB | max_mem_allocated: 6.2575 GB | cache_allocated: 8.0430 GB | max_cache_allocated: 8.0430 GB
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/autograd/graph.py:865: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Time taken pairformer: 5.680984735488892
+Memory usage after pairformer:  | mem_allocated: 21.0210 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 24.3281 GB | max_cache_allocated: 27.1445 GB
+Memory usage before templateembedder:  | mem_allocated: 10.8897 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 24.3281 GB | max_cache_allocated: 27.1445 GB
+Time taken template embedder: 0.019263505935668945
+Memory usage after templateembedder:  | mem_allocated: 11.4182 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6113 GB | max_cache_allocated: 27.6113 GB
+Memory usage before msamodule:  | mem_allocated: 11.4182 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6113 GB | max_cache_allocated: 27.6113 GB
+Time taken msa module: 0.04873538017272949
+Memory usage after msamodule:  | mem_allocated: 10.8910 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6113 GB | max_cache_allocated: 27.6113 GB
+Memory usage before pairformer:  | mem_allocated: 10.8910 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6113 GB | max_cache_allocated: 27.6113 GB
+Time taken pairformer: 0.16728901863098145
+Memory usage after pairformer:  | mem_allocated: 21.0945 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Memory usage before templateembedder:  | mem_allocated: 10.9267 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Time taken template embedder: 0.06709933280944824
+Memory usage after templateembedder:  | mem_allocated: 11.4546 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Memory usage before msamodule:  | mem_allocated: 11.4546 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Time taken msa module: 0.16955900192260742
+Memory usage after msamodule:  | mem_allocated: 10.8897 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Memory usage before pairformer:  | mem_allocated: 10.8897 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Time taken pairformer: 0.2193455696105957
+Memory usage after pairformer:  | mem_allocated: 21.0933 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Memory usage before templateembedder:  | mem_allocated: 10.9255 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Time taken template embedder: 0.0668950080871582
+Memory usage after templateembedder:  | mem_allocated: 11.4539 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Memory usage before msamodule:  | mem_allocated: 11.4539 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Time taken msa module: 0.1687757968902588
+Memory usage after msamodule:  | mem_allocated: 10.8902 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Memory usage before pairformer:  | mem_allocated: 10.8902 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Time taken pairformer: 0.2198326587677002
+Memory usage after pairformer:  | mem_allocated: 21.0938 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Memory usage before diffusion module:  | mem_allocated: 20.9013 GB | max_mem_allocated: 23.2688 GB | cache_allocated: 27.6152 GB | max_cache_allocated: 27.6152 GB
+Time taken diffusionmodule: 1.7880773544311523
+Memory usage after diffusion module:  | mem_allocated: 46.0166 GB | max_mem_allocated: 46.1464 GB | cache_allocated: 49.7227 GB | max_cache_allocated: 49.7227 GB
+MSAModule forward time over the steps: [0.0638272762298584, 0.04873299598693848, 0.1695570945739746, 0.16877388954162598]
+TemplateEmbedder forward time over the steps: [0.07179021835327148, 0.01926136016845703, 0.06709837913513184, 0.0668938159942627]
+Pairformer forward time over the steps: [5.680982828140259, 0.16728711128234863, 0.2193446159362793, 0.21983122825622559]
+DiffusionModule forward time over the steps: [1.7880752086639404]
+Memory usage after fwd pass:  | mem_allocated: 46.5727 GB | max_mem_allocated: 48.7427 GB | cache_allocated: 52.5820 GB | max_cache_allocated: 52.5820 GB
+[eager] step   0    14801.7 ms  loss 7.73064
+Memory usage before templateembedder:  | mem_allocated: 13.2228 GB | max_mem_allocated: 16.6416 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken template embedder: 0.018579721450805664
+Memory usage after templateembedder:  | mem_allocated: 13.8212 GB | max_mem_allocated: 16.7094 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before msamodule:  | mem_allocated: 13.8212 GB | max_mem_allocated: 16.7094 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken msa module: 0.05269503593444824
+Memory usage after msamodule:  | mem_allocated: 14.7484 GB | max_mem_allocated: 16.7094 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before pairformer:  | mem_allocated: 14.7484 GB | max_mem_allocated: 16.7094 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken pairformer: 0.16376066207885742
+Memory usage after pairformer:  | mem_allocated: 24.9519 GB | max_mem_allocated: 25.0228 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8207 GB | max_mem_allocated: 25.0228 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken template embedder: 0.06704282760620117
+Memory usage after templateembedder:  | mem_allocated: 15.3496 GB | max_mem_allocated: 25.0228 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before msamodule:  | mem_allocated: 15.3496 GB | max_mem_allocated: 25.0228 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken msa module: 0.16969823837280273
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 25.0228 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 25.0228 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken pairformer: 0.2189021110534668
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8570 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken template embedder: 0.06693530082702637
+Memory usage after templateembedder:  | mem_allocated: 15.3851 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before msamodule:  | mem_allocated: 15.3851 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken msa module: 0.2231760025024414
+Memory usage after msamodule:  | mem_allocated: 14.8207 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before pairformer:  | mem_allocated: 14.8207 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken pairformer: 0.16501259803771973
+Memory usage after pairformer:  | mem_allocated: 25.0242 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8564 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken template embedder: 0.0668797492980957
+Memory usage after templateembedder:  | mem_allocated: 15.3854 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before msamodule:  | mem_allocated: 15.3854 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken msa module: 0.16904044151306152
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken pairformer: 0.2189795970916748
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Memory usage before diffusion module:  | mem_allocated: 24.8320 GB | max_mem_allocated: 25.0957 GB | cache_allocated: 58.7910 GB | max_cache_allocated: 58.7910 GB
+Time taken diffusionmodule: 1.6800403594970703
+Memory usage after diffusion module:  | mem_allocated: 49.9201 GB | max_mem_allocated: 50.0480 GB | cache_allocated: 58.8516 GB | max_cache_allocated: 58.8516 GB
+MSAModule forward time over the steps: [0.0638272762298584, 0.04873299598693848, 0.1695570945739746, 0.16877388954162598, 0.05269360542297363, 0.16969656944274902, 0.2231738567352295, 0.1690385341644287]
+TemplateEmbedder forward time over the steps: [0.07179021835327148, 0.01926136016845703, 0.06709837913513184, 0.0668938159942627, 0.01857781410217285, 0.06704163551330566, 0.06693410873413086, 0.0668785572052002]
+Pairformer forward time over the steps: [5.680982828140259, 0.16728711128234863, 0.2193446159362793, 0.21983122825622559, 0.16375970840454102, 0.2189013957977295, 0.16501188278198242, 0.2189784049987793]
+DiffusionModule forward time over the steps: [1.7880752086639404, 1.6800389289855957]
+Memory usage after fwd pass:  | mem_allocated: 50.4760 GB | max_mem_allocated: 52.6448 GB | cache_allocated: 58.8594 GB | max_cache_allocated: 58.8594 GB
+[eager] step   1     8184.9 ms  loss 7.37258
+Memory usage before templateembedder:  | mem_allocated: 13.2228 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.018689632415771484
+Memory usage after templateembedder:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.05173635482788086
+Memory usage after msamodule:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.16428399085998535
+Memory usage after pairformer:  | mem_allocated: 24.9519 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06685018539428711
+Memory usage after templateembedder:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.1690981388092041
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.21903538703918457
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8570 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06685280799865723
+Memory usage after templateembedder:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.17092537879943848
+Memory usage after msamodule:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.21863055229187012
+Memory usage after pairformer:  | mem_allocated: 25.0242 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8564 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06752204895019531
+Memory usage after templateembedder:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.1697530746459961
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.21906447410583496
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before diffusion module:  | mem_allocated: 24.8320 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken diffusionmodule: 1.7637481689453125
+Memory usage after diffusion module:  | mem_allocated: 49.9201 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+MSAModule forward time over the steps: [0.0638272762298584, 0.04873299598693848, 0.1695570945739746, 0.16877388954162598, 0.05269360542297363, 0.16969656944274902, 0.2231738567352295, 0.1690385341644287, 0.05173444747924805, 0.16909551620483398, 0.17092370986938477, 0.16975021362304688]
+TemplateEmbedder forward time over the steps: [0.07179021835327148, 0.01926136016845703, 0.06709837913513184, 0.0668938159942627, 0.01857781410217285, 0.06704163551330566, 0.06693410873413086, 0.0668785572052002, 0.018687725067138672, 0.0668492317199707, 0.06685137748718262, 0.0675201416015625]
+Pairformer forward time over the steps: [5.680982828140259, 0.16728711128234863, 0.2193446159362793, 0.21983122825622559, 0.16375970840454102, 0.2189013957977295, 0.16501188278198242, 0.2189784049987793, 0.16428256034851074, 0.21903443336486816, 0.2186295986175537, 0.21906328201293945]
+DiffusionModule forward time over the steps: [1.7880752086639404, 1.6800389289855957, 1.7637462615966797]
+Memory usage after fwd pass:  | mem_allocated: 50.4760 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+[eager] step   2     8265.8 ms  loss 7.10397
+Memory usage before templateembedder:  | mem_allocated: 13.2228 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.01811504364013672
+Memory usage after templateembedder:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.05021238327026367
+Memory usage after msamodule:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.16741609573364258
+Memory usage after pairformer:  | mem_allocated: 24.9519 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06711745262145996
+Memory usage after templateembedder:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.16988372802734375
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.21945929527282715
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8570 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06704354286193848
+Memory usage after templateembedder:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.16963720321655273
+Memory usage after msamodule:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.21958708763122559
+Memory usage after pairformer:  | mem_allocated: 25.0242 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8564 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06707644462585449
+Memory usage after templateembedder:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.16959190368652344
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.2191760540008545
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before diffusion module:  | mem_allocated: 24.8320 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken diffusionmodule: 1.6811983585357666
+Memory usage after diffusion module:  | mem_allocated: 49.9201 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+MSAModule forward time over the steps: [0.0638272762298584, 0.04873299598693848, 0.1695570945739746, 0.16877388954162598, 0.05269360542297363, 0.16969656944274902, 0.2231738567352295, 0.1690385341644287, 0.05173444747924805, 0.16909551620483398, 0.17092370986938477, 0.16975021362304688, 0.050211429595947266, 0.16988134384155273, 0.16963553428649902, 0.16958951950073242]
+TemplateEmbedder forward time over the steps: [0.07179021835327148, 0.01926136016845703, 0.06709837913513184, 0.0668938159942627, 0.01857781410217285, 0.06704163551330566, 0.06693410873413086, 0.0668785572052002, 0.018687725067138672, 0.0668492317199707, 0.06685137748718262, 0.0675201416015625, 0.01811385154724121, 0.06711626052856445, 0.06704235076904297, 0.06707525253295898]
+Pairformer forward time over the steps: [5.680982828140259, 0.16728711128234863, 0.2193446159362793, 0.21983122825622559, 0.16375970840454102, 0.2189013957977295, 0.16501188278198242, 0.2189784049987793, 0.16428256034851074, 0.21903443336486816, 0.2186295986175537, 0.21906328201293945, 0.16741538047790527, 0.21945858001708984, 0.21958637237548828, 0.2191753387451172]
+DiffusionModule forward time over the steps: [1.7880752086639404, 1.6800389289855957, 1.7637462615966797, 1.681196689605713]
+Memory usage after fwd pass:  | mem_allocated: 50.4760 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+[eager] step   3     8183.2 ms  loss 7.00477
+Memory usage before templateembedder:  | mem_allocated: 13.2228 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.019862890243530273
+Memory usage after templateembedder:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.05376744270324707
+Memory usage after msamodule:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.16156864166259766
+Memory usage after pairformer:  | mem_allocated: 24.9519 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06703662872314453
+Memory usage after templateembedder:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.16953444480895996
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.2194681167602539
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8570 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06710290908813477
+Memory usage after templateembedder:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.16962528228759766
+Memory usage after msamodule:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.2192397117614746
+Memory usage after pairformer:  | mem_allocated: 25.0242 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8564 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06689453125
+Memory usage after templateembedder:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.1690201759338379
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.21909141540527344
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before diffusion module:  | mem_allocated: 24.8320 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken diffusionmodule: 1.6888751983642578
+Memory usage after diffusion module:  | mem_allocated: 49.9201 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+MSAModule forward time over the steps: [0.0638272762298584, 0.04873299598693848, 0.1695570945739746, 0.16877388954162598, 0.05269360542297363, 0.16969656944274902, 0.2231738567352295, 0.1690385341644287, 0.05173444747924805, 0.16909551620483398, 0.17092370986938477, 0.16975021362304688, 0.050211429595947266, 0.16988134384155273, 0.16963553428649902, 0.16958951950073242, 0.05376625061035156, 0.16953182220458984, 0.16962242126464844, 0.16901826858520508]
+TemplateEmbedder forward time over the steps: [0.07179021835327148, 0.01926136016845703, 0.06709837913513184, 0.0668938159942627, 0.01857781410217285, 0.06704163551330566, 0.06693410873413086, 0.0668785572052002, 0.018687725067138672, 0.0668492317199707, 0.06685137748718262, 0.0675201416015625, 0.01811385154724121, 0.06711626052856445, 0.06704235076904297, 0.06707525253295898, 0.01986098289489746, 0.06703519821166992, 0.06710100173950195, 0.06689310073852539]
+Pairformer forward time over the steps: [5.680982828140259, 0.16728711128234863, 0.2193446159362793, 0.21983122825622559, 0.16375970840454102, 0.2189013957977295, 0.16501188278198242, 0.2189784049987793, 0.16428256034851074, 0.21903443336486816, 0.2186295986175537, 0.21906328201293945, 0.16741538047790527, 0.21945858001708984, 0.21958637237548828, 0.2191753387451172, 0.16156721115112305, 0.2194674015045166, 0.2192389965057373, 0.21909046173095703]
+DiffusionModule forward time over the steps: [1.7880752086639404, 1.6800389289855957, 1.7637462615966797, 1.681196689605713, 1.6888723373413086]
+Memory usage after fwd pass:  | mem_allocated: 50.4760 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+[eager] step   4     8210.2 ms  loss 6.77822
+Memory usage before templateembedder:  | mem_allocated: 13.2228 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.019959211349487305
+Memory usage after templateembedder:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.05400443077087402
+Memory usage after msamodule:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.16118216514587402
+Memory usage after pairformer:  | mem_allocated: 24.9519 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06704854965209961
+Memory usage after templateembedder:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.1694488525390625
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.21898579597473145
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8570 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06688165664672852
+Memory usage after templateembedder:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.16892027854919434
+Memory usage after msamodule:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.2192823886871338
+Memory usage after pairformer:  | mem_allocated: 25.0242 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8564 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06700897216796875
+Memory usage after templateembedder:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.1690654754638672
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.219099760055542
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before diffusion module:  | mem_allocated: 24.8320 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken diffusionmodule: 1.4837040901184082
+Memory usage after diffusion module:  | mem_allocated: 49.9201 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+MSAModule forward time over the steps: [0.0638272762298584, 0.04873299598693848, 0.1695570945739746, 0.16877388954162598, 0.05269360542297363, 0.16969656944274902, 0.2231738567352295, 0.1690385341644287, 0.05173444747924805, 0.16909551620483398, 0.17092370986938477, 0.16975021362304688, 0.050211429595947266, 0.16988134384155273, 0.16963553428649902, 0.16958951950073242, 0.05376625061035156, 0.16953182220458984, 0.16962242126464844, 0.16901826858520508, 0.05400347709655762, 0.16944599151611328, 0.16891884803771973, 0.16906356811523438]
+TemplateEmbedder forward time over the steps: [0.07179021835327148, 0.01926136016845703, 0.06709837913513184, 0.0668938159942627, 0.01857781410217285, 0.06704163551330566, 0.06693410873413086, 0.0668785572052002, 0.018687725067138672, 0.0668492317199707, 0.06685137748718262, 0.0675201416015625, 0.01811385154724121, 0.06711626052856445, 0.06704235076904297, 0.06707525253295898, 0.01986098289489746, 0.06703519821166992, 0.06710100173950195, 0.06689310073852539, 0.019957780838012695, 0.0670473575592041, 0.0668802261352539, 0.06700730323791504]
+Pairformer forward time over the steps: [5.680982828140259, 0.16728711128234863, 0.2193446159362793, 0.21983122825622559, 0.16375970840454102, 0.2189013957977295, 0.16501188278198242, 0.2189784049987793, 0.16428256034851074, 0.21903443336486816, 0.2186295986175537, 0.21906328201293945, 0.16741538047790527, 0.21945858001708984, 0.21958637237548828, 0.2191753387451172, 0.16156721115112305, 0.2194674015045166, 0.2192389965057373, 0.21909046173095703, 0.16118121147155762, 0.21898484230041504, 0.21928143501281738, 0.21909880638122559]
+DiffusionModule forward time over the steps: [1.7880752086639404, 1.6800389289855957, 1.7637462615966797, 1.681196689605713, 1.6888723373413086, 1.4837021827697754]
+Memory usage after fwd pass:  | mem_allocated: 50.4760 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+[eager] step   5     8218.2 ms  loss 6.80141
+Memory usage before templateembedder:  | mem_allocated: 13.2228 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.019318342208862305
+Memory usage after templateembedder:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.05209088325500488
+Memory usage after msamodule:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.1640324592590332
+Memory usage after pairformer:  | mem_allocated: 24.9519 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06732583045959473
+Memory usage after templateembedder:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.16953325271606445
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.2194068431854248
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8570 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06708455085754395
+Memory usage after templateembedder:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.16942262649536133
+Memory usage after msamodule:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.2192840576171875
+Memory usage after pairformer:  | mem_allocated: 25.0242 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8564 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06701493263244629
+Memory usage after templateembedder:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.16935253143310547
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.21906089782714844
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before diffusion module:  | mem_allocated: 24.8320 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken diffusionmodule: 1.4661242961883545
+Memory usage after diffusion module:  | mem_allocated: 49.9201 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+MSAModule forward time over the steps: [0.0638272762298584, 0.04873299598693848, 0.1695570945739746, 0.16877388954162598, 0.05269360542297363, 0.16969656944274902, 0.2231738567352295, 0.1690385341644287, 0.05173444747924805, 0.16909551620483398, 0.17092370986938477, 0.16975021362304688, 0.050211429595947266, 0.16988134384155273, 0.16963553428649902, 0.16958951950073242, 0.05376625061035156, 0.16953182220458984, 0.16962242126464844, 0.16901826858520508, 0.05400347709655762, 0.16944599151611328, 0.16891884803771973, 0.16906356811523438, 0.05208921432495117, 0.16953158378601074, 0.16942071914672852, 0.16934990882873535]
+TemplateEmbedder forward time over the steps: [0.07179021835327148, 0.01926136016845703, 0.06709837913513184, 0.0668938159942627, 0.01857781410217285, 0.06704163551330566, 0.06693410873413086, 0.0668785572052002, 0.018687725067138672, 0.0668492317199707, 0.06685137748718262, 0.0675201416015625, 0.01811385154724121, 0.06711626052856445, 0.06704235076904297, 0.06707525253295898, 0.01986098289489746, 0.06703519821166992, 0.06710100173950195, 0.06689310073852539, 0.019957780838012695, 0.0670473575592041, 0.0668802261352539, 0.06700730323791504, 0.01931619644165039, 0.06732463836669922, 0.06708240509033203, 0.06701397895812988]
+Pairformer forward time over the steps: [5.680982828140259, 0.16728711128234863, 0.2193446159362793, 0.21983122825622559, 0.16375970840454102, 0.2189013957977295, 0.16501188278198242, 0.2189784049987793, 0.16428256034851074, 0.21903443336486816, 0.2186295986175537, 0.21906328201293945, 0.16741538047790527, 0.21945858001708984, 0.21958637237548828, 0.2191753387451172, 0.16156721115112305, 0.2194674015045166, 0.2192389965057373, 0.21909046173095703, 0.16118121147155762, 0.21898484230041504, 0.21928143501281738, 0.21909880638122559, 0.1640312671661377, 0.2194058895111084, 0.2192833423614502, 0.21906018257141113]
+DiffusionModule forward time over the steps: [1.7880752086639404, 1.6800389289855957, 1.7637462615966797, 1.681196689605713, 1.6888723373413086, 1.4837021827697754, 1.4661228656768799]
+Memory usage after fwd pass:  | mem_allocated: 50.4760 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+[eager] step   6     7979.5 ms  loss 6.75454
+Memory usage before templateembedder:  | mem_allocated: 13.2228 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.018173694610595703
+Memory usage after templateembedder:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 13.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.0514523983001709
+Memory usage after msamodule:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.7484 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.16552424430847168
+Memory usage after pairformer:  | mem_allocated: 24.9519 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06702709197998047
+Memory usage after templateembedder:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3496 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.16953110694885254
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.21944284439086914
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8570 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.0670616626739502
+Memory usage after templateembedder:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3851 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.1694793701171875
+Memory usage after msamodule:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8207 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.21962523460388184
+Memory usage after pairformer:  | mem_allocated: 25.0242 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before templateembedder:  | mem_allocated: 14.8564 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken template embedder: 0.06708836555480957
+Memory usage after templateembedder:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before msamodule:  | mem_allocated: 15.3854 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken msa module: 0.16927528381347656
+Memory usage after msamodule:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before pairformer:  | mem_allocated: 14.8212 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken pairformer: 0.21914339065551758
+Memory usage after pairformer:  | mem_allocated: 25.0248 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Memory usage before diffusion module:  | mem_allocated: 24.8320 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+Time taken diffusionmodule: 1.8723413944244385
+Memory usage after diffusion module:  | mem_allocated: 49.9201 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+MSAModule forward time over the steps: [0.0638272762298584, 0.04873299598693848, 0.1695570945739746, 0.16877388954162598, 0.05269360542297363, 0.16969656944274902, 0.2231738567352295, 0.1690385341644287, 0.05173444747924805, 0.16909551620483398, 0.17092370986938477, 0.16975021362304688, 0.050211429595947266, 0.16988134384155273, 0.16963553428649902, 0.16958951950073242, 0.05376625061035156, 0.16953182220458984, 0.16962242126464844, 0.16901826858520508, 0.05400347709655762, 0.16944599151611328, 0.16891884803771973, 0.16906356811523438, 0.05208921432495117, 0.16953158378601074, 0.16942071914672852, 0.16934990882873535, 0.05145096778869629, 0.16952919960021973, 0.1694779396057129, 0.16927313804626465]
+TemplateEmbedder forward time over the steps: [0.07179021835327148, 0.01926136016845703, 0.06709837913513184, 0.0668938159942627, 0.01857781410217285, 0.06704163551330566, 0.06693410873413086, 0.0668785572052002, 0.018687725067138672, 0.0668492317199707, 0.06685137748718262, 0.0675201416015625, 0.01811385154724121, 0.06711626052856445, 0.06704235076904297, 0.06707525253295898, 0.01986098289489746, 0.06703519821166992, 0.06710100173950195, 0.06689310073852539, 0.019957780838012695, 0.0670473575592041, 0.0668802261352539, 0.06700730323791504, 0.01931619644165039, 0.06732463836669922, 0.06708240509033203, 0.06701397895812988, 0.018172264099121094, 0.06702589988708496, 0.06706023216247559, 0.06708669662475586]
+Pairformer forward time over the steps: [5.680982828140259, 0.16728711128234863, 0.2193446159362793, 0.21983122825622559, 0.16375970840454102, 0.2189013957977295, 0.16501188278198242, 0.2189784049987793, 0.16428256034851074, 0.21903443336486816, 0.2186295986175537, 0.21906328201293945, 0.16741538047790527, 0.21945858001708984, 0.21958637237548828, 0.2191753387451172, 0.16156721115112305, 0.2194674015045166, 0.2192389965057373, 0.21909046173095703, 0.16118121147155762, 0.21898484230041504, 0.21928143501281738, 0.21909880638122559, 0.1640312671661377, 0.2194058895111084, 0.2192833423614502, 0.21906018257141113, 0.16552329063415527, 0.21944212913513184, 0.21962451934814453, 0.21914243698120117]
+DiffusionModule forward time over the steps: [1.7880752086639404, 1.6800389289855957, 1.7637462615966797, 1.681196689605713, 1.6888723373413086, 1.4837021827697754, 1.4661228656768799, 1.8723399639129639]
+Memory usage after fwd pass:  | mem_allocated: 50.4760 GB | max_mem_allocated: 54.0450 GB | cache_allocated: 58.8633 GB | max_cache_allocated: 58.8633 GB
+[eager] step   7     8370.0 ms  loss 6.82730
+{
+  "mode": "eager",
+  "sections": false,
+  "section_list": [],
+  "section_calls_in_profiled_step": {},
+  "seq_len": 384,
+  "num_atoms": 3481,
+  "msa_depth": 512,
+  "num_templates": 4,
+  "recycles": 4,
+  "batch_size": 1,
+  "confidence_head": false,
+  "num_params": 509004585,
+  "warmup": 2,
+  "first_step_s": 14.801672948990017,
+  "profiled_step_ms": 8265.84411598742,
+  "untraced_step_ms_mean": 8192.216687765904,
+  "untraced_step_ms_min": 7979.476962937042,
+  "peak_mem_gib": 54.044954776763916,
+  "gpu": "NVIDIA GH200 120GB",
+  "torch": "2.10.0+cu129",
+  "cuda": "12.9",
+  "triton": "3.6.0",
+  "host": "gh101.hsn.cm.delta.internal.ncsa.edu",
+  "slurm_job": "3844005",
+  "cg_pf_k": 0,
+  "cg_stacks": "pairformer",
+  "cg_stats": {
+    "escape_guards": 1,
+    "ckpt_calls:pairformer": 4608,
+    "input_copies": 105,
+    "shared_buf_MiB": 216,
+    "captured_units": 144,
+    "capture_ms": 5528,
+    "F_replays": 4608,
+    "save_copies": 9120,
+    "escape_clones": 64,
+    "bwd_input_copies": 2304,
+    "B_replays": 1152,
+    "grad_in_clones": 1536
+  },
+  "cg_log": [],
+  "max_reserved_gib": 58.86328125
+}

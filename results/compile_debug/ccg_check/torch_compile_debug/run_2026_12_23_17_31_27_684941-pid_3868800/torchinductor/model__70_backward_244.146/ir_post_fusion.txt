@@ -1,0 +1,66 @@
+op0: SchedulerNode(ComputedBuffer)
+op0.writes = [MemoryDep('buf0', c0, {c0: 196608})]
+op0.unmet_dependencies = []
+op0.met_dependencies = []
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('cuda:0', torch.float32, size=[4, 384, 128], stride=[49152, 128, 1])
+    buf0.users = [NodeUser(node=SchedulerNode(name='op1'), can_inplace=False, is_weak=False)]
+]
+op0.group.device = cuda:0
+op0.group.iteration = (196608, 1)
+op0.sizes = ((196608,), ())
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[4, 384, 128], stride=[49152, 128, 1])
+class op0_loop_body:
+    var_ranges = {p0: 196608}
+    index0 = p0
+    def body(self, ops):
+        constant = ops.constant(0.0, torch.float32)
+        get_index = self.get_index('index0')
+        store = ops.store('buf0', get_index, constant, None)
+        return store
+
+
+op1: SchedulerNode(ComputedBuffer)
+op1.writes = [   MemoryDep('buf1', 49152*c0 + c2 + 128*tmp0, {c0: 4, c1: 3481, c2: 128}, atomic_add)]
+op1.unmet_dependencies = [StarDep(name='buf0', mode='atomic_add')]
+op1.met_dependencies = 
+    [   MemoryDep('primals_6', c1, {c0: 4, c1: 3481}),
+        MemoryDep('scatter', 3488*c0 + c1, {c0: 4, c1: 3481}),
+        MemoryDep('tangents_1', c0, {c0: 1782272})]
+op1.outputs = [
+    buf1: ComputedBuffer
+    buf1.layout = MutationLayoutSHOULDREMOVE('cuda:0', torch.float32, size=[4, 384, 128], stride=[49152, 128, 1])
+    buf1.mutations = ['buf0']
+    buf1.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op1.group.device = cuda:0
+op1.group.iteration = (1782272, 1)
+op1.sizes = ((4, 3481, 128), ())
+scatter_layout = FixedLayout('cuda:0', torch.int64, size=[4, 3482], stride=[3488, 1])
+primals_6_layout = FixedLayout('cuda:0', torch.bool, size=[1, 3481], stride=[3481, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.float32, size=[4, 3481, 128], stride=[445568, 128, 1])
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[4, 384, 128], stride=[49152, 128, 1])
+buf1_layout = MutationLayoutSHOULDREMOVE('cuda:0', torch.float32, size=[4, 384, 128], stride=[49152, 128, 1])
+class op1_loop_body:
+    var_ranges = {p0: 4, p1: 3481, p2: 128}
+    index0 = 3488*p0 + p1
+    index1 = p1
+    index2 = 445568*p0 + 128*p1 + p2
+    index3 = 128*indirect0 + 49152*p0 + p2
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('scatter', get_index)
+        set_indirect0 = self.set_indirect0(load)
+        get_index_1 = self.get_index('index1')
+        load_1 = ops.load('primals_6', get_index_1)
+        logical_not = ops.logical_not(load_1)
+        get_index_2 = self.get_index('index2')
+        load_2 = ops.load('tangents_1', get_index_2)
+        constant = ops.constant(0.0, torch.float32)
+        where = ops.where(logical_not, constant, load_2)
+        get_index_3 = self.get_index('index3')
+        store = ops.store('buf1', get_index_3, where, 'atomic_add')
+        return store
+
+

@@ -1,0 +1,50 @@
+op0: NopKernelSchedulerNode(ComputedBuffer)
+op0.writes = [MemoryDep('buf0', d0, {d0: 0})]
+op0.unmet_dependencies = []
+op0.met_dependencies = []
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('cuda:0', torch.float32, size=[147456], stride=[1])
+    buf0.users = [NodeUser(node=ExternKernelSchedulerNode(name='op2'), can_inplace=False, is_weak=False)]
+]
+
+
+op1: NopKernelSchedulerNode(ComputedBuffer)
+op1.writes = [MemoryDep('buf1', d0, {d0: 0})]
+op1.unmet_dependencies = []
+op1.met_dependencies = []
+op1.outputs = [
+    buf1: ComputedBuffer
+    buf1.layout = FixedLayout('cuda:0', torch.float32, size=[147456], stride=[1])
+    buf1.users = [NodeUser(node=ExternKernelSchedulerNode(name='op2'), can_inplace=False, is_weak=False)]
+]
+
+
+op2: ExternKernelSchedulerNode(UserDefinedTritonKernel)
+op2.writes = [StarDep(name='buf2', mode=None), StarDep(name='buf3', mode=None)]
+op2.unmet_dependencies = [StarDep(name='buf0', mode=None), StarDep(name='buf1', mode=None)]
+op2.met_dependencies = [StarDep(name='arg0_1', mode=None)]
+op2.outputs = [
+    buf2: MutationOutput
+    buf2.layout = NoneLayout(device=device(type='cuda', index=0), size=[0], stride=[0])
+    buf2.mutations = ['buf0']
+    buf2.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+    buf3: MutationOutput
+    buf3.layout = NoneLayout(device=device(type='cuda', index=0), size=[0], stride=[0])
+    buf3.mutations = ['buf1']
+    buf3.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op2.node.kernel = None
+
+
+op3: NopKernelSchedulerNode(ComputedBuffer)
+op3.writes = [MemoryDep('buf4', 128*d0 + d1, {d0: 0, d1: 0})]
+op3.unmet_dependencies = []
+op3.met_dependencies = []
+op3.outputs = [
+    buf4: ComputedBuffer
+    buf4.layout = FixedLayout('cuda:0', torch.float32, size=[147456, 128], stride=[128, 1])
+    buf4.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+
+

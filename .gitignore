@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+results/*.sqlite
+report/*.aux
+report/*.log
+report/*.out
+run_profile.sh

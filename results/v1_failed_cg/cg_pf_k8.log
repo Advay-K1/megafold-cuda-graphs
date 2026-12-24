@@ -1,0 +1,74 @@
+[2026-12-22 20:53:32,009] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Type checking is disabled.
+Debugging is disabled.
+Loading CCD component SMILES strings from data/ccd_data/components_smiles.json.
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:347.)
+  accum.append(directions[dim_slice])
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:357.)
+  accum.append(directions[dim_slice])
+[cg] pairformer: 6 graphed units of 8 block(s)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage before templateembedder:  | mem_allocated: 2.7709 GB | max_mem_allocated: 6.1894 GB | cache_allocated: 6.3535 GB | max_cache_allocated: 6.3535 GB
+Time taken template embedder: 0.07108139991760254
+Memory usage after templateembedder:  | mem_allocated: 3.3691 GB | max_mem_allocated: 6.2575 GB | cache_allocated: 8.0430 GB | max_cache_allocated: 8.0430 GB
+Memory usage before msamodule:  | mem_allocated: 3.3691 GB | max_mem_allocated: 6.2575 GB | cache_allocated: 8.0430 GB | max_cache_allocated: 8.0430 GB
+Time taken msa module: 0.061902761459350586
+Memory usage after msamodule:  | mem_allocated: 4.2960 GB | max_mem_allocated: 6.2575 GB | cache_allocated: 8.0430 GB | max_cache_allocated: 8.0430 GB
+Memory usage before pairformer:  | mem_allocated: 4.2960 GB | max_mem_allocated: 6.2575 GB | cache_allocated: 8.0430 GB | max_cache_allocated: 8.0430 GB
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/autograd/graph.py:865: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Time taken pairformer: 4.949900388717651
+Memory usage after pairformer:  | mem_allocated: 7.2544 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 25.7637 GB | max_cache_allocated: 44.1914 GB
+Memory usage before templateembedder:  | mem_allocated: 7.3970 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 25.7637 GB | max_cache_allocated: 44.1914 GB
+Time taken template embedder: 0.020367860794067383
+Memory usage after templateembedder:  | mem_allocated: 7.9254 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6094 GB | max_cache_allocated: 44.1914 GB
+Memory usage before msamodule:  | mem_allocated: 7.9254 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6094 GB | max_cache_allocated: 44.1914 GB
+Time taken msa module: 0.05045652389526367
+Memory usage after msamodule:  | mem_allocated: 7.3975 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6094 GB | max_cache_allocated: 44.1914 GB
+Memory usage before pairformer:  | mem_allocated: 7.3975 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6094 GB | max_cache_allocated: 44.1914 GB
+Time taken pairformer: 0.09284806251525879
+Memory usage after pairformer:  | mem_allocated: 7.3266 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6094 GB | max_cache_allocated: 44.1914 GB
+Memory usage before templateembedder:  | mem_allocated: 7.4332 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6094 GB | max_cache_allocated: 44.1914 GB
+Time taken template embedder: 0.09978103637695312
+Memory usage after templateembedder:  | mem_allocated: 7.9621 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6094 GB | max_cache_allocated: 44.1914 GB
+Memory usage before msamodule:  | mem_allocated: 7.9621 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6094 GB | max_cache_allocated: 44.1914 GB
+Time taken msa module: 0.2510077953338623
+Memory usage after msamodule:  | mem_allocated: 7.3982 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6113 GB | max_cache_allocated: 44.1914 GB
+Memory usage before pairformer:  | mem_allocated: 7.3982 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6113 GB | max_cache_allocated: 44.1914 GB
+Time taken pairformer: 0.09242415428161621
+Memory usage after pairformer:  | mem_allocated: 7.3274 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6113 GB | max_cache_allocated: 44.1914 GB
+Memory usage before templateembedder:  | mem_allocated: 7.4340 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.6113 GB | max_cache_allocated: 44.1914 GB
+Time taken template embedder: 0.0997166633605957
+Memory usage after templateembedder:  | mem_allocated: 7.9626 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.7520 GB | max_cache_allocated: 44.1914 GB
+Memory usage before msamodule:  | mem_allocated: 7.9626 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.7520 GB | max_cache_allocated: 44.1914 GB
+Time taken msa module: 0.2506532669067383
+Memory usage after msamodule:  | mem_allocated: 7.3976 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.7520 GB | max_cache_allocated: 44.1914 GB
+Memory usage before pairformer:  | mem_allocated: 7.3976 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.7520 GB | max_cache_allocated: 44.1914 GB
+Time taken pairformer: 0.09273028373718262
+Memory usage after pairformer:  | mem_allocated: 7.3268 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.7520 GB | max_cache_allocated: 44.1914 GB
+Memory usage before diffusion module:  | mem_allocated: 7.1343 GB | max_mem_allocated: 25.2704 GB | cache_allocated: 29.7520 GB | max_cache_allocated: 44.1914 GB
+Time taken diffusionmodule: 1.7374513149261475
+Memory usage after diffusion module:  | mem_allocated: 32.2576 GB | max_mem_allocated: 32.3869 GB | cache_allocated: 50.9551 GB | max_cache_allocated: 50.9551 GB
+MSAModule forward time over the steps: [0.061901092529296875, 0.05045437812805176, 0.2510063648223877, 0.25065159797668457]
+TemplateEmbedder forward time over the steps: [0.07107949256896973, 0.020366668701171875, 0.09977984428405762, 0.0997152328491211]
+Pairformer forward time over the steps: [4.9498984813690186, 0.09284687042236328, 0.0924234390258789, 0.09272909164428711]
+DiffusionModule forward time over the steps: [1.7374491691589355]
+Memory usage after fwd pass:  | mem_allocated: 32.8149 GB | max_mem_allocated: 34.9847 GB | cache_allocated: 53.8145 GB | max_cache_allocated: 53.8145 GB
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/profiling/profile_step.py", line 371, in <module>
+[rank0]:     loss = train_step()
+[rank0]:            ^^^^^^^^^^^^
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/profiling/profile_step.py", line 306, in train_step
+[rank0]:     loss.backward()
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_tensor.py", line 630, in backward
+[rank0]:     torch.autograd.backward(
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/autograd/__init__.py", line 364, in backward
+[rank0]:     _engine_run_backward(
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/autograd/graph.py", line 865, in _engine_run_backward
+[rank0]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [torch.cuda.FloatTensor [1, 384, 384]] is at version 4; expected version 3 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True).
+[rank0]:[W1222 20:53:54.852923077 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

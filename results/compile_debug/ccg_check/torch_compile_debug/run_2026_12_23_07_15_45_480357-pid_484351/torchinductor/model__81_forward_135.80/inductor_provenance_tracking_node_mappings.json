@@ -1,0 +1,1 @@
+{"preToPost": {"atom_decoder_input": ["add"]}, "postToPre": {"add": ["atom_decoder_input"]}, "cppCodeToPost": {"triton_poi_fused_add_0:1": ["add"]}, "postToCppCode": {"add": ["triton_poi_fused_add_0:1"]}}

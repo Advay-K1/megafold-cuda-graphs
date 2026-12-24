@@ -1,0 +1,9 @@
+class <lambda>(torch.nn.Module):
+    def forward(self, arg0_1: "bf16[188082, 16]", arg1_1: "bf16[16, 4]", arg2_1: "bf16[188082, 4]", arg3_1: "bf16[188082]", arg4_1: "bf16[188082]", arg5_1: "bf16[16]", arg6_1: "bf16[16]"):
+        # File: /u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/FusedLayernormLinear/fused_layernorm_linear.py:402 in torch_dynamo_resume_in_layernorm_linear_forward_at_400, code: _second_forward_kernel[grid](
+        triton_kernel_wrapper_mutation = torch.ops.higher_order.triton_kernel_wrapper_mutation(kernel_idx = 14, constant_args_idx = 12, grid = [(1470, 1, 1)], tma_descriptor_metadata = {}, kwargs = {'a_ptr': arg0_1, 'b_ptr': arg1_1, 'c_ptr': arg2_1, 'WEIGHT': arg5_1, 'BIAS': arg6_1, 'Mean_ptr': arg3_1, 'RSTD_ptr': arg4_1});  arg0_1 = arg1_1 = arg5_1 = arg6_1 = arg3_1 = arg4_1 = triton_kernel_wrapper_mutation = None
+        
+        # File: /u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/FusedLayernormLinear/fused_layernorm_linear.py:508 in forward, code: c, X, linear_weight, Mean, RSTD = layernorm_linear_forward(X, linear_weight, linear_bias, WEIGHT, BIAS, has_layernorm_bias, has_linear_bias, supported_configs[0])
+        view_1: "bf16[1, 129, 27, 54, 4]" = torch.ops.aten.reshape.default(arg2_1, [1, 129, 27, 54, 4]);  arg2_1 = None
+        return (view_1,)
+        

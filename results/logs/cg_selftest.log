@@ -1,0 +1,32 @@
+[2026-12-23 17:16:51,296] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /tmp/mf_prof_triton_3844005: No such file or directory
+Type checking is disabled.
+Debugging is disabled.
+Loading CCD component SMILES strings from data/ccd_data/components_smiles.json.
+[PASS] eager vs eager (noise floor): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.08e-03 param=5.95e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/autograd/graph.py:865: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[PASS] pairformer k=1 step1 (capture): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.50e-03 param=6.26e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] pairformer k=1 step2 (replay): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=3.76e-03 param=5.73e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] pairformer k=1 step3 (replay): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.50e-03 param=6.33e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+   stats: {'input_copies': 31, 'shared_buf_MiB': 12, 'captured_units': 4, 'capture_ms': 282, 'F_replays': 36, 'save_copies': 54, 'escape_clones': 18, 'bwd_input_copies': 24, 'B_replays': 12, 'grad_in_clones': 24}
+[PASS] pairformer k=2 step1 (capture): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.50e-03 param=6.24e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] pairformer k=2 step2 (replay): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=3.76e-03 param=5.74e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] pairformer k=2 step3 (replay): loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.50e-03 param=6.29e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+   stats: {'input_copies': 31, 'shared_buf_MiB': 12, 'captured_units': 2, 'capture_ms': 263, 'F_replays': 18, 'save_copies': 18, 'escape_clones': 18, 'bwd_input_copies': 12, 'B_replays': 6, 'grad_in_clones': 12}
+[PASS] ckpt-interceptor (sublayer) step1: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=4.51e-03 param=6.32e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] ckpt-interceptor (sublayer) step2: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=2.82e-03 param=5.02e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+   stats: {'escape_guards': 1, 'ckpt_calls:pairformer': 72, 'input_copies': 21, 'shared_buf_MiB': 12, 'captured_units': 12, 'capture_ms': 283, 'F_replays': 72, 'save_copies': 126, 'escape_clones': 12, 'bwd_input_copies': 48, 'B_replays': 24, 'grad_in_clones': 32}
+[PASS] multi-call x3 pairformer k=1 step1: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=1.99e-03 param=3.41e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] multi-call x3 pairformer k=1 step2: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=2.24e-03 param=3.63e-03 worst_param=layers.0.0.tri_attn_ending.fn.attn.to_q.weight missing=0
+   stats: {'input_copies': 37, 'shared_buf_MiB': 12, 'captured_units': 4, 'capture_ms': 275, 'F_replays': 40, 'save_copies': 60, 'escape_clones': 20, 'bwd_input_copies': 48, 'B_replays': 24, 'grad_in_clones': 48, 'grad_unalias_clones': 408}
+[PASS] multi-call x3 pairformer k=2 step1: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=1.99e-03 param=3.42e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] multi-call x3 pairformer k=2 step2: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=1.78e-03 param=3.30e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+   stats: {'input_copies': 37, 'shared_buf_MiB': 12, 'captured_units': 2, 'capture_ms': 269, 'F_replays': 20, 'save_copies': 20, 'escape_clones': 20, 'bwd_input_copies': 24, 'B_replays': 12, 'grad_in_clones': 24, 'grad_unalias_clones': 408}
+[PASS] multi-call x3 ckpt-interceptor step1: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=1.91e-03 param=3.37e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+[PASS] multi-call x3 ckpt-interceptor step2: loss=0.00e+00 out=0.00e+00 gs=0.00e+00 gp=2.04e-03 param=3.40e-03 worst_param=layers.0.0.tri_mult_outgoing.combined.linear_weight missing=0
+   stats: {'escape_guards': 1, 'ckpt_calls:pairformer': 120, 'input_copies': 37, 'shared_buf_MiB': 12, 'captured_units': 12, 'capture_ms': 283, 'F_replays': 120, 'save_copies': 210, 'escape_clones': 20, 'bwd_input_copies': 144, 'B_replays': 72, 'grad_in_clones': 96, 'grad_unalias_clones': 408}
+[PASS] dropout: recompute (B graph) == forward (F graph) output, max|diff|=0.000e+00 over 8 tensors
+[PASS] dropout: recompute (B graph) == forward (F graph) output, max|diff|=0.000e+00 over 8 tensors
+[PASS] dropout masks change between steps: rel diff of outputs=1.805e-02
+SELFTEST PASSED
