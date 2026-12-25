@@ -1,0 +1,1 @@
+{"preToPost": {"triton_kernel_wrapper_mutation": ["triton_kernel_wrapper_mutation"]}, "postToPre": {"triton_kernel_wrapper_mutation": ["triton_kernel_wrapper_mutation"]}, "cppCodeToPost": {"_second_forward_kernel_0:1": ["triton_kernel_wrapper_mutation"]}, "postToCppCode": {"triton_kernel_wrapper_mutation": ["_second_forward_kernel_0:1"]}}

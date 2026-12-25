@@ -1,0 +1,27 @@
+[2026-12-25 01:39:16,974] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Warning: The cache directory for DeepSpeed Triton autotune, /u/akadam2/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+Type checking is disabled.
+Debugging is disabled.
+Loading CCD component SMILES strings from data/ccd_data/components_smiles.json.
+2026-12-25 01:39:38.748 | INFO     | megafold.inputs:__init__:5803 - Number of PDB mmCIF files loaded by PDBDataset: 3
+PDBDataset: 3 files
+building input_features
+taking input_features from cache
+building msas
+building msas from scratch
+{"file_id": "7zh0-assembly1", "filepath": "('/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/zh/7zh0-assembly1.cif',)", "full_num_tokens": 495, "full_num_atoms": 3869, "num_chains": 1, "chain_ids": "A", "resolution": -1.0, "release_date": "2022-11-09", "crop_tokens": 384, "crop_atoms": 3024, "tokens_by_type": {"protein": 384, "rna": 0, "dna": 0, "ligand": 0, "metal_ion": 0}, "crop_chains": 1, "msa_rows": 16384, "msa_rows_valid": 16384, "templates": 4, "templates_valid": 0, "templates_nonzero": 4, "resolved_atoms": null, "crop_seed": 0}
+building input_features
+taking input_features from cache
+building msas
+building msas from scratch
+{"file_id": "7y8u-assembly1", "filepath": "('/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/y8/7y8u-assembly1.cif',)", "full_num_tokens": 718, "full_num_atoms": 5889, "num_chains": 2, "chain_ids": "A-B", "resolution": 2.1, "release_date": "2022-10-12", "crop_tokens": 384, "crop_atoms": 3136, "tokens_by_type": {"protein": 384, "rna": 0, "dna": 0, "ligand": 0, "metal_ion": 0}, "crop_chains": 2, "msa_rows": 2994, "msa_rows_valid": 2994, "templates": 4, "templates_valid": 0, "templates_nonzero": 4, "resolved_atoms": 3136, "crop_seed": 0}
+building input_features
+taking input_features from cache
+building msas
+building msas from scratch
+Traceback (most recent call last):
+  File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/profiling/real_data.py", line 183, in <module>
+    assert info["crop_tokens"] == kw["crop_size"], f"{fid}: crop has {info['crop_tokens']} tokens"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 7xxb-assembly1: crop has 375 tokens
+build exit=1

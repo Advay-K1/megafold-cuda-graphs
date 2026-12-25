@@ -23,10 +23,13 @@ directory and use `configs/megafold_1x1.yaml`. MegaFold's own source is not modi
 | `cuda_graphs.py` | Graphed activation checkpointing: per unit, a forward graph plus a recompute+backward graph, with dropout-consistent RNG and a shared memory pool |
 | `cg_selftest.py` | Correctness self-test on a small Pairformer stack (graphed vs eager, multiple calls per step, dropout masks) |
 | `run_all.sh` | Slurm job (NCSA DeltaAI): self-test, eager and compile CUDA-graph sweeps, Nsight profiles. Select parts with `PHASES="prof cg ccg"` |
-| `report/` | LaTeX report on the `torch.compile` runs |
+| `real_data.py`, `build_real.sh` | Build real 384-token batches from MegaFold's PDB sample dataset (real MSAs; rejects dummy MSAs; loads `omnifold`-pickled caches) |
+| `run_real.sh`, `run_real2.sh` | Slurm jobs for the real-protein runs: compile baseline vs compile + CUDA graphs (Full and No-MSA configs) |
+| `summarize_real.py` | Collects the real-protein results into `results/real/summary.json` |
+| `report/` | LaTeX reports: `megafold_compile_cg_short` (synthetic input), `megafold_real_data_cg` (real proteins) |
 | `results/` | Per-run `*_run.json` (timings, memory), `*_analysis.json` (profile analysis), `.nsys-rep` traces, CUDA-graph sweep JSONs (`cg_*` eager, `ccg_*` compile), logs, `TORCH_COMPILE_DEBUG` dumps |
 
-SQLite exports (`*.sqlite`) are not committed. Regenerate them with
+SQLite exports (`*.sqlite`) and the real batches (`real_batches/`, ~2 GB) are not committed. Regenerate them with
 `nsys export --type sqlite -o results/<run>.sqlite results/<run>.nsys-rep`.
 
 ## Running
@@ -41,3 +44,15 @@ python profiling/profile_step.py --mode compile --cg-pf-k 1 --cg-stacks msa,temp
 
 `--cg-pf-k K` graphs K Pairformer blocks per graph. `--cg-stacks` graphs every checkpointed sublayer of the listed
 stacks (`pairformer, msa, template, diffusion, distogram`).
+
+### Real proteins
+
+Download MegaFold's README sample dataset (val mmCIFs, MSA/template caches, `val_inputs`, CCD), then:
+
+```bash
+sbatch profiling/build_real.sh     # writes profiling/real_batches/<id>.pt (needs a GPU node: MegaFold imports Triton)
+sbatch profiling/run_real.sh       # baseline + Full CG config
+sbatch profiling/run_real2.sh      # No-MSA CG config, expandable_segments retry
+python3 profiling/summarize_real.py
+python profiling/profile_step.py --mode compile --batch-file profiling/real_batches/7y8u-assembly1.pt ...
+```

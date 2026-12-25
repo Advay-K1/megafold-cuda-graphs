@@ -1,0 +1,1 @@
+{"preToPost": {"to_6": ["convert_element_type"]}, "postToPre": {"convert_element_type": ["to_6"]}, "cppCodeToPost": {"triton_poi_fused__to_copy_0:1": ["convert_element_type"]}, "postToCppCode": {"convert_element_type": ["triton_poi_fused__to_copy_0:1"]}}

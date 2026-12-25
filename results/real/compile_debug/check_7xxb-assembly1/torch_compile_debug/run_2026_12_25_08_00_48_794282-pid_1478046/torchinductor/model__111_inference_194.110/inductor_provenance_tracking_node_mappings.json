@@ -1,0 +1,1 @@
+{"preToPost": {"diff": ["lift_fresh_copy"]}, "postToPre": {"lift_fresh_copy": ["diff"]}, "cppCodeToPost": {"cpp_fused_lift_fresh_0:1": ["lift_fresh_copy"]}, "postToCppCode": {"lift_fresh_copy": ["cpp_fused_lift_fresh_0:1"]}}

@@ -1,0 +1,25 @@
+op0: SchedulerNode(ComputedBuffer)
+op0.writes = [MemoryDep('buf0', c0, {c0: 3024})]
+op0.unmet_dependencies = []
+op0.met_dependencies = [MemoryDep('_tensor_constant0', c0, {c0: 3024})]
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('cpu', torch.bool, size=[3024], stride=[1])
+    buf0.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op0.group.device = cpu
+op0.group.iteration = ((3024,), ())
+op0.sizes = ([3024], [])
+_tensor_constant0_layout = FixedLayout('cpu', torch.bool, size=[3024], stride=[1])
+buf0_layout = FixedLayout('cpu', torch.bool, size=[3024], stride=[1])
+class op0_loop_body:
+    var_ranges = {p0: 3024}
+    index0 = p0
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('_tensor_constant0', get_index)
+        get_index_1 = self.get_index('index0')
+        store = ops.store('buf0', get_index_1, load, None)
+        return store
+
+

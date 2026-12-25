@@ -1,0 +1,11 @@
+Graph break from `Tensor.item()`, consider setting:
+    torch._dynamo.config.capture_scalar_outputs = True
+or:
+    env TORCHDYNAMO_CAPTURE_SCALAR_OUTPUTS=1
+to include these operations in the captured graph.
+
+Graph break: from user code at:
+  File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 5363, in torch_dynamo_resume_in_permute_atoms_at_5341
+    if alignment_mask.sum().item() < min_num_atoms_required:
+
+

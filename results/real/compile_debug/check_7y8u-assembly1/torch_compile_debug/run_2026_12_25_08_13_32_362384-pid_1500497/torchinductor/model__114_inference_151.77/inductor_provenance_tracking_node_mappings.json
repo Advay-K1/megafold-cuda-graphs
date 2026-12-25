@@ -1,0 +1,1 @@
+{"preToPost": {"alignment_mask": ["mul"], "sum_1": ["sum_1"]}, "postToPre": {"mul": ["alignment_mask"], "sum_1": ["sum_1"]}, "cppCodeToPost": {"triton_red_fused_mul_sum_0:1": ["mul", "sum_1"]}, "postToCppCode": {"mul": ["triton_red_fused_mul_sum_0:1"], "sum_1": ["triton_red_fused_mul_sum_0:1"]}}

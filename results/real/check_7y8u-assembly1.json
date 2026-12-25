@@ -1,0 +1,104 @@
+{
+ "mode": "compile",
+ "noise_floor": {
+  "loss_a": 7.117619514465332,
+  "loss_b": 7.117619514465332,
+  "global_rel": 0.0010093244491145015,
+  "worst": [
+   [
+    "diffusion_module.atom_feat_to_atom_pos_update.BIAS",
+    0.243879035115242
+   ],
+   [
+    "pairformer.layers.8.1.fn.attn.to_q.bias",
+    0.01209633331745863
+   ],
+   [
+    "pairformer.layers.22.1.fn.attn.to_q.bias",
+    0.009771100245416164
+   ],
+   [
+    "pairformer.layers.33.1.fn.attn.to_q.bias",
+    0.008823499083518982
+   ],
+   [
+    "pairformer.layers.2.1.fn.attn.to_q.bias",
+    0.00880075991153717
+   ]
+  ],
+  "missing": []
+ },
+ "capture_step": {
+  "loss_a": 7.117619514465332,
+  "loss_b": 7.117619514465332,
+  "global_rel": 0.000995745649561286,
+  "worst": [
+   [
+    "diffusion_module.atom_feat_to_atom_pos_update.BIAS",
+    0.43749815225601196
+   ],
+   [
+    "pairformer.layers.8.1.fn.attn.to_q.bias",
+    0.013195040635764599
+   ],
+   [
+    "pairformer.layers.12.1.fn.attn.to_q.bias",
+    0.010204289108514786
+   ],
+   [
+    "pairformer.layers.8.1.fn.to_attn_bias.0.linear_weight",
+    0.008899572305381298
+   ],
+   [
+    "pairformer.layers.3.1.fn.attn.to_q.bias",
+    0.007726497948169708
+   ]
+  ],
+  "missing": []
+ },
+ "replay_step": {
+  "loss_a": 7.117619514465332,
+  "loss_b": 7.117620468139648,
+  "global_rel": 0.001000341260805726,
+  "worst": [
+   [
+    "diffusion_module.atom_feat_to_atom_pos_update.BIAS",
+    0.333103746175766
+   ],
+   [
+    "pairformer.layers.8.1.fn.attn.to_q.bias",
+    0.01437915675342083
+   ],
+   [
+    "pairformer.layers.22.1.fn.attn.to_q.bias",
+    0.009345494210720062
+   ],
+   [
+    "pairformer.layers.12.1.fn.attn.to_q.bias",
+    0.008718620054423809
+   ],
+   [
+    "pairformer.layers.3.1.fn.attn.to_q.bias",
+    0.008428706787526608
+   ]
+  ],
+  "missing": []
+ },
+ "stats": {
+  "escape_guards": 6,
+  "ckpt_calls:template": 16,
+  "input_copies": 387,
+  "shared_buf_MiB": 1374,
+  "captured_units": 186,
+  "capture_ms": 8614,
+  "F_replays": 2088,
+  "save_copies": 2474,
+  "escape_clones": 102,
+  "ckpt_calls:msa": 128,
+  "ckpt_calls:diffusion": 1560,
+  "bwd_input_copies": 4940,
+  "B_replays": 1692,
+  "grad_in_clones": 4144
+ },
+ "log": []
+}

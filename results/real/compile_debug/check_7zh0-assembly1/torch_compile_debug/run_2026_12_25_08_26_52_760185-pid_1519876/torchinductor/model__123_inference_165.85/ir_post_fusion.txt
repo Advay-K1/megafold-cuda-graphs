@@ -1,0 +1,176 @@
+op0: SchedulerNode(ComputedBuffer)
+op0.writes = [MemoryDep('buf0', c0, {c0: 98})]
+op0.unmet_dependencies = []
+op0.met_dependencies = 
+    [   MemoryDep('arg0_1', c0, {c0: 444528}),
+        MemoryDep('arg1_1', c0, {c0: 444528}),
+        MemoryDep('arg2_1', 1512*c0 + ((c1//3)), {c0: 98, c1: 4536})]
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('cuda:0', torch.float32, size=[49, 2], stride=[2, 1])
+    buf0.users = [NodeUser(node=SchedulerNode(name='op1'), can_inplace=False, is_weak=False)]
+]
+op0.group.device = cuda:0
+op0.group.iteration = (98, 4536)
+op0.sizes = ((98,), (4536,))
+arg2_1_layout = FixedLayout('cuda:0', torch.bool, size=[49, 3024], stride=[3024, 1])
+arg1_1_layout = FixedLayout('cuda:0', torch.float32, size=[49, 3024, 3], stride=[9072, 3, 1])
+arg0_1_layout = FixedLayout('cuda:0', torch.float32, size=[49, 3024, 3], stride=[9072, 3, 1])
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[49, 2], stride=[2, 1])
+class op0_loop_body:
+    var_ranges = {p0: 98, p1: 4536}
+    index0 = 1512*p0 + ((p1//3))
+    index1 = 4536*p0 + p1
+    index2 = p0
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('arg2_1', get_index)
+        logical_not = ops.logical_not(load)
+        get_index_1 = self.get_index('index1')
+        load_1 = ops.load('arg1_1', get_index_1)
+        constant = ops.constant(0.0, torch.float32)
+        where = ops.where(logical_not, constant, load_1)
+        get_index_2 = self.get_index('index0')
+        load_2 = ops.load('arg2_1', get_index_2)
+        logical_not_1 = ops.logical_not(load_2)
+        get_index_3 = self.get_index('index1')
+        load_3 = ops.load('arg0_1', get_index_3)
+        constant_1 = ops.constant(0.0, torch.float32)
+        where_1 = ops.where(logical_not_1, constant_1, load_3)
+        sub = ops.sub(where, where_1)
+        mul = ops.mul(sub, sub)
+        reduction = ops.reduction(torch.float32, torch.float32, 'sum', mul)
+        get_index_4 = self.get_index('index2')
+        store_reduction = ops.store_reduction('buf0', get_index_4, reduction)
+        return None
+
+
+op1: SchedulerNode(ComputedBuffer)
+op1.writes = [MemoryDep('buf1', c0, {c0: 49})]
+op1.unmet_dependencies = [MemoryDep('buf0', c0, {c0: 98})]
+op1.met_dependencies = []
+op1.outputs = [
+    buf1: ComputedBuffer
+    buf1.layout = FixedLayout('cuda:0', torch.float32, size=[49], stride=[1])
+    buf1.users = [NodeUser(node=SchedulerNode(name='op3'), can_inplace=True, is_weak=False)]
+]
+op1.group.device = cuda:0
+op1.group.iteration = (49, 2)
+op1.sizes = ((49,), (2,))
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[49, 2], stride=[2, 1])
+buf1_layout = FixedLayout('cuda:0', torch.float32, size=[49], stride=[1])
+class op1_loop_body:
+    var_ranges = {p0: 49, p1: 2}
+    index0 = 2*p0 + p1
+    index1 = p0
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('buf0', get_index)
+        reduction = ops.reduction(torch.float32, torch.float32, 'sum', load)
+        get_index_1 = self.get_index('index1')
+        store_reduction = ops.store_reduction('buf1', get_index_1, reduction)
+        return None
+
+
+op2_op3: FusedSchedulerNode(SchedulerNode,SchedulerNode)
+op2_op3.writes = [MemoryDep('buf2', d0, {d0: 49}), MemoryDep('buf3', d0, {d0: 49})]
+op2_op3.unmet_dependencies = [MemoryDep('buf1', d0, {d0: 49})]
+op2_op3.met_dependencies = [MemoryDep('arg2_1', 3024*d0 + d1, {d0: 49, d1: 3024})]
+op2_op3.outputs = [
+    buf2: ComputedBuffer
+    buf2.layout = FixedLayout('cuda:0', torch.int64, size=[49], stride=[1])
+    buf2.users = [NodeUser(node=SchedulerNode(name='op3'), can_inplace=True, is_weak=False)]
+    buf3: ComputedBuffer
+    buf3.layout = FixedLayout('cuda:0', torch.float32, size=[49], stride=[1])
+    buf3.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op2_op3.snodes[0] =
+op2: SchedulerNode(ComputedBuffer)
+op2.writes = [MemoryDep('buf2', c0, {c0: 49})]
+op2.unmet_dependencies = []
+op2.met_dependencies = [MemoryDep('arg2_1', c0, {c0: 148176})]
+op2.outputs = [
+    buf2: ComputedBuffer
+    buf2.layout = FixedLayout('cuda:0', torch.int64, size=[49], stride=[1])
+    buf2.users = [NodeUser(node=SchedulerNode(name='op3'), can_inplace=True, is_weak=False)]
+]
+op2.group.device = cuda:0
+op2.group.iteration = (49, 3024)
+op2.sizes = ((49,), (3024,))
+arg2_1_layout = FixedLayout('cuda:0', torch.bool, size=[49, 3024], stride=[3024, 1])
+buf2_layout = FixedLayout('cuda:0', torch.int64, size=[49], stride=[1])
+class op2_loop_body:
+    var_ranges = {p0: 49, p1: 3024}
+    index0 = 3024*p0 + p1
+    index1 = p0
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('arg2_1', get_index)
+        to_dtype = ops.to_dtype(load, torch.int64, src_dtype = torch.bool)
+        reduction = ops.reduction(torch.int64, torch.int64, 'sum', to_dtype)
+        get_index_1 = self.get_index('index1')
+        store_reduction = ops.store_reduction('buf2', get_index_1, reduction)
+        return None
+op2_op3.snodes[1] =
+op3: SchedulerNode(ComputedBuffer)
+op3.writes = [MemoryDep('buf3', c0, {c0: 49})]
+op3.unmet_dependencies = [MemoryDep('buf1', c0, {c0: 49}), MemoryDep('buf2', c0, {c0: 49})]
+op3.met_dependencies = []
+op3.outputs = [
+    buf3: ComputedBuffer
+    buf3.layout = FixedLayout('cuda:0', torch.float32, size=[49], stride=[1])
+    buf3.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op3.group.device = cuda:0
+op3.group.iteration = (49, 1)
+op3.sizes = ((49,), ())
+buf1_layout = FixedLayout('cuda:0', torch.float32, size=[49], stride=[1])
+buf2_layout = FixedLayout('cuda:0', torch.int64, size=[49], stride=[1])
+buf3_layout = FixedLayout('cuda:0', torch.float32, size=[49], stride=[1])
+class op3_loop_body:
+    var_ranges = {p0: 49}
+    index0 = p0
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('buf1', get_index)
+        get_index_1 = self.get_index('index0')
+        load_1 = ops.load('buf2', get_index_1)
+        to_dtype = ops.to_dtype(load_1, torch.float32, src_dtype = torch.int64)
+        truediv = ops.truediv(load, to_dtype)
+        constant = ops.constant(inf, torch.float32)
+        eq = ops.eq(truediv, constant)
+        get_index_2 = self.get_index('index0')
+        load_2 = ops.load('buf1', get_index_2)
+        get_index_3 = self.get_index('index0')
+        load_3 = ops.load('buf2', get_index_3)
+        to_dtype_1 = ops.to_dtype(load_3, torch.float32, src_dtype = torch.int64)
+        truediv_1 = ops.truediv(load_2, to_dtype_1)
+        constant_1 = ops.constant(-inf, torch.float32)
+        eq_1 = ops.eq(truediv_1, constant_1)
+        get_index_4 = self.get_index('index0')
+        load_4 = ops.load('buf1', get_index_4)
+        get_index_5 = self.get_index('index0')
+        load_5 = ops.load('buf2', get_index_5)
+        to_dtype_2 = ops.to_dtype(load_5, torch.float32, src_dtype = torch.int64)
+        truediv_2 = ops.truediv(load_4, to_dtype_2)
+        isnan = ops.isnan(truediv_2)
+        get_index_6 = self.get_index('index0')
+        load_6 = ops.load('buf1', get_index_6)
+        get_index_7 = self.get_index('index0')
+        load_7 = ops.load('buf2', get_index_7)
+        to_dtype_3 = ops.to_dtype(load_7, torch.float32, src_dtype = torch.int64)
+        truediv_3 = ops.truediv(load_6, to_dtype_3)
+        constant_2 = ops.constant(100000000.0, torch.float32)
+        where = ops.where(isnan, constant_2, truediv_3)
+        constant_3 = ops.constant(-3.4028234663852886e+38, torch.float32)
+        where_1 = ops.where(eq_1, constant_3, where)
+        constant_4 = ops.constant(3.4028234663852886e+38, torch.float32)
+        where_2 = ops.where(eq, constant_4, where_1)
+        constant_5 = ops.constant(1e-06, torch.float32)
+        add = ops.add(where_2, constant_5)
+        sqrt = ops.sqrt(add)
+        get_index_8 = self.get_index('index0')
+        store = ops.store('buf3', get_index_8, sqrt, None)
+        return store
+
+

@@ -1,0 +1,1 @@
+{"preToPost": {"tensor": ["full_default"], "res_start_pos": ["cat"], "getitem": ["slice_1"]}, "postToPre": {"full_default": ["tensor"], "cat": ["res_start_pos"], "slice_1": ["getitem"]}, "cppCodeToPost": {"cpp_fused_cat_lift_fresh_0:1": ["cat", "full_default"]}, "postToCppCode": {"cat": ["cpp_fused_cat_lift_fresh_0:1"], "full_default": ["cpp_fused_cat_lift_fresh_0:1"]}}

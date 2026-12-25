@@ -60,6 +60,9 @@ parser.add_argument("--cg-stacks", default="",
                          "pairformer,msa,template,diffusion,distogram (pairformer ignored if --cg-pf-k>0)")
 parser.add_argument("--cg-check", action="store_true",
                     help="correctness check: dropout off, compare loss/grads of eager vs CUDA-graph steps, exit")
+parser.add_argument("--batch-file", default="",
+                    help="real batch saved by real_data.py (torch.save of BatchedAtomInput.dict()); "
+                         "overrides the synthetic example and --seq-len/--msa-depth/--num-templates")
 parser.add_argument("--out", required=True)
 args = parser.parse_args()
 
@@ -212,12 +215,26 @@ cfg = MegaFoldConfig.from_yaml_file(args.config, ["model"])
 model = cfg.create_instance().cuda().train()
 num_params = sum(p.numel() for p in model.parameters())
 
-batch = collate_inputs_to_batched_atom_input(
-    [make_example(args.seq_len, args.msa_depth, args.num_templates, cfg.dim_atom_inputs)],
-    atoms_per_window=model.atoms_per_window,
-)
-batch_kwargs = {k: (v.cuda() if torch.is_tensor(v) else v) for k, v in batch.dict().items()}
+EXAMPLE = {}
+if args.batch_file:
+    _saved = torch.load(args.batch_file, weights_only=False)
+    EXAMPLE = _saved["info"]
+    batch_dict = _saved["batch"]
+else:
+    batch_dict = collate_inputs_to_batched_atom_input(
+        [make_example(args.seq_len, args.msa_depth, args.num_templates, cfg.dim_atom_inputs)],
+        atoms_per_window=model.atoms_per_window,
+    ).dict()
+batch_kwargs = {k: (v.cuda() if torch.is_tensor(v) else v) for k, v in batch_dict.items()}
 num_atoms = int(batch_kwargs["molecule_atom_lens"].sum())
+# report the shapes actually fed to the model (real batches differ from the synthetic defaults)
+args.seq_len = int(batch_kwargs["is_molecule_types"].shape[1])
+args.msa_depth = int(batch_kwargs["msa"].shape[1]) if batch_kwargs.get("msa") is not None else 0
+args.num_templates = (int(batch_kwargs["templates"].shape[1])
+                      if batch_kwargs.get("templates") is not None else 0)
+print(f"[input] {'real ' + EXAMPLE.get('file_id', '?') if args.batch_file else 'synthetic'}: "
+      f"tokens={args.seq_len} atoms={num_atoms} msa_rows={args.msa_depth} templates={args.num_templates}",
+      flush=True)
 
 # ---- section instrumentation ------------------------------------------------------------------------------
 OCC = collections.Counter()
@@ -394,6 +411,7 @@ result = dict(
     num_atoms=num_atoms,
     msa_depth=args.msa_depth,
     num_templates=args.num_templates,
+    example=EXAMPLE or "synthetic",
     recycles=args.recycles,
     batch_size=1,
     confidence_head=False,

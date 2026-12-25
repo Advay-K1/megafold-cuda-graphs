@@ -1,0 +1,33 @@
+[2026-12-25 01:35:13,153] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /u/akadam2/.triton/autotune: No such file or directory
+Warning: The cache directory for DeepSpeed Triton autotune, /u/akadam2/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+Type checking is disabled.
+Debugging is disabled.
+Loading CCD component SMILES strings from data/ccd_data/components_smiles.json.
+2026-12-25 01:35:33.959 | INFO     | megafold.inputs:__init__:5803 - Number of PDB mmCIF files loaded by PDBDataset: 3
+PDBDataset: 3 files
+building input_features
+2026-12-25 01:35:34.068 | WARNING  | megafold.inputs:maybe_transform_to_atom_input:6521 - Failed to convert input PDBInput(mmcif_filepath='/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/zh/7zh0-assembly1.cif', biomol=None, chains=(None, None), num_ligands=None, cropping_config={'contiguous_weight': 0.2, 'spatial_weight': 0.4, 'spatial_interface_weight': 0.4, 'n_res': 384}, msa_dir=None, msa_cache_dir='/work/hdd/bcjw/akadam2/megafold_data/msa_cache', input_cache_dir='/work/hdd/bcjw/akadam2/megafold_data/val_inputs', templates_dir='/work/hdd/bcjw/akadam2/megafold_data/pdb_data/data_caches/template/val_templates', template_mmcif_dir=None, cache_msa_only=False, cache_input_only=False, add_atom_ids=True, add_atompair_ids=True, directed_bonds=True, training=True, inference=False, distillation=False, filter_for_alphabetic_chain_orderings=True, distillation_multimer_sampling_ratio=0.6666666666666666, distillation_pdb_ids=None, distillation_template_mmcif_dir=None, resolution=None, constraints=['pocket', 'contact', 'docking'], constraints_ratio=0.1, max_msas_per_chain=16384, max_num_msa_tokens=16777216, max_templates_per_chain=20, num_templates_per_chain=4, max_num_template_tokens=3072, max_num_atoms=7000, min_length=None, max_length=2560, cutoff_date=None, kalign_binary_path=None, example_source='pdb', extract_atom_feats_fn=<function default_extract_atom_feats_fn at 0xffff64be1f80>, extract_atompair_feats_fn=<function default_extract_atompair_feats_fn at 0xffff64be2020>, custom_atoms=None, custom_bonds=None) to AtomInput due to a timeout: No module named 'omnifold', Traceback (most recent call last):
+  File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/inputs.py", line 6516, in maybe_transform_to_atom_input
+    return maybe_to_atom_fn(i)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/inputs.py", line 367, in inner
+    x = fn(x, *args, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/inputs.py", line 4588, in pdb_input_to_molecule_input
+    input_features = np.load(f, allow_pickle=True).item()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 483, in load
+    return format.read_array(fid, allow_pickle=allow_pickle,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 838, in read_array
+    array = pickle.load(fp, **pickle_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'omnifold'
+
+Traceback (most recent call last):
+  File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/profiling/real_data.py", line 130, in <module>
+    assert item is not None, f"{fid}: PDBDataset returned None"
+           ^^^^^^^^^^^^^^^^
+AssertionError: 7zh0-assembly1: PDBDataset returned None
+build exit=1

@@ -1,0 +1,253 @@
+[2026-12-25 11:35:37,083] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Type checking is disabled.
+Debugging is disabled.
+Loading CCD component SMILES strings from data/ccd_data/components_smiles.json.
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:347.)
+  accum.append(directions[dim_slice])
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:357.)
+  accum.append(directions[dim_slice])
+[input] real 7zh0-assembly1: tokens=384 atoms=3024 msa_rows=16384 templates=4
+[cg] pairformer: 48 graphed units of 1 block(s)
+[cg] per-sublayer graphs for stacks: ['diffusion', 'distogram', 'msa', 'template']
+[rank0]:W1225 11:35:51.542000 2968525 site-packages/torch/_inductor/debug.py:518] [8/0_1] model__3_inference_0 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__3_inference_0.0
+[rank0]:W1225 11:35:52.059000 2968525 site-packages/torch/_inductor/debug.py:518] [14/0_1] model__7_forward_2 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__7_forward_2.1
+[rank0]:W1225 11:35:52.814000 2968525 site-packages/torch/_inductor/debug.py:518] [17/0] model__9_forward_5 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__9_forward_5.2
+[rank0]:W1225 11:35:53.464000 2968525 site-packages/torch/_inductor/debug.py:518] [5/1] model__11_forward_8 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__11_forward_8.3
+[rank0]:W1225 11:35:54.817000 2968525 site-packages/torch/_inductor/debug.py:518] [22/0_1] model__14_forward_11 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__14_forward_11.4
+[rank0]:W1225 11:35:55.267000 2968525 site-packages/torch/_inductor/debug.py:518] [24/0] model__15_inference_13 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__15_inference_13.5
+[rank0]:W1225 11:35:55.313000 2968525 site-packages/torch/_inductor/debug.py:518] [25/0] model__16_inference_14 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__16_inference_14.6
+[rank0]:W1225 11:35:55.613000 2968525 site-packages/torch/_inductor/debug.py:518] [26/0] model__17_forward_16 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__17_forward_16.7
+[rank0]:W1225 11:35:55.716000 2968525 site-packages/torch/_inductor/debug.py:518] [28/0] model__19_inference_18 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__19_inference_18.8
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_dynamo/utils.py:3694: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_dynamo/utils.py:3694: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage before templateembedder:  | mem_allocated: 3.5018 GB | max_mem_allocated: 3.5018 GB | cache_allocated: 3.5840 GB | max_cache_allocated: 3.5840 GB
+[rank0]:W1225 11:35:56.456000 2968525 site-packages/torch/_inductor/debug.py:518] [8/1_1] model__21_inference_19 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__21_inference_19.9
+[rank0]:W1225 11:35:56.887000 2968525 site-packages/torch/_inductor/debug.py:518] [37/0_1] model__24_forward_21 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__24_forward_21.10
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/autograd/graph.py:865: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:330.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/autograd/graph.py:865: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank0]:W1225 11:35:57.713000 2968525 site-packages/torch/_inductor/debug.py:518] [38/0] model__25_forward_24 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__25_forward_24.11
+Time taken template embedder: 1.5660409927368164
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage after templateembedder:  | mem_allocated: 4.6082 GB | max_mem_allocated: 13.6807 GB | cache_allocated: 14.6504 GB | max_cache_allocated: 24.3223 GB
+Memory usage before msamodule:  | mem_allocated: 4.6082 GB | max_mem_allocated: 13.6807 GB | cache_allocated: 14.7285 GB | max_cache_allocated: 24.3223 GB
+[rank0]:W1225 11:35:58.174000 2968525 site-packages/torch/_inductor/debug.py:518] [39/0_1] model__26_forward_27 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__26_forward_27.12
+Time taken msa module: 3.9914207458496094
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage after msamodule:  | mem_allocated: 27.9022 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 57.4590 GB | max_cache_allocated: 76.6348 GB
+Memory usage before pairformer:  | mem_allocated: 27.9022 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 57.5176 GB | max_cache_allocated: 76.6348 GB
+Time taken pairformer: 6.916215658187866
+Memory usage after pairformer:  | mem_allocated: 36.5909 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 66.6934 GB | max_cache_allocated: 76.6348 GB
+[rank0]:W1225 11:36:09.007000 2968525 site-packages/torch/_inductor/debug.py:518] [8/2_1] model__30_inference_29 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__30_inference_29.13
+[rank0]:W1225 11:36:09.211000 2968525 site-packages/torch/_inductor/debug.py:518] [10/2_1] model__31_inference_30 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__31_inference_30.14
+[rank0]:W1225 11:36:09.438000 2968525 site-packages/torch/_inductor/debug.py:518] [11/2] model__32_inference_31 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__32_inference_31.15
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage before templateembedder:  | mem_allocated: 33.2618 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 66.6934 GB | max_cache_allocated: 76.6348 GB
+Time taken template embedder: 0.0028162002563476562
+Memory usage after templateembedder:  | mem_allocated: 33.6843 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 66.6934 GB | max_cache_allocated: 76.6348 GB
+Memory usage before msamodule:  | mem_allocated: 33.6843 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 66.6934 GB | max_cache_allocated: 76.6348 GB
+Time taken msa module: 0.05614876747131348
+Memory usage after msamodule:  | mem_allocated: 33.2618 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.0410 GB | max_cache_allocated: 78.0410 GB
+Memory usage before pairformer:  | mem_allocated: 33.2618 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.0410 GB | max_cache_allocated: 78.0410 GB
+Time taken pairformer: 0.25014734268188477
+Memory usage after pairformer:  | mem_allocated: 36.6632 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.0430 GB | max_cache_allocated: 78.0430 GB
+Memory usage before templateembedder:  | mem_allocated: 33.2975 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.0430 GB | max_cache_allocated: 78.0430 GB
+Time taken template embedder: 0.0021550655364990234
+Memory usage after templateembedder:  | mem_allocated: 33.7200 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.0430 GB | max_cache_allocated: 78.0430 GB
+Memory usage before msamodule:  | mem_allocated: 33.7200 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.0430 GB | max_cache_allocated: 78.0430 GB
+Time taken msa module: 0.024911880493164062
+Memory usage after msamodule:  | mem_allocated: 33.2618 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.7656 GB | max_cache_allocated: 78.7656 GB
+Memory usage before pairformer:  | mem_allocated: 33.2618 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.7656 GB | max_cache_allocated: 78.7656 GB
+Time taken pairformer: 0.5194547176361084
+Memory usage after pairformer:  | mem_allocated: 36.6632 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.7676 GB | max_cache_allocated: 78.7676 GB
+Memory usage before templateembedder:  | mem_allocated: 33.2975 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.7676 GB | max_cache_allocated: 78.7676 GB
+Time taken template embedder: 0.001984834671020508
+Memory usage after templateembedder:  | mem_allocated: 33.7200 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.7676 GB | max_cache_allocated: 78.7676 GB
+Memory usage before msamodule:  | mem_allocated: 33.7200 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.7676 GB | max_cache_allocated: 78.7676 GB
+Time taken msa module: 0.024244070053100586
+Memory usage after msamodule:  | mem_allocated: 33.2618 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.7676 GB | max_cache_allocated: 78.7676 GB
+Memory usage before pairformer:  | mem_allocated: 33.2618 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.7676 GB | max_cache_allocated: 78.7676 GB
+Time taken pairformer: 0.5216364860534668
+Memory usage after pairformer:  | mem_allocated: 36.6632 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.7676 GB | max_cache_allocated: 78.7676 GB
+[rank0]:W1225 11:36:12.192000 2968525 site-packages/torch/_inductor/debug.py:518] [46/0_1] model__34_inference_32 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__34_inference_32.16
+[rank0]:W1225 11:36:12.703000 2968525 site-packages/torch/_inductor/debug.py:518] [52/0] model__41_inference_33 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__41_inference_33.17
+[rank0]:W1225 11:36:13.018000 2968525 site-packages/torch/_inductor/debug.py:518] [52/1] model__43_inference_34 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__43_inference_34.18
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage before diffusion module:  | mem_allocated: 36.3726 GB | max_mem_allocated: 47.1950 GB | cache_allocated: 78.7676 GB | max_cache_allocated: 78.7676 GB
+[rank0]:W1225 11:36:14.866000 2968525 site-packages/torch/_inductor/debug.py:518] [57/0_1] model__47_inference_35 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__47_inference_35.19
+[rank0]:W1225 11:36:15.022000 2968525 site-packages/torch/_inductor/debug.py:518] [58/0_1] model__48_inference_36 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__48_inference_36.20
+[rank0]:W1225 11:36:15.087000 2968525 site-packages/torch/_inductor/debug.py:518] [28/1] model__49_inference_37 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__49_inference_37.21
+[rank0]:W1225 11:36:15.138000 2968525 site-packages/torch/_inductor/debug.py:518] [28/2] model__50_inference_38 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__50_inference_38.22
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+  torch._dynamo.utils.warn_once(msg)
+[rank0]:W1225 11:36:15.287000 2968525 site-packages/torch/_inductor/debug.py:518] [28/3] model__52_inference_39 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__52_inference_39.23
+[rank0]:W1225 11:36:16.504000 2968525 site-packages/torch/_inductor/debug.py:518] [61/0] model__53_inference_40 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__53_inference_40.24
+[rank0]:W1225 11:36:16.655000 2968525 site-packages/torch/_inductor/debug.py:518] [28/4] model__55_inference_41 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__55_inference_41.25
+[rank0]:W1225 11:36:18.080000 2968525 site-packages/torch/_inductor/debug.py:518] [66/0_1] model__58_forward_43 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__58_forward_43.26
+[rank0]:W1225 11:36:18.371000 2968525 site-packages/torch/_inductor/debug.py:518] [8/3_1] model__59_inference_45 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__59_inference_45.27
+[rank0]:W1225 11:36:18.577000 2968525 site-packages/torch/_inductor/debug.py:518] [10/3_1] model__60_inference_46 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__60_inference_46.28
+[rank0]:W1225 11:36:18.794000 2968525 site-packages/torch/_inductor/debug.py:518] [11/3] model__61_inference_47 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__61_inference_47.29
+[rank0]:W1225 11:36:19.014000 2968525 site-packages/torch/_inductor/debug.py:518] [69/0] model__62_forward_49 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__62_forward_49.30
+[rank0]:W1225 11:36:19.585000 2968525 site-packages/torch/_inductor/debug.py:518] [52/2] model__70_forward_52 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__70_forward_52.31
+[rank0]:W1225 11:36:19.966000 2968525 site-packages/torch/_inductor/debug.py:518] [8/4_1] model__72_inference_54 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__72_inference_54.32
+[rank0]:W1225 11:36:20.155000 2968525 site-packages/torch/_inductor/debug.py:518] [10/4_1] model__73_inference_55 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__73_inference_55.33
+[rank0]:W1225 11:36:20.374000 2968525 site-packages/torch/_inductor/debug.py:518] [11/4] model__74_inference_56 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__74_inference_56.34
+[rank0]:W1225 11:36:20.660000 2968525 site-packages/torch/_inductor/debug.py:518] [52/3] model__77_inference_57 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__77_inference_57.35
+[rank0]:W1225 11:36:21.384000 2968525 site-packages/torch/_inductor/debug.py:518] [73/0_1] model__78_forward_59 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__78_forward_59.36
+[rank0]:W1225 11:36:23.770000 2968525 site-packages/torch/_inductor/debug.py:518] [76/0_1] model__81_forward_62 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__81_forward_62.37
+[rank0]:W1225 11:36:25.846000 2968525 site-packages/torch/_inductor/debug.py:518] [66/1_1] model__85_forward_65 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__85_forward_65.38
+[rank0]:W1225 11:36:26.213000 2968525 site-packages/torch/_inductor/debug.py:518] [52/4] model__87_forward_68 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__87_forward_68.39
+[rank0]:W1225 11:36:26.450000 2968525 site-packages/torch/_inductor/debug.py:518] [71/1_1] model__88_forward_71 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__88_forward_71.40
+[rank0]:W1225 11:36:27.137000 2968525 site-packages/torch/_inductor/debug.py:518] [73/1_1] model__89_forward_74 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__89_forward_74.41
+[rank0]:W1225 11:36:29.273000 2968525 site-packages/torch/_inductor/debug.py:518] [76/1_1] model__92_forward_77 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__92_forward_77.42
+[rank0]:W1225 11:36:29.893000 2968525 site-packages/torch/_inductor/debug.py:518] [52/5] model__101_inference_79 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__101_inference_79.43
+[rank0]:W1225 11:36:30.077000 2968525 site-packages/torch/_inductor/debug.py:518] [81/0] model__102_inference_80 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__102_inference_80.44
+[rank0]:W1225 11:36:30.400000 2968525 site-packages/torch/_inductor/debug.py:518] [82/0] model__103_inference_81 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__103_inference_81.45
+[rank0]:W1225 11:36:30.877000 2968525 site-packages/torch/_inductor/debug.py:518] [86/0_1] model__105_forward_83 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__105_forward_83.46
+[rank0]:W1225 11:36:31.107000 2968525 site-packages/torch/_inductor/debug.py:518] [81/1] model__106_forward_86 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__106_forward_86.47
+[rank0]:W1225 11:36:31.299000 2968525 site-packages/torch/_inductor/debug.py:518] [82/1] model__107_inference_88 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__107_inference_88.48
+[rank0]:W1225 11:36:37.761000 2968525 site-packages/torch/_dynamo/variables/tensor.py:1079] [97/0] Graph break from `Tensor.item()`, consider setting:
+[rank0]:W1225 11:36:37.761000 2968525 site-packages/torch/_dynamo/variables/tensor.py:1079] [97/0]     torch._dynamo.config.capture_scalar_outputs = True
+[rank0]:W1225 11:36:37.761000 2968525 site-packages/torch/_dynamo/variables/tensor.py:1079] [97/0] or:
+[rank0]:W1225 11:36:37.761000 2968525 site-packages/torch/_dynamo/variables/tensor.py:1079] [97/0]     env TORCHDYNAMO_CAPTURE_SCALAR_OUTPUTS=1
+[rank0]:W1225 11:36:37.761000 2968525 site-packages/torch/_dynamo/variables/tensor.py:1079] [97/0] to include these operations in the captured graph.
+[rank0]:W1225 11:36:37.761000 2968525 site-packages/torch/_dynamo/variables/tensor.py:1079] [97/0] 
+[rank0]:W1225 11:36:37.761000 2968525 site-packages/torch/_dynamo/variables/tensor.py:1079] [97/0] Graph break: from user code at:
+[rank0]:W1225 11:36:37.761000 2968525 site-packages/torch/_dynamo/variables/tensor.py:1079] [97/0]   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 5363, in torch_dynamo_resume_in_permute_atoms_at_5341
+[rank0]:W1225 11:36:37.761000 2968525 site-packages/torch/_dynamo/variables/tensor.py:1079] [97/0]     if alignment_mask.sum().item() < min_num_atoms_required:
+[rank0]:W1225 11:36:37.761000 2968525 site-packages/torch/_dynamo/variables/tensor.py:1079] [97/0] 
+[rank0]:W1225 11:36:37.761000 2968525 site-packages/torch/_dynamo/variables/tensor.py:1079] [97/0] 
+[rank0]:W1225 11:36:38.392000 2968525 site-packages/torch/_inductor/debug.py:518] [81/2] model__116_inference_89 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__116_inference_89.49
+[rank0]:W1225 11:36:49.993000 2968525 site-packages/torch/_inductor/debug.py:518] [86/2_1] model__121_forward_91 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__121_forward_91.50
+[rank0]:W1225 11:36:50.212000 2968525 site-packages/torch/_inductor/debug.py:518] [81/3] model__122_forward_94 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__122_forward_94.51
+[rank0]:W1225 11:36:50.308000 2968525 site-packages/torch/_inductor/debug.py:518] [103/0] model__124_inference_96 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__124_inference_96.52
+Time taken diffusionmodule: 36.592556953430176
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage after diffusion module:  | mem_allocated: 62.9813 GB | max_mem_allocated: 63.1288 GB | cache_allocated: 93.5000 GB | max_cache_allocated: 93.5625 GB
+[rank0]:W1225 11:36:50.481000 2968525 site-packages/torch/_inductor/debug.py:518] [56/2_1] model__125_inference_97 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__125_inference_97.53
+[rank0]:W1225 11:36:50.743000 2968525 site-packages/torch/_inductor/debug.py:518] [8/5_1] model__127_inference_98 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__127_inference_98.54
+[rank0]:W1225 11:36:50.970000 2968525 site-packages/torch/_inductor/debug.py:518] [10/5_1] model__128_inference_99 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__128_inference_99.55
+[rank0]:W1225 11:36:51.194000 2968525 site-packages/torch/_inductor/debug.py:518] [11/5] model__129_inference_100 debug trace: profiling/results/real/compile_debug/cgES_7zh0-assembly1/torch_compile_debug/run_2026_12_25_11_35_45_657867-pid_2968525/torchinductor/model__129_inference_100.56
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/profiling/profile_step.py", line 390, in <module>
+[rank0]:     loss = train_step()
+[rank0]:            ^^^^^^^^^^^^
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/profiling/profile_step.py", line 313, in train_step
+[rank0]:     loss, breakdown = compiled(
+[rank0]:                       ^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 465, in __call__
+[rank0]:     return super().__call__(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 953, in compile_wrapper
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 9568, in forward
+[rank0]:     ) = self.run_trunk(
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 9600, in torch_dynamo_resume_in_forward_at_9568
+[rank0]:     chain_res_idx = create_uid_tensor(chain_idx, res_idx)
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 9601, in torch_dynamo_resume_in_forward_at_9600
+[rank0]:     atom_chain_res_idx = batch_repeat_interleave(chain_res_idx, molecule_atom_lens)
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 9603, in torch_dynamo_resume_in_forward_at_9601
+[rank0]:     is_ligand_res_atom = batch_repeat_interleave(
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 9607, in torch_dynamo_resume_in_forward_at_9603
+[rank0]:     is_ligand_atom_res_idx[is_ligand_res_atom] = atom_chain_res_idx[is_ligand_res_atom]
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 9992, in torch_dynamo_resume_in_forward_at_9607
+[rank0]:     
+[rank0]:     
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/utils/model_utils.py", line 1198, in new_func
+[rank0]:     return func(
+[rank0]:            ^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 6275, in forward
+[rank0]:     pairwise_repr = self.pairwise_repr_embed(pairwise_repr) + self.single_inputs_to_pairwise(single_inputs_repr)
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 6302, in torch_dynamo_resume_in_forward_at_6275
+[rank0]:     pairwise_repr=pairwise_repr,
+[rank0]:                              ^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 1454, in forward
+[rank0]:     @typecheck
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1148, in forward
+[rank0]:     return compiled_fn(full_args)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1962, in __call__
+[rank0]:     return self.compiled_fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 343, in runtime_wrapper
+[rank0]:     all_outs = call_func_at_runtime_with_args(
+[rank0]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 134, in call_func_at_runtime_with_args
+[rank0]:     out = normalize_as_list(f(args))
+[rank0]:                             ^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 108, in g
+[rank0]:     return f(*args)
+[rank0]:            ^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/autograd/function.py", line 583, in apply
+[rank0]:     return super().apply(*args, **kwargs)  # type: ignore[misc]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2152, in forward
+[rank0]:     fw_outs = call_func_at_runtime_with_args(
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 134, in call_func_at_runtime_with_args
+[rank0]:     out = normalize_as_list(f(args))
+[rank0]:                             ^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 531, in wrapper
+[rank0]:     return compiled_fn(runtime_args)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 638, in __call__
+[rank0]:     return self.current_callable(inputs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3220, in run
+[rank0]:     out = model(new_inputs)
+[rank0]:           ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/tmp/mf_real_inductor_3857048/ub/cubnq2bk2mwqxsz3couxwz3n2oini3gzmt3swcoyfisvjarqq5zm.py", line 166, in call
+[rank0]:     buf0 = empty_strided_cuda((1, 384, 384, 128), (18874368, 49152, 128, 1), torch.float32)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 72.00 MiB. GPU 0 has a total capacity of 95.08 GiB of which 70.12 MiB is free. Including non-PyTorch memory, this process has 95.00 GiB memory in use. Of the allocated memory 92.30 GiB is allocated by PyTorch, with 29.18 GiB allocated in private pools (e.g., CUDA Graphs), and 1.26 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W1225 11:36:53.788709504 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

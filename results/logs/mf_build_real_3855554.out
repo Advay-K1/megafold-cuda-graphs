@@ -1,0 +1,40 @@
+[2026-12-25 01:43:11,274] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Warning: The cache directory for DeepSpeed Triton autotune, /u/akadam2/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+Type checking is disabled.
+Debugging is disabled.
+Loading CCD component SMILES strings from data/ccd_data/components_smiles.json.
+2026-12-25 01:43:24.014 | INFO     | megafold.inputs:__init__:5803 - Number of PDB mmCIF files loaded by PDBDataset: 1
+PDBDataset: 1 files
+{"template_scan": {"entries": 300, "with_any_valid_template": 0}}
+building input_features
+taking input_features from cache
+building msas
+building msas from scratch
+7xxb-assembly1: crop seed 0 -> 375 tokens
+building input_features
+taking input_features from cache
+building msas
+building msas from scratch
+7xxb-assembly1: crop seed 1 -> 377 tokens
+building input_features
+taking input_features from cache
+building msas
+building msas from scratch
+7xxb-assembly1: crop seed 2 -> 377 tokens
+building input_features
+taking input_features from cache
+building msas
+building msas from scratch
+7xxb-assembly1: crop seed 3 -> 373 tokens
+building input_features
+taking input_features from cache
+building msas
+building msas from scratch
+7xxb-assembly1: crop seed 4 -> 374 tokens
+building input_features
+taking input_features from cache
+building msas
+building msas from scratch
+7xxb-assembly1: crop seed 5 -> 384 tokens
+{"file_id": "7xxb-assembly1", "filepath": "('/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/xx/7xxb-assembly1.cif',)", "full_num_tokens": 780, "full_num_atoms": 5898, "num_chains": 2, "chain_ids": "A-B", "resolution": -1.0, "release_date": "2022-08-10", "crop_tokens": 384, "crop_atoms": 2891, "tokens_by_type": {"protein": 371, "rna": 0, "dna": 0, "ligand": 13, "metal_ion": 0}, "crop_chains": 1, "msa_rows": 7338, "msa_rows_valid": 7338, "templates": 0, "templates_valid": 0, "templates_nonzero": 0, "resolved_atoms": null, "crop_seed": 5}
+build exit=0

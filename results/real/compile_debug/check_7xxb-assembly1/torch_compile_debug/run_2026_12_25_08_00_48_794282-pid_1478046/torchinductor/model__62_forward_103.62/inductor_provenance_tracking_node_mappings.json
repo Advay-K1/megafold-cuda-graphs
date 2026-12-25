@@ -1,0 +1,1 @@
+{"preToPost": {}, "postToPre": {}, "cppCodeToPost": {"_swiglu_forward_kernel_0:1": ["triton_kernel_wrapper_mutation", "view"]}, "postToCppCode": {"triton_kernel_wrapper_mutation": ["_swiglu_forward_kernel_0:1"], "view": ["_swiglu_forward_kernel_0:1"]}}

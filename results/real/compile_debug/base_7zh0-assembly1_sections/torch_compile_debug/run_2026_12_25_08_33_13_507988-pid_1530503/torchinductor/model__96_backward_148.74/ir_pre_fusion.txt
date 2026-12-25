@@ -1,0 +1,58 @@
+op0: SchedulerNode(ComputedBuffer)
+op0.writes = [MemoryDep('buf0', 16*d0 + d1, {d0: 147456, d1: 16})]
+op0.unmet_dependencies = []
+op0.met_dependencies = []
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('cuda:0', torch.float32, size=[1, 147456, 16], stride=[2359296, 16, 1])
+    buf0.users = [NodeUser(node=SchedulerNode(name='op1'), can_inplace=False, is_weak=False)]
+]
+op0.group.device = cuda:0
+op0.group.iteration = (2359296, 1)
+op0.sizes = ([147456, 16], [])
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[1, 147456, 16], stride=[2359296, 16, 1])
+class op0_loop_body:
+    var_ranges = {p0: 147456, p1: 16}
+    index0 = 16*p0 + p1
+    def body(self, ops):
+        constant = ops.constant(0.0, torch.float32)
+        get_index = self.get_index('index0')
+        store = ops.store('buf0', get_index, constant, None)
+        return store
+
+
+op1: SchedulerNode(ComputedBuffer)
+op1.writes = [MemoryDep('buf1', d1 + 16*tmp0, {d0: 163296, d1: 16}, atomic_add)]
+op1.unmet_dependencies = [StarDep(name='buf0', mode='atomic_add')]
+op1.met_dependencies = 
+    [   MemoryDep('tangents_1', 16*d0 + d1, {d0: 163296, d1: 16}),
+        MemoryDep('unsqueeze', d0, {d0: 163296})]
+op1.outputs = [
+    buf1: ComputedBuffer
+    buf1.layout = MutationLayoutSHOULDREMOVE('cuda:0', torch.float32, size=[1, 147456, 16], stride=[2359296, 16, 1])
+    buf1.mutations = ['buf0']
+    buf1.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op1.group.device = cuda:0
+op1.group.iteration = (2612736, 1)
+op1.sizes = ([163296, 16], [])
+unsqueeze_layout = FixedLayout('cuda:0', torch.int64, size=[1, 163296, 1], stride=[163296, 1, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.float32, size=[1, 112, 27, 54, 16], stride=[2612736, 23328, 864, 16, 1])
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[1, 147456, 16], stride=[2359296, 16, 1])
+buf1_layout = MutationLayoutSHOULDREMOVE('cuda:0', torch.float32, size=[1, 147456, 16], stride=[2359296, 16, 1])
+class op1_loop_body:
+    var_ranges = {p0: 163296, p1: 16}
+    index0 = p0
+    index1 = 16*p0 + p1
+    index2 = 16*indirect0 + p1
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('unsqueeze', get_index)
+        set_indirect0 = self.set_indirect0(load)
+        get_index_1 = self.get_index('index1')
+        load_1 = ops.load('tangents_1', get_index_1)
+        get_index_2 = self.get_index('index2')
+        store = ops.store('buf1', get_index_2, load_1, 'atomic_add')
+        return store
+
+

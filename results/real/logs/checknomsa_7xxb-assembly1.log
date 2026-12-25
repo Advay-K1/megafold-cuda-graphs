@@ -1,0 +1,387 @@
+[2026-12-25 11:37:00,948] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Type checking is disabled.
+Debugging is disabled.
+Loading CCD component SMILES strings from data/ccd_data/components_smiles.json.
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:347.)
+  accum.append(directions[dim_slice])
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/frame_averaging_pytorch/frame_averaging.py:50: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /pytorch/torch/csrc/autograd/python_variable_indexing.cpp:357.)
+  accum.append(directions[dim_slice])
+[input] real 7xxb-assembly1: tokens=384 atoms=2891 msa_rows=7338 templates=0
+[cg] pairformer: 48 graphed units of 1 block(s)
+[cg] per-sublayer graphs for stacks: ['diffusion', 'distogram', 'template']
+[rank0]:W1225 11:37:13.567000 2970606 site-packages/torch/_inductor/debug.py:518] [0/0_1] model__0_inference_0 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__0_inference_0.0
+[rank0]:W1225 11:37:16.467000 2970606 site-packages/torch/_inductor/debug.py:518] [2/0_1] model__1_forward_2 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__1_forward_2.1
+[rank0]:W1225 11:37:18.122000 2970606 site-packages/torch/_inductor/debug.py:518] [5/0_1] model__2_forward_5 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__2_forward_5.2
+[rank0]:W1225 11:37:18.490000 2970606 site-packages/torch/_inductor/debug.py:518] [8/0_1] model__3_inference_7 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__3_inference_7.3
+[rank0]:W1225 11:37:18.791000 2970606 site-packages/torch/_inductor/debug.py:518] [10/0_1] model__4_inference_8 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__4_inference_8.4
+[rank0]:W1225 11:37:19.413000 2970606 site-packages/torch/_inductor/debug.py:518] [11/0] model__5_inference_9 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__5_inference_9.5
+[rank0]:W1225 11:37:19.551000 2970606 site-packages/torch/_inductor/debug.py:518] [13/0] model__6_inference_10 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__6_inference_10.6
+[rank0]:W1225 11:37:19.899000 2970606 site-packages/torch/_inductor/debug.py:518] [14/0_1] model__7_forward_12 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__7_forward_12.7
+[rank0]:W1225 11:37:20.653000 2970606 site-packages/torch/_inductor/debug.py:518] [15/0_1] model__8_forward_15 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__8_forward_15.8
+[rank0]:W1225 11:37:22.349000 2970606 site-packages/torch/_inductor/debug.py:518] [17/0] model__9_forward_18 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__9_forward_18.9
+[rank0]:W1225 11:37:22.815000 2970606 site-packages/torch/_inductor/debug.py:518] [19/0] model__10_forward_21 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__10_forward_21.10
+[rank0]:W1225 11:37:23.917000 2970606 site-packages/torch/_inductor/debug.py:518] [5/1] model__11_forward_24 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__11_forward_24.11
+[rank0]:W1225 11:37:24.912000 2970606 site-packages/torch/_inductor/debug.py:518] [5/2_1] model__12_forward_27 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__12_forward_27.12
+[rank0]:W1225 11:37:26.643000 2970606 site-packages/torch/_inductor/debug.py:518] [21/0] model__13_forward_30 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__13_forward_30.13
+[rank0]:W1225 11:37:27.795000 2970606 site-packages/torch/_inductor/debug.py:518] [22/0_1] model__14_forward_33 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__14_forward_33.14
+[rank0]:W1225 11:37:28.373000 2970606 site-packages/torch/_inductor/debug.py:518] [24/0] model__15_inference_35 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__15_inference_35.15
+[rank0]:W1225 11:37:28.421000 2970606 site-packages/torch/_inductor/debug.py:518] [25/0] model__16_inference_36 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__16_inference_36.16
+[rank0]:W1225 11:37:28.721000 2970606 site-packages/torch/_inductor/debug.py:518] [26/0] model__17_forward_38 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__17_forward_38.17
+[rank0]:W1225 11:37:28.827000 2970606 site-packages/torch/_inductor/debug.py:518] [28/0] model__19_inference_40 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__19_inference_40.18
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_dynamo/utils.py:3694: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_dynamo/utils.py:3694: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage before templateembedder:  | mem_allocated: 2.8648 GB | max_mem_allocated: 3.6510 GB | cache_allocated: 3.7227 GB | max_cache_allocated: 3.7227 GB
+[rank0]:W1225 11:37:29.956000 2970606 site-packages/torch/_inductor/debug.py:518] [8/1_1] model__21_inference_41 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__21_inference_41.19
+[rank0]:W1225 11:37:30.537000 2970606 site-packages/torch/_inductor/debug.py:518] [36/0_1] model__24_forward_43 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__24_forward_43.20
+[rank0]:W1225 11:37:31.493000 2970606 site-packages/torch/_inductor/debug.py:518] [37/0] model__25_forward_46 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__25_forward_46.21
+Time taken template embedder: 1.9944772720336914
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage after templateembedder:  | mem_allocated: 3.0774 GB | max_mem_allocated: 3.6510 GB | cache_allocated: 3.7227 GB | max_cache_allocated: 3.7227 GB
+Memory usage before msamodule:  | mem_allocated: 3.0774 GB | max_mem_allocated: 3.6510 GB | cache_allocated: 3.7227 GB | max_cache_allocated: 3.7227 GB
+[rank0]:W1225 11:37:32.491000 2970606 site-packages/torch/_inductor/debug.py:518] [38/0_1] model__26_forward_49 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__26_forward_49.22
+Time taken msa module: 1.8692753314971924
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage after msamodule:  | mem_allocated: 6.9828 GB | max_mem_allocated: 13.2320 GB | cache_allocated: 14.1367 GB | max_cache_allocated: 14.1367 GB
+Memory usage before pairformer:  | mem_allocated: 6.9828 GB | max_mem_allocated: 13.2320 GB | cache_allocated: 14.1367 GB | max_cache_allocated: 14.1367 GB
+Time taken pairformer: 1.1650242805480957
+Memory usage after pairformer:  | mem_allocated: 10.4105 GB | max_mem_allocated: 13.2320 GB | cache_allocated: 14.2051 GB | max_cache_allocated: 14.2051 GB
+[rank0]:W1225 11:37:35.066000 2970606 site-packages/torch/_inductor/debug.py:518] [8/2_1] model__30_inference_51 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__30_inference_51.23
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage before templateembedder:  | mem_allocated: 7.0551 GB | max_mem_allocated: 13.2320 GB | cache_allocated: 14.2051 GB | max_cache_allocated: 14.2051 GB
+Time taken template embedder: 0.01905989646911621
+Memory usage after templateembedder:  | mem_allocated: 7.1974 GB | max_mem_allocated: 13.2320 GB | cache_allocated: 14.2051 GB | max_cache_allocated: 14.2051 GB
+Memory usage before msamodule:  | mem_allocated: 7.1974 GB | max_mem_allocated: 13.2320 GB | cache_allocated: 14.2051 GB | max_cache_allocated: 14.2051 GB
+Time taken msa module: 0.05075573921203613
+Memory usage after msamodule:  | mem_allocated: 7.0550 GB | max_mem_allocated: 17.3514 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Memory usage before pairformer:  | mem_allocated: 7.0550 GB | max_mem_allocated: 17.3514 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Time taken pairformer: 0.4593822956085205
+Memory usage after pairformer:  | mem_allocated: 10.4828 GB | max_mem_allocated: 17.3514 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Memory usage before templateembedder:  | mem_allocated: 7.0908 GB | max_mem_allocated: 17.3514 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Time taken template embedder: 0.01733708381652832
+Memory usage after templateembedder:  | mem_allocated: 7.2331 GB | max_mem_allocated: 17.3514 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Memory usage before msamodule:  | mem_allocated: 7.2331 GB | max_mem_allocated: 17.3514 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Time taken msa module: 0.04761910438537598
+Memory usage after msamodule:  | mem_allocated: 7.0548 GB | max_mem_allocated: 17.3871 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Memory usage before pairformer:  | mem_allocated: 7.0548 GB | max_mem_allocated: 17.3871 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Time taken pairformer: 0.4549539089202881
+Memory usage after pairformer:  | mem_allocated: 10.4826 GB | max_mem_allocated: 17.3871 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Memory usage before templateembedder:  | mem_allocated: 7.0906 GB | max_mem_allocated: 17.3871 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Time taken template embedder: 0.017151832580566406
+Memory usage after templateembedder:  | mem_allocated: 7.2329 GB | max_mem_allocated: 17.3871 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Memory usage before msamodule:  | mem_allocated: 7.2329 GB | max_mem_allocated: 17.3871 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Time taken msa module: 0.04710268974304199
+Memory usage after msamodule:  | mem_allocated: 7.0550 GB | max_mem_allocated: 17.3871 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Memory usage before pairformer:  | mem_allocated: 7.0550 GB | max_mem_allocated: 17.3871 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+Time taken pairformer: 0.45612001419067383
+Memory usage after pairformer:  | mem_allocated: 10.4828 GB | max_mem_allocated: 17.3871 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+[rank0]:W1225 11:37:38.597000 2970606 site-packages/torch/_inductor/debug.py:518] [54/0_1] model__34_inference_52 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__34_inference_52.24
+[rank0]:W1225 11:37:39.094000 2970606 site-packages/torch/_inductor/debug.py:518] [57/1] model__39_inference_53 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__39_inference_53.25
+[rank0]:W1225 11:37:39.514000 2970606 site-packages/torch/_inductor/debug.py:518] [60/0] model__41_inference_54 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__41_inference_54.26
+[rank0]:W1225 11:37:40.563000 2970606 site-packages/torch/_inductor/debug.py:518] [60/1] model__43_inference_55 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__43_inference_55.27
+[rank0]:W1225 11:37:40.743000 2970606 site-packages/torch/_inductor/debug.py:518] [62/0_1] model__44_inference_56 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__44_inference_56.28
+[rank0]:W1225 11:37:41.253000 2970606 site-packages/torch/_inductor/debug.py:518] [64/0] model__45_forward_58 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__45_forward_58.29
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage before diffusion module:  | mem_allocated: 10.1924 GB | max_mem_allocated: 17.3871 GB | cache_allocated: 18.2363 GB | max_cache_allocated: 18.2363 GB
+[rank0]:W1225 11:37:41.912000 2970606 site-packages/torch/_inductor/debug.py:518] [64/1_1] model__46_forward_61 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__46_forward_61.30
+[rank0]:W1225 11:37:43.010000 2970606 site-packages/torch/_inductor/debug.py:518] [65/0_1] model__47_inference_63 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__47_inference_63.31
+[rank0]:W1225 11:37:43.490000 2970606 site-packages/torch/_inductor/debug.py:518] [66/0_1] model__48_inference_64 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__48_inference_64.32
+[rank0]:W1225 11:37:43.574000 2970606 site-packages/torch/_inductor/debug.py:518] [28/1] model__49_inference_65 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__49_inference_65.33
+[rank0]:W1225 11:37:43.674000 2970606 site-packages/torch/_inductor/debug.py:518] [28/2] model__50_inference_66 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__50_inference_66.34
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+  torch._dynamo.utils.warn_once(msg)
+[rank0]:W1225 11:37:43.913000 2970606 site-packages/torch/_inductor/debug.py:518] [67/0] model__51_inference_67 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__51_inference_67.35
+[rank0]:W1225 11:37:44.020000 2970606 site-packages/torch/_inductor/debug.py:518] [28/3] model__52_inference_68 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__52_inference_68.36
+[rank0]:W1225 11:37:46.153000 2970606 site-packages/torch/_inductor/debug.py:518] [69/0] model__53_inference_69 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__53_inference_69.37
+[rank0]:W1225 11:37:46.330000 2970606 site-packages/torch/_inductor/debug.py:518] [28/4] model__55_inference_70 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__55_inference_70.38
+[rank0]:W1225 11:37:46.956000 2970606 site-packages/torch/_inductor/debug.py:518] [72/0_1] model__57_inference_71 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__57_inference_71.39
+[rank0]:W1225 11:37:47.970000 2970606 site-packages/torch/_inductor/debug.py:518] [73/0_1] model__58_forward_73 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__58_forward_73.40
+[rank0]:W1225 11:37:48.262000 2970606 site-packages/torch/_inductor/debug.py:518] [8/3_1] model__59_inference_75 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__59_inference_75.41
+[rank0]:W1225 11:37:48.613000 2970606 site-packages/torch/_inductor/debug.py:518] [76/0] model__62_forward_77 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__62_forward_77.42
+[rank0]:W1225 11:37:49.192000 2970606 site-packages/torch/_inductor/debug.py:518] [77/0_1] model__63_forward_80 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__63_forward_80.43
+[rank0]:W1225 11:37:49.467000 2970606 site-packages/torch/_inductor/debug.py:518] [57/3] model__68_inference_82 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__68_inference_82.44
+[rank0]:W1225 11:37:49.888000 2970606 site-packages/torch/_inductor/debug.py:518] [60/2] model__70_forward_84 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__70_forward_84.45
+[rank0]:W1225 11:37:50.253000 2970606 site-packages/torch/_inductor/debug.py:518] [78/0_1] model__71_forward_87 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__71_forward_87.46
+[rank0]:W1225 11:37:50.446000 2970606 site-packages/torch/_inductor/debug.py:518] [8/4_1] model__72_inference_89 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__72_inference_89.47
+[rank0]:W1225 11:37:50.887000 2970606 site-packages/torch/_inductor/debug.py:518] [60/3] model__77_inference_90 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__77_inference_90.48
+[rank0]:W1225 11:37:53.314000 2970606 site-packages/torch/_inductor/debug.py:518] [80/0_1] model__78_forward_92 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__78_forward_92.49
+[rank0]:W1225 11:37:54.523000 2970606 site-packages/torch/_inductor/debug.py:518] [81/0_1] model__79_forward_95 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__79_forward_95.50
+[rank0]:W1225 11:37:55.246000 2970606 site-packages/torch/_inductor/debug.py:518] [83/0_1] model__81_forward_98 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__81_forward_98.51
+[rank0]:W1225 11:37:56.296000 2970606 site-packages/torch/_inductor/debug.py:518] [84/0] model__82_forward_101 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__82_forward_101.52
+[rank0]:W1225 11:37:56.738000 2970606 site-packages/torch/_inductor/debug.py:518] [85/0] model__83_forward_104 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__83_forward_104.53
+[rank0]:W1225 11:37:59.095000 2970606 site-packages/torch/_inductor/debug.py:518] [72/1_1] model__84_inference_106 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__84_inference_106.54
+[rank0]:W1225 11:38:00.761000 2970606 site-packages/torch/_inductor/debug.py:518] [73/1_1] model__85_forward_108 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__85_forward_108.55
+[rank0]:W1225 11:38:01.362000 2970606 site-packages/torch/_inductor/debug.py:518] [77/1_1] model__86_forward_111 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__86_forward_111.56
+[rank0]:W1225 11:38:01.777000 2970606 site-packages/torch/_inductor/debug.py:518] [60/4] model__87_forward_114 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__87_forward_114.57
+[rank0]:W1225 11:38:02.148000 2970606 site-packages/torch/_inductor/debug.py:518] [78/1_1] model__88_forward_117 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__88_forward_117.58
+[rank0]:W1225 11:38:03.721000 2970606 site-packages/torch/_inductor/debug.py:518] [80/1_1] model__89_forward_120 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__89_forward_120.59
+[rank0]:W1225 11:38:05.088000 2970606 site-packages/torch/_inductor/debug.py:518] [81/1_1] model__90_forward_123 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__90_forward_123.60
+[rank0]:W1225 11:38:05.641000 2970606 site-packages/torch/_inductor/debug.py:518] [83/1_1] model__92_forward_126 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__92_forward_126.61
+[rank0]:W1225 11:38:06.372000 2970606 site-packages/torch/_inductor/debug.py:518] [84/1] model__93_forward_129 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__93_forward_129.62
+[rank0]:W1225 11:38:06.744000 2970606 site-packages/torch/_inductor/debug.py:518] [85/1] model__94_forward_132 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__94_forward_132.63
+[rank0]:W1225 11:38:06.990000 2970606 site-packages/torch/_inductor/debug.py:518] [57/5] model__99_inference_134 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__99_inference_134.64
+[rank0]:W1225 11:38:07.340000 2970606 site-packages/torch/_inductor/debug.py:518] [60/5] model__101_inference_135 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__101_inference_135.65
+[rank0]:W1225 11:38:08.015000 2970606 site-packages/torch/_inductor/debug.py:518] [88/0] model__102_inference_136 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__102_inference_136.66
+[rank0]:W1225 11:38:08.588000 2970606 site-packages/torch/_inductor/debug.py:518] [89/0] model__103_inference_137 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__103_inference_137.67
+[rank0]:W1225 11:38:09.256000 2970606 site-packages/torch/_inductor/debug.py:518] [93/0_1] model__105_forward_139 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__105_forward_139.68
+[rank0]:W1225 11:38:09.884000 2970606 site-packages/torch/_inductor/debug.py:518] [88/1] model__106_forward_142 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__106_forward_142.69
+[rank0]:W1225 11:38:10.088000 2970606 site-packages/torch/_inductor/debug.py:518] [89/1] model__107_inference_144 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__107_inference_144.70
+[rank0]:W1225 11:38:10.488000 2970606 site-packages/torch/_inductor/debug.py:518] [94/0] model__108_inference_145 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__108_inference_145.71
+[rank0]:W1225 11:38:13.925000 2970606 site-packages/torch/_inductor/debug.py:518] [97/0_1] model__109_inference_146 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__109_inference_146.72
+[rank0]:W1225 11:38:14.729000 2970606 site-packages/torch/_inductor/debug.py:518] [98/0_1] model__110_inference_147 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__110_inference_147.73
+[rank0]:W1225 11:38:18.565000 2970606 site-packages/torch/_inductor/debug.py:518] [99/0_1] model__111_inference_148 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__111_inference_148.74
+[rank0]:W1225 11:38:19.327000 2970606 site-packages/torch/_inductor/debug.py:518] [100/0_1] model__112_inference_149 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__112_inference_149.75
+[rank0]:W1225 11:38:19.475000 2970606 site-packages/torch/_inductor/debug.py:518] [101/0_1] model__113_inference_150 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__113_inference_150.76
+[rank0]:W1225 11:38:20.266000 2970606 site-packages/torch/_dynamo/variables/tensor.py:1079] [104/0] Graph break from `Tensor.item()`, consider setting:
+[rank0]:W1225 11:38:20.266000 2970606 site-packages/torch/_dynamo/variables/tensor.py:1079] [104/0]     torch._dynamo.config.capture_scalar_outputs = True
+[rank0]:W1225 11:38:20.266000 2970606 site-packages/torch/_dynamo/variables/tensor.py:1079] [104/0] or:
+[rank0]:W1225 11:38:20.266000 2970606 site-packages/torch/_dynamo/variables/tensor.py:1079] [104/0]     env TORCHDYNAMO_CAPTURE_SCALAR_OUTPUTS=1
+[rank0]:W1225 11:38:20.266000 2970606 site-packages/torch/_dynamo/variables/tensor.py:1079] [104/0] to include these operations in the captured graph.
+[rank0]:W1225 11:38:20.266000 2970606 site-packages/torch/_dynamo/variables/tensor.py:1079] [104/0] 
+[rank0]:W1225 11:38:20.266000 2970606 site-packages/torch/_dynamo/variables/tensor.py:1079] [104/0] Graph break: from user code at:
+[rank0]:W1225 11:38:20.266000 2970606 site-packages/torch/_dynamo/variables/tensor.py:1079] [104/0]   File "/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/megafold/model/megafold.py", line 5363, in torch_dynamo_resume_in_permute_atoms_at_5341
+[rank0]:W1225 11:38:20.266000 2970606 site-packages/torch/_dynamo/variables/tensor.py:1079] [104/0]     if alignment_mask.sum().item() < min_num_atoms_required:
+[rank0]:W1225 11:38:20.266000 2970606 site-packages/torch/_dynamo/variables/tensor.py:1079] [104/0] 
+[rank0]:W1225 11:38:20.266000 2970606 site-packages/torch/_dynamo/variables/tensor.py:1079] [104/0] 
+[rank0]:W1225 11:38:20.432000 2970606 site-packages/torch/_inductor/debug.py:518] [104/0_1] model__114_inference_151 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__114_inference_151.77
+[rank0]:W1225 11:38:21.100000 2970606 site-packages/torch/_inductor/debug.py:518] [93/1_1] model__115_inference_152 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__115_inference_152.78
+[rank0]:W1225 11:38:21.518000 2970606 site-packages/torch/_inductor/debug.py:518] [88/2] model__116_inference_153 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__116_inference_153.79
+[rank0]:W1225 11:38:21.890000 2970606 site-packages/torch/_inductor/debug.py:518] [94/1] model__117_inference_154 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__117_inference_154.80
+[rank0]:W1225 11:39:00.692000 2970606 site-packages/torch/_inductor/debug.py:518] [106/0_1] model__118_inference_155 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__118_inference_155.81
+[rank0]:W1225 11:39:04.299000 2970606 site-packages/torch/_inductor/debug.py:518] [107/0_1] model__119_inference_156 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__119_inference_156.82
+[rank0]:W1225 11:39:04.669000 2970606 site-packages/torch/_inductor/debug.py:518] [109/0] model__120_forward_158 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__120_forward_158.83
+[rank0]:W1225 11:39:05.024000 2970606 site-packages/torch/_inductor/debug.py:518] [93/2_1] model__121_forward_161 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__121_forward_161.84
+[rank0]:W1225 11:39:05.627000 2970606 site-packages/torch/_inductor/debug.py:518] [88/3] model__122_forward_164 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__122_forward_164.85
+[rank0]:W1225 11:39:06.005000 2970606 site-packages/torch/_inductor/debug.py:518] [94/2] model__123_inference_166 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__123_inference_166.86
+[rank0]:W1225 11:39:06.051000 2970606 site-packages/torch/_inductor/debug.py:518] [110/0] model__124_inference_167 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__124_inference_167.87
+Time taken diffusionmodule: 84.74604797363281
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage after diffusion module:  | mem_allocated: 33.8704 GB | max_mem_allocated: 34.0252 GB | cache_allocated: 34.4473 GB | max_cache_allocated: 34.4473 GB
+[rank0]:W1225 11:39:06.227000 2970606 site-packages/torch/_inductor/debug.py:518] [64/2_1] model__125_inference_168 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__125_inference_168.88
+[rank0]:W1225 11:39:06.495000 2970606 site-packages/torch/_inductor/debug.py:518] [8/5_1] model__127_inference_169 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__127_inference_169.89
+[rank0]:W1225 11:39:07.533000 2970606 site-packages/torch/_inductor/debug.py:518] [112/0_1] model__130_forward_171 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__130_forward_171.90
+[rank0]:W1225 11:39:08.313000 2970606 site-packages/torch/_inductor/debug.py:518] [46/6] model__132_forward_174 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__132_forward_174.91
+[rank0]:W1225 11:39:08.790000 2970606 site-packages/torch/_inductor/debug.py:518] [60/6] model__133_forward_177 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__133_forward_177.92
+[rank0]:W1225 11:39:09.135000 2970606 site-packages/torch/_inductor/debug.py:518] [13/3] model__136_inference_179 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__136_inference_179.93
+[rank0]:W1225 11:39:09.262000 2970606 site-packages/torch/_inductor/debug.py:518] [13/4] model__137_inference_180 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__137_inference_180.94
+[rank0]:W1225 11:39:09.589000 2970606 site-packages/torch/_inductor/debug.py:518] [120/0] model__138_forward_182 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__138_forward_182.95
+[rank0]:W1225 11:39:09.661000 2970606 site-packages/torch/_inductor/debug.py:518] [110/1] model__139_inference_184 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__139_inference_184.96
+[rank0]:W1225 11:39:10.997000 2970606 site-packages/torch/_inductor/debug.py:518] [121/0_1] model__140_forward_186 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__140_forward_186.97
+[rank0]:W1225 11:39:11.277000 2970606 site-packages/torch/_inductor/debug.py:518] [27/1] model__141_inference_188 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__141_inference_188.98
+[rank0]:W1225 11:39:11.466000 2970606 site-packages/torch/_inductor/debug.py:518] [60/7] model__142_inference_189 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__142_inference_189.99
+[rank0]:W1225 11:39:12.114000 2970606 site-packages/torch/_inductor/debug.py:518] [123/0] model__143_forward_191 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__143_forward_191.100
+MSAModule forward time over the steps: [1.8692734241485596, 0.050753116607666016, 0.047617197036743164, 0.04710030555725098]
+TemplateEmbedder forward time over the steps: [1.994476079940796, 0.0190584659576416, 0.017335891723632812, 0.01715087890625]
+Pairformer forward time over the steps: [1.165022611618042, 0.4593813419342041, 0.4549524784088135, 0.4561183452606201]
+DiffusionModule forward time over the steps: [84.74604654312134]
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage after fwd pass:  | mem_allocated: 34.3967 GB | max_mem_allocated: 35.8917 GB | cache_allocated: 36.9316 GB | max_cache_allocated: 36.9316 GB
+[rank0]:W1225 11:39:12.397000 2970606 site-packages/torch/_inductor/debug.py:518] [123/0] model__143_backward_193 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__143_backward_193.101
+[rank0]:W1225 11:39:12.504000 2970606 site-packages/torch/_inductor/debug.py:518] [121/0_1] model__140_backward_194 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__140_backward_194.102
+[rank0]:W1225 11:39:12.690000 2970606 site-packages/torch/_inductor/debug.py:518] [120/0] model__138_backward_195 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__138_backward_195.103
+[rank0]:W1225 11:39:12.914000 2970606 site-packages/torch/_inductor/debug.py:518] [60/6] model__133_backward_196 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__133_backward_196.104
+[rank0]:W1225 11:39:12.968000 2970606 site-packages/torch/_inductor/debug.py:518] [46/6] model__132_backward_197 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__132_backward_197.105
+[rank0]:W1225 11:39:13.141000 2970606 site-packages/torch/_inductor/debug.py:518] [112/0_1] model__130_backward_198 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__130_backward_198.106
+[rank0]:W1225 11:39:13.374000 2970606 site-packages/torch/_inductor/debug.py:518] [109/0] model__120_backward_199 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__120_backward_199.107
+[rank0]:W1225 11:39:13.602000 2970606 site-packages/torch/_inductor/debug.py:518] [85/1] model__94_backward_200 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__94_backward_200.108
+[rank0]:W1225 11:39:14.119000 2970606 site-packages/torch/_inductor/debug.py:518] [84/1] model__93_backward_201 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__93_backward_201.109
+[rank0]:W1225 11:39:14.606000 2970606 site-packages/torch/_inductor/debug.py:518] [83/1_1] model__92_backward_202 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__92_backward_202.110
+[rank0]:W1225 11:39:14.806000 2970606 site-packages/torch/_inductor/debug.py:518] [60/4] model__87_backward_203 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__87_backward_203.111
+[rank0]:W1225 11:39:15.540000 2970606 site-packages/torch/_inductor/debug.py:518] [81/1_1] model__90_backward_204 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__90_backward_204.112
+[rank0]:W1225 11:39:16.461000 2970606 site-packages/torch/_inductor/debug.py:518] [80/1_1] model__89_backward_205 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__89_backward_205.113
+[rank0]:W1225 11:39:16.605000 2970606 site-packages/torch/_inductor/debug.py:518] [78/1_1] model__88_backward_206 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__88_backward_206.114
+[rank0]:W1225 11:39:16.999000 2970606 site-packages/torch/_inductor/debug.py:518] [77/1_1] model__86_backward_207 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__86_backward_207.115
+[rank0]:W1225 11:39:17.034000 2970606 site-packages/torch/_inductor/debug.py:518] [76/0] model__62_backward_208 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__62_backward_208.116
+[rank0]:W1225 11:39:17.080000 2970606 site-packages/torch/_inductor/debug.py:518] [73/1_1] model__85_backward_209 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__85_backward_209.117
+[rank0]:W1225 11:39:17.300000 2970606 site-packages/torch/_inductor/debug.py:518] [85/0] model__83_backward_210 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__83_backward_210.118
+[rank0]:W1225 11:39:18.039000 2970606 site-packages/torch/_inductor/debug.py:518] [84/0] model__82_backward_211 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__82_backward_211.119
+[rank0]:W1225 11:39:18.111000 2970606 site-packages/torch/_inductor/debug.py:518] [83/0_1] model__81_backward_212 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__81_backward_212.120
+[rank0]:W1225 11:39:18.335000 2970606 site-packages/torch/_inductor/debug.py:518] [60/2] model__70_backward_213 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__70_backward_213.121
+[rank0]:W1225 11:39:19.079000 2970606 site-packages/torch/_inductor/debug.py:518] [81/0_1] model__79_backward_214 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__79_backward_214.122
+[rank0]:W1225 11:39:20.284000 2970606 site-packages/torch/_inductor/debug.py:518] [80/0_1] model__78_backward_215 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__78_backward_215.123
+[rank0]:W1225 11:39:20.603000 2970606 site-packages/torch/_inductor/debug.py:518] [78/0_1] model__71_backward_216 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__71_backward_216.124
+[rank0]:W1225 11:39:20.962000 2970606 site-packages/torch/_inductor/debug.py:518] [77/0_1] model__63_backward_217 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__63_backward_217.125
+[rank0]:W1225 11:39:21.040000 2970606 site-packages/torch/_inductor/debug.py:518] [73/0_1] model__58_backward_218 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__58_backward_218.126
+[rank0]:W1225 11:39:23.538000 2970606 site-packages/torch/_inductor/debug.py:518] [64/1_1] model__46_backward_219 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__46_backward_219.127
+[rank0]:W1225 11:39:23.567000 2970606 site-packages/torch/_inductor/debug.py:518] [64/0] model__45_backward_220 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__45_backward_220.128
+[rank0]:W1225 11:39:25.337000 2970606 site-packages/torch/_inductor/debug.py:518] [38/0_1] model__26_backward_221 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__26_backward_221.129
+[rank0]:W1225 11:39:26.241000 2970606 site-packages/torch/_inductor/debug.py:518] [37/0] model__25_backward_222 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__25_backward_222.130
+[rank0]:W1225 11:39:26.447000 2970606 site-packages/torch/_inductor/debug.py:518] [36/0_1] model__24_backward_223 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__24_backward_223.131
+[rank0]:W1225 11:39:26.470000 2970606 site-packages/torch/_inductor/debug.py:518] [26/0] model__17_backward_224 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__17_backward_224.132
+[rank0]:W1225 11:39:27.003000 2970606 site-packages/torch/_inductor/debug.py:518] [22/0_1] model__14_backward_225 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__14_backward_225.133
+[rank0]:W1225 11:39:28.012000 2970606 site-packages/torch/_inductor/debug.py:518] [21/0] model__13_backward_226 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__13_backward_226.134
+[rank0]:W1225 11:39:29.015000 2970606 site-packages/torch/_inductor/debug.py:518] [5/1] model__11_backward_227 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__11_backward_227.135
+[rank0]:W1225 11:39:29.276000 2970606 site-packages/torch/_inductor/debug.py:518] [19/0] model__10_backward_228 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__10_backward_228.136
+[rank0]:W1225 11:39:30.085000 2970606 site-packages/torch/_inductor/debug.py:518] [17/0] model__9_backward_229 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__9_backward_229.137
+[rank0]:W1225 11:39:30.514000 2970606 site-packages/torch/_inductor/debug.py:518] [15/0_1] model__8_backward_230 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__8_backward_230.138
+[rank0]:W1225 11:39:30.558000 2970606 site-packages/torch/_inductor/debug.py:518] [14/0_1] model__7_backward_231 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__7_backward_231.139
+[rank0]:W1225 11:39:31.681000 2970606 site-packages/torch/_inductor/debug.py:518] [5/2_1] model__12_backward_232 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__12_backward_232.140
+[rank0]:W1225 11:39:32.647000 2970606 site-packages/torch/_inductor/debug.py:518] [5/0_1] model__2_backward_233 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__2_backward_233.141
+[rank0]:W1225 11:39:33.391000 2970606 site-packages/torch/_inductor/debug.py:518] [2/0_1] model__1_backward_234 debug trace: profiling/results/real/compile_debug/checknomsa_7xxb-assembly1/torch_compile_debug/run_2026_12_25_11_37_09_807896-pid_2970606/torchinductor/model__1_backward_234.142
+/u/akadam2/MegaFold-CUDA-Graphs/MegaFold/profiling/profile_step.py:351: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  return float(loss), g
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:141: FutureWarning: `torch.cuda.memory_cached` has been renamed to `torch.cuda.memory_reserved`
+  return torch.cuda.memory_cached(device_index)
+/u/akadam2/venvs/megafold/lib/python3.12/site-packages/deepspeed/accelerator/cuda_accelerator.py:144: FutureWarning: `torch.cuda.max_memory_cached` has been renamed to `torch.cuda.max_memory_reserved`
+  return torch.cuda.max_memory_cached(device_index)
+Memory usage before templateembedder:  | mem_allocated: 2.8978 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken template embedder: 0.019638538360595703
+Memory usage after templateembedder:  | mem_allocated: 3.1104 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before msamodule:  | mem_allocated: 3.1104 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken msa module: 0.04941439628601074
+Memory usage after msamodule:  | mem_allocated: 7.0156 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before pairformer:  | mem_allocated: 7.0156 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken pairformer: 2.037201404571533
+Memory usage after pairformer:  | mem_allocated: 10.4433 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before templateembedder:  | mem_allocated: 7.0878 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken template embedder: 0.018093347549438477
+Memory usage after templateembedder:  | mem_allocated: 7.2301 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before msamodule:  | mem_allocated: 7.2301 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken msa module: 0.04997992515563965
+Memory usage after msamodule:  | mem_allocated: 7.0879 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before pairformer:  | mem_allocated: 7.0879 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken pairformer: 0.472606897354126
+Memory usage after pairformer:  | mem_allocated: 10.5157 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before templateembedder:  | mem_allocated: 7.1237 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken template embedder: 0.018236160278320312
+Memory usage after templateembedder:  | mem_allocated: 7.2660 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before msamodule:  | mem_allocated: 7.2660 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken msa module: 0.04861044883728027
+Memory usage after msamodule:  | mem_allocated: 7.0879 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before pairformer:  | mem_allocated: 7.0879 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken pairformer: 0.4812815189361572
+Memory usage after pairformer:  | mem_allocated: 10.5157 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before templateembedder:  | mem_allocated: 7.1237 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken template embedder: 0.018496990203857422
+Memory usage after templateembedder:  | mem_allocated: 7.2660 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before msamodule:  | mem_allocated: 7.2660 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken msa module: 0.05117535591125488
+Memory usage after msamodule:  | mem_allocated: 7.0878 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before pairformer:  | mem_allocated: 7.0878 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken pairformer: 0.4743211269378662
+Memory usage after pairformer:  | mem_allocated: 10.5155 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before diffusion module:  | mem_allocated: 10.2601 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Time taken diffusionmodule: 2.316577672958374
+Memory usage after diffusion module:  | mem_allocated: 33.9148 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+MSAModule forward time over the steps: [1.8692734241485596, 0.050753116607666016, 0.047617197036743164, 0.04710030555725098, 0.04941296577453613, 0.04997849464416504, 0.048609256744384766, 0.05117392539978027]
+TemplateEmbedder forward time over the steps: [1.994476079940796, 0.0190584659576416, 0.017335891723632812, 0.01715087890625, 0.019636869430541992, 0.01809215545654297, 0.018235206604003906, 0.018496036529541016]
+Pairformer forward time over the steps: [1.165022611618042, 0.4593813419342041, 0.4549524784088135, 0.4561183452606201, 2.0371994972229004, 0.47260618209838867, 0.4812805652618408, 0.4743201732635498]
+DiffusionModule forward time over the steps: [84.74604654312134, 2.316575288772583]
+Memory usage after fwd pass:  | mem_allocated: 34.4412 GB | max_mem_allocated: 38.3243 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+Memory usage before templateembedder:  | mem_allocated: 2.8978 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 48.4102 GB | max_cache_allocated: 48.4102 GB
+/sw/user/python/miniforge3-pytorch-2.10.0/lib/python3.12/site-packages/torch/autograd/graph.py:865: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+Time taken template embedder: 0.24897265434265137
+Memory usage after templateembedder:  | mem_allocated: 3.4077 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 5.7441 GB | max_cache_allocated: 50.5781 GB
+Memory usage before msamodule:  | mem_allocated: 3.4077 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 5.8145 GB | max_cache_allocated: 50.5781 GB
+Time taken msa module: 0.05426216125488281
+Memory usage after msamodule:  | mem_allocated: 7.3131 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 16.6895 GB | max_cache_allocated: 50.5781 GB
+Memory usage before pairformer:  | mem_allocated: 7.3131 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 16.6895 GB | max_cache_allocated: 50.5781 GB
+Time taken pairformer: 5.327892541885376
+Memory usage after pairformer:  | mem_allocated: 17.0224 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 20.9219 GB | max_cache_allocated: 50.5781 GB
+Memory usage before templateembedder:  | mem_allocated: 13.6933 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 20.9219 GB | max_cache_allocated: 50.5781 GB
+Time taken template embedder: 0.0023200511932373047
+Memory usage after templateembedder:  | mem_allocated: 13.8356 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 20.9219 GB | max_cache_allocated: 50.5781 GB
+Memory usage before msamodule:  | mem_allocated: 13.8356 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 20.9219 GB | max_cache_allocated: 50.5781 GB
+Time taken msa module: 0.05592656135559082
+Memory usage after msamodule:  | mem_allocated: 13.6933 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.7969 GB | max_cache_allocated: 50.5781 GB
+Memory usage before pairformer:  | mem_allocated: 13.6933 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.7969 GB | max_cache_allocated: 50.5781 GB
+Time taken pairformer: 0.0807640552520752
+Memory usage after pairformer:  | mem_allocated: 17.0946 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Memory usage before templateembedder:  | mem_allocated: 13.7290 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Time taken template embedder: 0.0023984909057617188
+Memory usage after templateembedder:  | mem_allocated: 13.8713 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Memory usage before msamodule:  | mem_allocated: 13.8713 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Time taken msa module: 0.1621086597442627
+Memory usage after msamodule:  | mem_allocated: 13.6931 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Memory usage before pairformer:  | mem_allocated: 13.6931 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Time taken pairformer: 0.17998909950256348
+Memory usage after pairformer:  | mem_allocated: 17.0945 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Memory usage before templateembedder:  | mem_allocated: 13.7289 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Time taken template embedder: 0.0023338794708251953
+Memory usage after templateembedder:  | mem_allocated: 13.8712 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Memory usage before msamodule:  | mem_allocated: 13.8712 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Time taken msa module: 0.16122770309448242
+Memory usage after msamodule:  | mem_allocated: 13.6933 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Memory usage before pairformer:  | mem_allocated: 13.6933 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Time taken pairformer: 0.17895913124084473
+Memory usage after pairformer:  | mem_allocated: 17.0946 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Memory usage before diffusion module:  | mem_allocated: 16.8392 GB | max_mem_allocated: 38.3363 GB | cache_allocated: 31.8008 GB | max_cache_allocated: 50.5781 GB
+Time taken diffusionmodule: 2.857761859893799
+Memory usage after diffusion module:  | mem_allocated: 43.4554 GB | max_mem_allocated: 43.5913 GB | cache_allocated: 47.9609 GB | max_cache_allocated: 50.5781 GB
+MSAModule forward time over the steps: [1.8692734241485596, 0.050753116607666016, 0.047617197036743164, 0.04710030555725098, 0.04941296577453613, 0.04997849464416504, 0.048609256744384766, 0.05117392539978027, 0.0542607307434082, 0.05592465400695801, 0.16210722923278809, 0.1612255573272705]
+TemplateEmbedder forward time over the steps: [1.994476079940796, 0.0190584659576416, 0.017335891723632812, 0.01715087890625, 0.019636869430541992, 0.01809215545654297, 0.018235206604003906, 0.018496036529541016, 0.24897098541259766, 0.0023190975189208984, 0.0023975372314453125, 0.0023326873779296875]
+Pairformer forward time over the steps: [1.165022611618042, 0.4593813419342041, 0.4549524784088135, 0.4561183452606201, 2.0371994972229004, 0.47260618209838867, 0.4812805652618408, 0.4743201732635498, 5.327890157699585, 0.08076310157775879, 0.17998766899108887, 0.17895770072937012]
+DiffusionModule forward time over the steps: [84.74604654312134, 2.316575288772583, 2.8577589988708496]
+Memory usage after fwd pass:  | mem_allocated: 43.9810 GB | max_mem_allocated: 45.4761 GB | cache_allocated: 50.5215 GB | max_cache_allocated: 50.5781 GB
+Memory usage before templateembedder:  | mem_allocated: 12.4557 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken template embedder: 0.0023627281188964844
+Memory usage after templateembedder:  | mem_allocated: 12.6683 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before msamodule:  | mem_allocated: 12.6683 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken msa module: 0.0509486198425293
+Memory usage after msamodule:  | mem_allocated: 16.5736 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before pairformer:  | mem_allocated: 16.5736 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken pairformer: 0.08204126358032227
+Memory usage after pairformer:  | mem_allocated: 19.9750 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before templateembedder:  | mem_allocated: 16.6459 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken template embedder: 0.001983165740966797
+Memory usage after templateembedder:  | mem_allocated: 16.7882 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before msamodule:  | mem_allocated: 16.7882 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken msa module: 0.15820670127868652
+Memory usage after msamodule:  | mem_allocated: 16.6457 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before pairformer:  | mem_allocated: 16.6457 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken pairformer: 0.17787384986877441
+Memory usage after pairformer:  | mem_allocated: 20.0471 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before templateembedder:  | mem_allocated: 16.6815 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken template embedder: 0.001983642578125
+Memory usage after templateembedder:  | mem_allocated: 16.8238 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before msamodule:  | mem_allocated: 16.8238 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken msa module: 0.15857791900634766
+Memory usage after msamodule:  | mem_allocated: 16.6459 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before pairformer:  | mem_allocated: 16.6459 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken pairformer: 0.17753338813781738
+Memory usage after pairformer:  | mem_allocated: 20.0473 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before templateembedder:  | mem_allocated: 16.6816 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken template embedder: 0.0018854141235351562
+Memory usage after templateembedder:  | mem_allocated: 16.8239 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before msamodule:  | mem_allocated: 16.8239 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken msa module: 0.15792584419250488
+Memory usage after msamodule:  | mem_allocated: 16.6457 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before pairformer:  | mem_allocated: 16.6457 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken pairformer: 0.21579504013061523
+Memory usage after pairformer:  | mem_allocated: 20.0471 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Memory usage before diffusion module:  | mem_allocated: 19.7913 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+Time taken diffusionmodule: 0.629896879196167
+Memory usage after diffusion module:  | mem_allocated: 43.4521 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+MSAModule forward time over the steps: [1.8692734241485596, 0.050753116607666016, 0.047617197036743164, 0.04710030555725098, 0.04941296577453613, 0.04997849464416504, 0.048609256744384766, 0.05117392539978027, 0.0542607307434082, 0.05592465400695801, 0.16210722923278809, 0.1612255573272705, 0.05094790458679199, 0.1582047939300537, 0.15857601165771484, 0.15792393684387207]
+TemplateEmbedder forward time over the steps: [1.994476079940796, 0.0190584659576416, 0.017335891723632812, 0.01715087890625, 0.019636869430541992, 0.01809215545654297, 0.018235206604003906, 0.018496036529541016, 0.24897098541259766, 0.0023190975189208984, 0.0023975372314453125, 0.0023326873779296875, 0.002361774444580078, 0.0019822120666503906, 0.001982450485229492, 0.0018842220306396484]
+Pairformer forward time over the steps: [1.165022611618042, 0.4593813419342041, 0.4549524784088135, 0.4561183452606201, 2.0371994972229004, 0.47260618209838867, 0.4812805652618408, 0.4743201732635498, 5.327890157699585, 0.08076310157775879, 0.17998766899108887, 0.17895770072937012, 0.08204030990600586, 0.177872896194458, 0.17753243446350098, 0.21579384803771973]
+DiffusionModule forward time over the steps: [84.74604654312134, 2.316575288772583, 2.8577589988708496, 0.6298942565917969]
+Memory usage after fwd pass:  | mem_allocated: 43.9779 GB | max_mem_allocated: 47.8760 GB | cache_allocated: 63.3496 GB | max_cache_allocated: 63.3496 GB
+[check] compile vs compile: loss 7.222130 vs 7.222130 (rel 6.60e-08); global grad rel diff 1.05e-03; params compared 3798, mismatched-presence 0; worst: diffusion_module.atom_feat_to_atom_pos_update.BIAS=1.9e-01, pairformer.layers.8.1.fn.attn.to_q.bias=1.1e-02, pairformer.layers.18.1.fn.attn.to_q.bias=9.7e-03, pairformer.layers.5.1.fn.attn.to_q.bias=9.1e-03, pairformer.layers.3.1.fn.attn.to_q.bias=8.5e-03
+[check] compile vs compile+CG (capture step): loss 7.222130 vs 7.222102 (rel 3.83e-06); global grad rel diff 1.62e-03; params compared 3798, mismatched-presence 0; worst: diffusion_module.atom_feat_to_atom_pos_update.BIAS=8.2e-01, pairformer.layers.18.1.fn.attn.to_q.bias=1.5e-02, pairformer.layers.25.1.fn.attn.to_q.bias=1.5e-02, pairformer.layers.17.1.fn.attn.to_q.bias=1.4e-02, pairformer.layers.33.1.fn.attn.to_q.bias=1.3e-02
+[check] compile vs compile+CG (replay step): loss 7.222130 vs 7.222102 (rel 3.83e-06); global grad rel diff 1.62e-03; params compared 3798, mismatched-presence 0; worst: diffusion_module.atom_feat_to_atom_pos_update.BIAS=9.4e-01, pairformer.layers.18.1.fn.attn.to_q.bias=1.5e-02, pairformer.layers.22.1.fn.attn.to_q.bias=1.5e-02, pairformer.layers.25.1.fn.attn.to_q.bias=1.4e-02, pairformer.layers.0.1.fn.to_attn_bias.0.linear_weight=1.3e-02

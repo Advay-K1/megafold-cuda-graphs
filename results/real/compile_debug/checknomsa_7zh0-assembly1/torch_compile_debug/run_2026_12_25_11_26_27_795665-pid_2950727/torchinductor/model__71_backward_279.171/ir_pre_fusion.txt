@@ -1,0 +1,44 @@
+op0: SchedulerNode(ComputedBuffer)
+op0.writes = [MemoryDep('buf0', 128*d0 + d1, {d0: 3024, d1: 128})]
+op0.unmet_dependencies = []
+op0.met_dependencies = 
+    [   MemoryDep('tangents_1', 128*d0 + d1 + 1161216, {d0: 3024, d1: 128}),
+        MemoryDep('tangents_1', 128*d0 + d1 + 387072, {d0: 3024, d1: 128}),
+        MemoryDep('tangents_1', 128*d0 + d1 + 774144, {d0: 3024, d1: 128}),
+        MemoryDep('tangents_1', 128*d0 + d1, {d0: 3024, d1: 128})]
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('cuda:0', torch.float32, size=[1, 3024, 128], stride=[387072, 128, 1])
+    buf0.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op0.group.device = cuda:0
+op0.group.iteration = (387072, 1)
+op0.sizes = ([3024, 128], [])
+tangents_1_layout = FixedLayout('cuda:0', torch.float32, size=[4, 3024, 128], stride=[387072, 128, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.float32, size=[4, 3024, 128], stride=[387072, 128, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.float32, size=[4, 3024, 128], stride=[387072, 128, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.float32, size=[4, 3024, 128], stride=[387072, 128, 1])
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[1, 3024, 128], stride=[387072, 128, 1])
+class op0_loop_body:
+    var_ranges = {p0: 3024, p1: 128}
+    index0 = 128*p0 + p1
+    index1 = 128*p0 + p1 + 387072
+    index2 = 128*p0 + p1 + 774144
+    index3 = 128*p0 + p1 + 1161216
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('tangents_1', get_index)
+        get_index_1 = self.get_index('index1')
+        load_1 = ops.load('tangents_1', get_index_1)
+        add = ops.add(load, load_1)
+        get_index_2 = self.get_index('index2')
+        load_2 = ops.load('tangents_1', get_index_2)
+        add_1 = ops.add(add, load_2)
+        get_index_3 = self.get_index('index3')
+        load_3 = ops.load('tangents_1', get_index_3)
+        add_2 = ops.add(add_1, load_3)
+        get_index_4 = self.get_index('index0')
+        store = ops.store('buf0', get_index_4, add_2, None)
+        return store
+
+

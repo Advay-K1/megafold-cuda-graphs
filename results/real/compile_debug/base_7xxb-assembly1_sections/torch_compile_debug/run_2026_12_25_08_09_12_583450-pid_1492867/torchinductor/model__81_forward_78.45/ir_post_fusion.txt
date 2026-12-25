@@ -1,0 +1,108 @@
+op0: SchedulerNode(ComputedBuffer)
+op0.writes = [MemoryDep('buf0', c0, {c0: 10077696})]
+op0.unmet_dependencies = []
+op0.met_dependencies = 
+    [   MemoryDep('primals_1', 92512*c0 + 32*c1 + c3, {c0: 4, c1: 2916, c2: 54, c3: 16}),
+        MemoryDep('primals_1', 92512*c0 + 864*c1 + c4 + 32*((c3 - 27)) + 16, {c0: 4, c1: 108, c2: 27, c3: 54, c4: 16}),
+        MemoryDep('primals_1', 92512*c0 + 864*c1 + c4 + 32*((c3)) - 848, {c0: 4, c1: 108, c2: 27, c3: 54, c4: 16}),
+        MemoryDep('primals_2', c1, {c0: 4, c1: 2519424})]
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('cuda:0', torch.float32, size=[4, 108, 27, 54, 16], stride=[2519424, 23328, 864, 16, 1])
+    buf0.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op0.group.device = cuda:0
+op0.group.iteration = (10077696, 1)
+op0.sizes = ((4, 108, 27, 54, 16), ())
+primals_2_layout = FixedLayout('cuda:0', torch.float32, size=[1, 108, 27, 54, 16], stride=[2519424, 23328, 864, 16, 1])
+primals_1_layout = FixedLayout('cuda:0', torch.float32, size=[4, 2891, 32], stride=[92512, 32, 1])
+primals_1_layout = FixedLayout('cuda:0', torch.float32, size=[4, 2891, 32], stride=[92512, 32, 1])
+primals_1_layout = FixedLayout('cuda:0', torch.float32, size=[4, 2891, 32], stride=[92512, 32, 1])
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[4, 108, 27, 54, 16], stride=[2519424, 23328, 864, 16, 1])
+class op0_loop_body:
+    var_ranges = {p0: 4, p1: 108, p2: 27, p3: 54, p4: 16}
+    index0 = 23328*p1 + 864*p2 + 16*p3 + p4
+    index1 = 27*p1 + p2
+    index2 = 92512*p0 + 864*p1 + 32*p2 + p4
+    index3 = p3
+    index4 = p1 - 1
+    index5 = 27*p1 + ((p3)) - 27
+    index6 = 92512*p0 + 864*p1 + p4 + 32*((p3)) - 848
+    index7 = p1
+    index8 = 27*p1 + ((p3 - 27))
+    index9 = 92512*p0 + 864*p1 + p4 + 32*((p3 - 27)) + 16
+    index10 = 2519424*p0 + 23328*p1 + 864*p2 + 16*p3 + p4
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('primals_2', get_index)
+        get_index_1 = self.get_index('index1')
+        index_expr = ops.index_expr(get_index_1, torch.int64)
+        constant = ops.constant(2891, torch.int64)
+        lt = ops.lt(index_expr, constant)
+        masked_subblock1 = self.masked_subblock1(lt, 0.0)
+        add = ops.add(load, masked_subblock1)
+        get_index_2 = self.get_index('index3')
+        index_expr_1 = ops.index_expr(get_index_2, torch.int64)
+        constant_1 = ops.constant(0, torch.int64)
+        ge = ops.ge(index_expr_1, constant_1)
+        get_index_3 = self.get_index('index3')
+        index_expr_2 = ops.index_expr(get_index_3, torch.int64)
+        constant_2 = ops.constant(27, torch.int64)
+        lt_1 = ops.lt(index_expr_2, constant_2)
+        masked_subblock2 = self.masked_subblock2(lt_1, 0.0)
+        get_index_4 = self.get_index('index3')
+        index_expr_3 = ops.index_expr(get_index_4, torch.int64)
+        constant_3 = ops.constant(27, torch.int64)
+        ge_1 = ops.ge(index_expr_3, constant_3)
+        get_index_5 = self.get_index('index3')
+        index_expr_4 = ops.index_expr(get_index_5, torch.int64)
+        constant_4 = ops.constant(54, torch.int64)
+        lt_2 = ops.lt(index_expr_4, constant_4)
+        masked_subblock5 = self.masked_subblock5(ge_1, 0.0)
+        where = ops.where(lt_1, masked_subblock2, masked_subblock5)
+        add_1 = ops.add(add, where)
+        get_index_6 = self.get_index('index10')
+        store = ops.store('buf0', get_index_6, add_1, None)
+        return store
+    def masked_subblock1(self, ops):
+        get_index = self.get_index('index2')
+        load = ops.load('primals_1', get_index)
+        return load
+    def masked_subblock4(self, ops):
+        get_index = self.get_index('index6')
+        load = ops.load('primals_1', get_index)
+        return load
+    def masked_subblock3(self, ops):
+        get_index = self.get_index('index5')
+        index_expr = ops.index_expr(get_index, torch.int64)
+        constant = ops.constant(2891, torch.int64)
+        lt = ops.lt(index_expr, constant)
+        masked_subblock4 = self.masked_subblock4(lt, 0.0)
+        return masked_subblock4
+    def masked_subblock2(self, ops):
+        get_index = self.get_index('index4')
+        index_expr = ops.index_expr(get_index, torch.int64)
+        constant = ops.constant(0, torch.int64)
+        ge = ops.ge(index_expr, constant)
+        masked_subblock3 = self.masked_subblock3(ge, 0.0)
+        return masked_subblock3
+    def masked_subblock7(self, ops):
+        get_index = self.get_index('index9')
+        load = ops.load('primals_1', get_index)
+        return load
+    def masked_subblock6(self, ops):
+        get_index = self.get_index('index8')
+        index_expr = ops.index_expr(get_index, torch.int64)
+        constant = ops.constant(2891, torch.int64)
+        lt = ops.lt(index_expr, constant)
+        masked_subblock7 = self.masked_subblock7(lt, 0.0)
+        return masked_subblock7
+    def masked_subblock5(self, ops):
+        get_index = self.get_index('index7')
+        index_expr = ops.index_expr(get_index, torch.int64)
+        constant = ops.constant(0, torch.int64)
+        ge = ops.ge(index_expr, constant)
+        masked_subblock6 = self.masked_subblock6(ge, 0.0)
+        return masked_subblock6
+
+

@@ -1,0 +1,50 @@
+op0: SchedulerNode(ComputedBuffer)
+op0.writes = [MemoryDep('buf0', 384*d0 + d1, {d0: 384, d1: 384})]
+op0.unmet_dependencies = []
+op0.met_dependencies = [MemoryDep('tangents_1', 384*d0 + d1, {d0: 384, d1: 384})]
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('cuda:0', torch.float32, size=[1, 384, 384], stride=[147456, 384, 1])
+    buf0.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op0.group.device = cuda:0
+op0.group.iteration = (147456, 1)
+op0.sizes = ([384, 384], [])
+tangents_1_layout = FixedLayout('cuda:0', torch.float32, size=[1, 384, 384], stride=[147456, 384, 1])
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[1, 384, 384], stride=[147456, 384, 1])
+class op0_loop_body:
+    var_ranges = {p0: 384, p1: 384}
+    index0 = 384*p0 + p1
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('tangents_1', get_index)
+        get_index_1 = self.get_index('index0')
+        store = ops.store('buf0', get_index_1, load, None)
+        return store
+
+
+op1: SchedulerNode(ComputedBuffer)
+op1.writes = [MemoryDep('buf1', 49152*d0 + 128*d1 + d2, {d0: 384, d1: 384, d2: 128})]
+op1.unmet_dependencies = []
+op1.met_dependencies = [MemoryDep('tangents_2', 49152*d0 + 128*d1 + d2, {d0: 384, d1: 384, d2: 128})]
+op1.outputs = [
+    buf1: ComputedBuffer
+    buf1.layout = FixedLayout('cuda:0', torch.float32, size=[1, 384, 384, 128], stride=[18874368, 49152, 128, 1])
+    buf1.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op1.group.device = cuda:0
+op1.group.iteration = (18874368, 1)
+op1.sizes = ([384, 384, 128], [])
+tangents_2_layout = FixedLayout('cuda:0', torch.float32, size=[1, 384, 384, 128], stride=[18874368, 49152, 128, 1])
+buf1_layout = FixedLayout('cuda:0', torch.float32, size=[1, 384, 384, 128], stride=[18874368, 49152, 128, 1])
+class op1_loop_body:
+    var_ranges = {p0: 384, p1: 384, p2: 128}
+    index0 = 49152*p0 + 128*p1 + p2
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('tangents_2', get_index)
+        get_index_1 = self.get_index('index0')
+        store = ops.store('buf1', get_index_1, load, None)
+        return store
+
+

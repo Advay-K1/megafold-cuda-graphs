@@ -1,0 +1,95 @@
+op0: SchedulerNode(ComputedBuffer)
+op0.writes = [MemoryDep('buf0', 128*d0 + d1, {d0: 3024, d1: 128})]
+op0.unmet_dependencies = []
+op0.met_dependencies = 
+    [   MemoryDep('primals_1', d0, {d0: 3024}),
+        MemoryDep('tangents_1', 128*d0 + d1, {d0: 3024, d1: 128})]
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('cuda:0', torch.float32, size=[1, 3024, 128], stride=[387072, 128, 1])
+    buf0.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op0.group.device = cuda:0
+op0.group.iteration = (387072, 1)
+op0.sizes = ([3024, 128], [])
+primals_1_layout = FixedLayout('cuda:0', torch.bool, size=[1, 3024], stride=[3024, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.float32, size=[1, 3024, 128], stride=[387072, 128, 1])
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[1, 3024, 128], stride=[387072, 128, 1])
+class op0_loop_body:
+    var_ranges = {p0: 3024, p1: 128}
+    index0 = p0
+    index1 = 128*p0 + p1
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('primals_1', get_index)
+        get_index_1 = self.get_index('index1')
+        load_1 = ops.load('tangents_1', get_index_1)
+        constant = ops.constant(0.0, torch.float32)
+        where = ops.where(load, constant, load_1)
+        get_index_2 = self.get_index('index1')
+        store = ops.store('buf0', get_index_2, where, None)
+        return store
+
+
+op1: SchedulerNode(ComputedBuffer)
+op1.writes = [MemoryDep('buf1', 128*d0 + d1, {d0: 24, d1: 128})]
+op1.unmet_dependencies = []
+op1.met_dependencies = 
+    [   MemoryDep('primals_1', 126*d0 + d2, {d0: 24, d1: 128, d2: 126}),
+        MemoryDep('tangents_1', 16128*d0 + d1 + 128*d2, {d0: 24, d1: 128, d2: 126})]
+op1.outputs = [
+    buf1: ComputedBuffer
+    buf1.layout = FixedLayout('cuda:0', torch.float32, size=[1, 1, 128, 24], stride=[3072, 3072, 1, 128])
+    buf1.users = [NodeUser(node=SchedulerNode(name='op2'), can_inplace=False, is_weak=False)]
+]
+op1.group.device = cuda:0
+op1.group.iteration = (3072, 126)
+op1.sizes = ([24, 128], [126])
+primals_1_layout = FixedLayout('cuda:0', torch.bool, size=[1, 3024], stride=[3024, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.float32, size=[1, 3024, 128], stride=[387072, 128, 1])
+buf1_layout = FixedLayout('cuda:0', torch.float32, size=[1, 1, 128, 24], stride=[3072, 3072, 1, 128])
+class op1_loop_body:
+    var_ranges = {p0: 24, p1: 128, p2: 126}
+    index0 = 126*p0 + p2
+    index1 = 16128*p0 + p1 + 128*p2
+    index2 = 128*p0 + p1
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('primals_1', get_index)
+        get_index_1 = self.get_index('index1')
+        load_1 = ops.load('tangents_1', get_index_1)
+        constant = ops.constant(0.0, torch.float32)
+        where = ops.where(load, load_1, constant)
+        reduction = ops.reduction(torch.float32, torch.float32, 'sum', where)
+        get_index_2 = self.get_index('index2')
+        store_reduction = ops.store_reduction('buf1', get_index_2, reduction)
+        return None
+
+
+op2: SchedulerNode(ComputedBuffer)
+op2.writes = [MemoryDep('buf2', d0, {d0: 128})]
+op2.unmet_dependencies = [MemoryDep('buf1', d0 + 128*d1, {d0: 128, d1: 24})]
+op2.met_dependencies = []
+op2.outputs = [
+    buf2: ComputedBuffer
+    buf2.layout = FixedLayout('cuda:0', torch.float32, size=[1, 1, 128], stride=[128, 128, 1])
+    buf2.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op2.group.device = cuda:0
+op2.group.iteration = (128, 24)
+op2.sizes = ([128], [24])
+buf1_layout = FixedLayout('cuda:0', torch.float32, size=[1, 1, 128, 24], stride=[3072, 3072, 1, 128])
+buf2_layout = FixedLayout('cuda:0', torch.float32, size=[1, 1, 128], stride=[128, 128, 1])
+class op2_loop_body:
+    var_ranges = {p0: 128, p1: 24}
+    index0 = p0 + 128*p1
+    index1 = p0
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('buf1', get_index)
+        reduction = ops.reduction(torch.float32, torch.float32, 'sum', load)
+        get_index_1 = self.get_index('index1')
+        store_reduction = ops.store_reduction('buf2', get_index_1, reduction)
+        return None
+
+

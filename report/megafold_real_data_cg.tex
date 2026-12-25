@@ -1,0 +1,293 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\captionsetup{font=small,skip=3pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{6pt}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\vspace{-2em}MegaFold under \code{torch.compile} on Real Proteins: Kernel Launches and Selective CUDA Graphs\vspace{-0.6em}}
+\author{One NVIDIA GH200, batch size 1, 384-token crops of real PDB proteins, one training step\vspace{-0.6em}}
+\date{December 2026\vspace{-1.5em}}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\paragraph{Summary.}
+We repeated the \code{torch.compile} baseline vs.\ compile\,+\,CUDA-graph study, previously run on synthetic input,
+on three real proteins from MegaFold's PDB sample dataset with their real MSAs. The compiled step takes
+\textbf{10.2--11.2\,s} and launches $\sim$\textbf{166k kernels}, of which only 2\% are Inductor-generated; the GPU is idle
+for 8.1--9.1\,s of a $\sim$14\,s profiled step. Graphing MegaFold's activation-checkpointed layers cuts the step to
+\textbf{5.8--7.1\,s (1.59--1.78$\times$)} with gradients unchanged to within run-to-run noise. Real MSAs are 6--32$\times$
+deeper than the synthetic 512 rows, which has two consequences: the full graph configuration runs out of memory on the
+deepest MSAs, so the MSA module is left ungraphed there; and the MSA module's GPU work (up to 1.7\,s) limits the speedup
+on the deepest-MSA protein.
+
+\section{Setup}
+\begin{itemize}
+  \item \textbf{Hardware/software:} NCSA DeltaAI, one NVIDIA GH200 (95\,GiB HBM); CUDA 12.9, PyTorch 2.10.0, Triton 3.6.0,
+        Nsight Systems 2025.3.1. Same model, compile and measurement setup as the synthetic study:
+        \code{configs/megafold\_1x1.yaml} (509M parameters, 48-block Pairformer), MegaFold's Triton kernels on
+        (EvoAttention, fused LayerNorm+Linear, fused SwiGLU), per-sublayer activation checkpointing, bf16 autocast,
+        \code{torch.compile(model, dynamic=False)} in default mode with \code{TORCH\_COMPILE\_DEBUG=1}; 4 recycles with
+        grad, 13 diffusion-network calls per step, distogram and confidence heads, dropout on, grad clip + Adam.
+  \item \textbf{Measurement:} step times are the mean of 5 untraced steps after 2 warm-up steps and one Nsight-profiled
+        step (\code{--cuda-graph-trace=node}). Per-section numbers come from a separate profiled run with NVTX section
+        markers. Baseline and graph runs of a protein use the identical saved batch.
+\end{itemize}
+
+\subsection*{Data}
+\begin{itemize}
+  \item \textbf{Source:} MegaFold's README sample dataset: \code{val\_mmcifs} (13{,}928 mmCIF files), the precomputed MSA
+        (\code{.a3m}) and template caches, the matching \code{val\_inputs} feature cache, and CCD data. The 150\,GB+ full
+        training archive was not downloaded.
+  \item \textbf{Protein choice:} MegaFold's training metadata filters were applied; among proteins with $\geq$\,384 tokens and an
+        MSA for every chain, we took the median-sized protein of three categories (Table~\ref{tab:data}).
+  \item \textbf{Featurisation:} MegaFold's own \code{PDBDataset} and collate path (\code{profiling/real\_data.py}),
+        crop size 384 with MegaFold's contiguous/spatial/spatial-interface cropping. Crop seeds were retried until the
+        crop had exactly 384 tokens (7xxb needed seed 5; seeds 0--4 gave 373--377 tokens). Each batch is saved once and
+        reused by every run.
+  \item \textbf{Pitfalls avoided:} (i) with the default config, a protein missing from the MSA \emph{cache} silently
+        gets a 1-row dummy MSA; we read the \code{.a3m} files directly and the builder rejects any batch with $\leq$\,1 MSA row.
+        (ii) The feature cache was pickled under MegaFold's former package name (\code{omnifold}); an import alias
+        loads it unchanged.
+  \item \textbf{Templates:} none of 300 sampled cache entries has a valid template, so the template slots are
+        placeholders (mask off). This does not change cost: the template embedder computes all slots and the mask only
+        zeroes the pooled output. For 7xxb MegaFold skips templates (780 tokens\,$\times$\,4 exceeds its 3{,}072-token cap)
+        and the model runs one empty template.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Proteins used. All crops have 384 tokens. MSA rows are after MegaFold's per-chain cap (16{,}384); the MSA module then subsamples to at most 16{,}000 rows.}
+\label{tab:data}
+\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Protein & Type & Full tok. & Crop atoms & Crop content & MSA rows & Templates & Crop \\
+\midrule
+7zh0-assembly1 & single-chain protein & 495 & 3{,}024 & 1 chain & 16{,}384 & 4 (placeh.) & seed 0 \\
+7y8u-assembly1 & 2-chain complex & 718 & 3{,}136 & 2 chains & 2{,}994 & 4 (placeh.) & seed 0 \\
+7xxb-assembly1 & protein + ligand & 780 & 2{,}891 & 371 prot.\,+\,13 lig. & 7{,}338 & 1 (empty) & seed 5 \\
+\midrule
+Synthetic (earlier) & --- & 384 & 3{,}481 & --- & 512 & 4 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Baseline: kernels launched by the compiled model}
+
+\begin{table}[H]
+\centering
+\caption{Kernel types in one compiled step (no CUDA graphs), per protein: count and GPU time (ms).}
+\label{tab:fam}
+\small
+\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{7zh0} & \multicolumn{2}{c}{7y8u} & \multicolumn{2}{c}{7xxb} & \multicolumn{2}{c}{Synthetic} \\
+Kernel type & Count & GPU ms & Count & GPU ms & Count & GPU ms & Count & GPU ms \\
+\midrule
+ATen native (eager PyTorch) & 112{,}460 & 2{,}883 & 113{,}213 & 2{,}409 & 113{,}065 & 2{,}398 & 107{,}802 & 2{,}234 \\
+cuBLAS / cuBLASLt GEMM      &  35{,}212 & 1{,}014 &  35{,}020 &   776 &  35{,}067 &   853 &  34{,}952 &   727 \\
+MegaFold custom Triton      &  11{,}490 & 2{,}339 &  11{,}490 & 1{,}870 &  11{,}490 & 1{,}948 &  11{,}490 & 1{,}794 \\
+Inductor-generated Triton   &   3{,}376 &    19 &   3{,}279 &    17 &   3{,}210 &    16 &   2{,}405 &    23 \\
+Other (CUB, cuSOLVER, \ldots) & 3{,}211 & 24 & 3{,}159 & 25 & 3{,}031 & 23 & 317 & 7 \\
+\midrule
+Kernels total & \textbf{165{,}749} & 6{,}279 & \textbf{166{,}161} & 5{,}097 & \textbf{165{,}863} & 5{,}238 & 156{,}966 & 4{,}785 \\
+\midrule
+CPU launch calls (incl.\ mem ops) & \multicolumn{2}{r}{176{,}308} & \multicolumn{2}{r}{176{,}648} & \multicolumn{2}{r}{176{,}365} & \multicolumn{2}{r}{166{,}563} \\
+GPU busy / idle (ms) & \multicolumn{2}{r}{6{,}308 / 8{,}145} & \multicolumn{2}{r}{5{,}127 / 9{,}057} & \multicolumn{2}{r}{5{,}265 / 8{,}479} & \multicolumn{2}{r}{4{,}807 / 7{,}409} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Kernels by model section and type for 7y8u (section-marked trace), with GPU busy time for all three proteins.
+Kernel counts of 7zh0 and 7xxb are within 1\% of 7y8u in every section except the MSA module (5{,}727 / 5{,}155) and
+atom encoder/decoder (9{,}213 / 9{,}837 each).}
+\label{tab:sec}
+\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{5}{c}{7y8u kernels} & \multicolumn{3}{c}{GPU busy (ms)} \\
+Section & Calls & ATen & cuBLAS & MegaFold & Inductor & \textbf{Total} & 7zh0 & 7y8u & 7xxb \\
+\midrule
+Diffusion token transformer   & 13 & 43{,}102 & 20{,}352 & 4{,}368 & 12 & \textbf{67{,}834} & 878 & 880 & 878 \\
+Pairformer (48 blocks)        & 4  & 41{,}712 &  6{,}816 & 5{,}184 & 14 & \textbf{53{,}726} & 2{,}589 & 2{,}589 & 2{,}588 \\
+Diffusion atom encoder        & 13 &  6{,}717 &  2{,}652 &   351 &  0 & \textbf{9{,}837}\rlap{$^a$} & 123 & 133 & 124 \\
+Diffusion atom decoder        & 13 &  6{,}691 &  2{,}652 &   351 & 26 & \textbf{9{,}837}\rlap{$^a$} & 123 & 132 & 124 \\
+EDM (noise, align, atom perm.) & 1 &  4{,}964 &     25 &     0 & 1{,}122 & \textbf{8{,}943}\rlap{$^b$} & 32 & 33 & 30 \\
+MSA module                    & 4  &  3{,}822 &    621 &   544 & 44 & \textbf{5{,}055} & \textbf{1{,}733} & 518 & 931 \\
+Diffusion conditioning + glue & 13 &  1{,}324 &    981 &   260 & 1{,}559 & \textbf{4{,}137} & 114 & 115 & 113 \\
+Confidence head               & 1  &  1{,}325 &    398 &   232 & 35 & \textbf{2{,}005} & 178 & 178 & 178 \\
+Template embedder             & 4  &  1{,}368 &    215 &   174 & 41 & \textbf{1{,}798} & 298 & 292 & 78 \\
+Loss                          & 1  &  1{,}430 &     81 &     0 & 79 & \textbf{1{,}590} & 116 & 125 & 107 \\
+Embedders, distogram, other   & -- &    198 &    227 &    26 & 347 & \textbf{839} & 106 & 114 & 98 \\
+Grad clip + Adam              & 1  &    560 &      0 &     0 &  0 & \textbf{560} & 17 & 17 & 17 \\
+\midrule
+Total & & 113{,}213 & 35{,}020 & 11{,}490 & 3{,}279 & \textbf{166{,}161} & 6{,}308 & 5{,}127 & 5{,}265 \\
+\bottomrule
+\multicolumn{10}{@{}l}{\footnotesize $^a$ includes 117 CUB/other kernels. $^b$ includes 2{,}832 CUB/Thrust and other kernels.}
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Observations.}
+\begin{itemize}
+  \item \textbf{The kernel count is fixed by the architecture, not the protein.} All three proteins launch 165.7--166.2k
+        kernels, and the token transformer and Pairformer launch exactly the same number as on synthetic input. As before,
+        98\% of kernels are not generated by Inductor, and the step is launch-bound: the GPU is idle for 56--64\% of the
+        profiled step.
+  \item \textbf{Real data adds atom-permutation alignment.} Real proteins carry symmetric-atom permutations, which enable
+        MegaFold's atom-permutation alignment inside the EDM loss. Synthetic input never triggered it. It launches
+        $\sim$9k small kernels (sorts, gathers, device-to-host copies) for only 30\,ms of GPU work, which is most of the
+        $\sim$9k extra kernels over the synthetic step.
+  \item \textbf{MSA depth drives the MSA module's cost.} Its GPU time grows from 0.29\,s (512 rows, synthetic) to 0.52\,s
+        (2{,}994), 0.93\,s (7{,}338) and 1.73\,s (16{,}384, subsampled to 16{,}000 in the model). With deep MSAs the MSA module is compute-bound: it has only
+        $\sim$90\,ms of idle time. All other sections cost the same as on synthetic input.
+\end{itemize}
+
+\section{Where and how CUDA graphs were applied}
+The mechanism is unchanged from the synthetic study (\code{profiling/cuda\_graphs.py}, installed at runtime without
+modifying MegaFold): \emph{graphed activation checkpointing}. Each unit is a layer MegaFold already checkpoints; it gets
+an \textbf{F} graph (forward under \code{no\_grad}, replayed on every call) and a \textbf{B} graph (recompute with grad
+plus \code{autograd.grad}, replayed in the backward). Each unit has a private Philox RNG state so the recompute
+reproduces dropout masks exactly; graphs share one memory pool, outputs and gradients live in persistent buffers
+outside it, and graphed loops are wrapped in \code{torch.compiler.disable} so the rest of the model compiles as in the
+baseline.
+
+\begin{table}[H]
+\centering
+\caption{Graph configurations. Everything else (embedders, diffusion conditioning/glue, EDM, heads, loss, optimizer)
+stays compiled and ungraphed.}
+\label{tab:units}
+\small
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\toprule
+Configuration & Units & Graph launches/step & Graphed stacks \\
+\midrule
+Full (synthetic study's main config) & 186 & 1{,}890 & PF 1 block/graph (48), MSA (16), template (2), diffusion (120) \\
+No-MSA                                    & 170 & 1{,}810 & same without the MSA module \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Memory with deep MSAs.} The persistent output and gradient buffers of the MSA units scale with MSA depth: one
+MSA representation is 750\,MiB at 16{,}000 rows vs.\ 24\,MiB at 512. With the full configuration, 7zh0 ran out of
+memory during capture (39.7\,GiB in graph pools), and 7xxb passed its correctness check but ran out of memory on the
+second timed step, with 19\,GiB reserved but unallocated (fragmentation). Two remedies were tested: the No-MSA
+configuration, and the full configuration with PyTorch's \code{expandable\_segments} allocator. The latter fixes 7xxb but
+still runs out of memory on 7zh0.
+
+\paragraph{Correctness.} With dropout off and identical seeds, the compiled model with graphs is compared with the compiled
+baseline over all 509M parameter gradients (Table~\ref{tab:check}). Loss differences are at most $1\times10^{-5}$
+(relative). Graphed gradient differences are at most $1.62\times10^{-3}$, against baseline-vs-baseline differences of
+$1.00$--$1.57\times10^{-3}$ in the same runs, i.e.\ at the level of run-to-run nondeterminism.
+
+\begin{table}[H]
+\centering
+\caption{Relative global gradient difference vs.\ the compiled baseline (dropout off). ``Noise'' is baseline vs.\ baseline.}
+\label{tab:check}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Protein & Configuration & Noise & Capture step & Replay step \\
+\midrule
+7zh0 & No-MSA & $1.14\times10^{-3}$ & $1.46\times10^{-3}$ & $1.14\times10^{-3}$ \\
+7y8u & Full   & $1.01\times10^{-3}$ & $1.00\times10^{-3}$ & $1.00\times10^{-3}$ \\
+7y8u & No-MSA & $1.00\times10^{-3}$ & $1.00\times10^{-3}$ & $1.01\times10^{-3}$ \\
+7xxb & Full   & $1.57\times10^{-3}$ & $1.62\times10^{-3}$ & $1.57\times10^{-3}$ \\
+7xxb & No-MSA & $1.05\times10^{-3}$ & $1.62\times10^{-3}$ & $1.62\times10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+
+\begin{table}[H]
+\centering
+\caption{Untraced step time under \code{torch.compile} (mean of 5 steps; range in parentheses) and peak allocated memory.}
+\label{tab:time}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Protein (MSA rows) & Configuration & Step time (s) & Speedup & Peak mem.\ (GiB) \\
+\midrule
+7zh0 (16{,}384) & Compile baseline & 11.25 (10.46--11.85) & 1.00$\times$ & 47.0 \\
+                & + CG, No-MSA     & \textbf{7.09} (6.84--7.43) & \textbf{1.59$\times$} & 56.9 \\
+                & + CG, Full (default or expandable segments) & \multicolumn{3}{c}{out of memory} \\
+\midrule
+7y8u (2{,}994)  & Compile baseline & 10.37 (10.16--10.83) & 1.00$\times$ & 40.9 \\
+                & + CG, Full       & \textbf{5.87} (5.70--6.46) & \textbf{1.77$\times$} & 54.6 \\
+                & + CG, No-MSA     & \textbf{5.81} (5.66--6.24) & \textbf{1.78$\times$} & 50.7 \\
+\midrule
+7xxb (7{,}338)  & Compile baseline & 10.18 (9.48--10.68) & 1.00$\times$ & 42.2 \\
+                & + CG, No-MSA     & \textbf{5.98} (5.82--6.59) & \textbf{1.70$\times$} & 51.7 \\
+                & + CG, Full, expandable segments & \textbf{5.85} (5.84--5.86) & \textbf{1.74$\times$} & 58.9 \\
+                & + CG, Full, default allocator   & \multicolumn{3}{c}{out of memory} \\
+\midrule
+Synthetic (512) & Compile baseline / + CG, Full & 9.95 / \textbf{5.27} & \textbf{1.89$\times$} & 40.1 / 51.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Profiled step, compile baseline vs.\ compile + CUDA graphs, per section group: CPU launch calls and GPU idle (ms).
+7zh0 and 7xxb use No-MSA, 7y8u uses Full.}
+\label{tab:cgsec}
+\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{7zh0} & \multicolumn{4}{c}{7y8u} & \multicolumn{4}{c}{7xxb} \\
+ & \multicolumn{2}{c}{Launch calls} & \multicolumn{2}{c}{Idle} & \multicolumn{2}{c}{Launch calls} & \multicolumn{2}{c}{Idle} & \multicolumn{2}{c}{Launch calls} & \multicolumn{2}{c}{Idle} \\
+Section & Base & CG & Base & CG & Base & CG & Base & CG & Base & CG & Base & CG \\
+\midrule
+Token transformer & 70.7k & 13.5k & 4{,}388 & 76 & 70.7k & 13.5k & 3{,}630 & 78 & 70.7k & 13.5k & 4{,}280 & 76 \\
+Pairformer        & 57.9k & 1.4k & 1{,}480 & 51 & 57.9k & 1.4k & 2{,}871 & 52 & 57.9k & 1.4k & 1{,}758 & 66 \\
+Atom enc.\ + dec. & 19.8k & 3.5k & 951 & 30 & 21.2k & 3.5k & 999 & 31 & 21.2k & 3.5k & 951 & 30 \\
+MSA module        & 6.5k & 6.5k$^*$ & 86 & 36 & 5.5k & 0.5k & 91 & 30 & 5.7k & 5.7k$^*$ & 113 & 34 \\
+Template embedder & 2.0k & 0.2k & 127 & 33 & 2.0k & 0.2k & 126 & 32 & 1.9k & 0.1k & 175 & 32 \\
+EDM (atom perm.)  & 9.7k & 9.7k & 402 & 406 & 9.6k & 9.6k & 405 & 427 & 9.2k & 9.2k & 359 & 378 \\
+Other ungraphed   & 9.7k & 9.8k & 711 & 290 & 9.7k & 9.7k & 936 & 350 & 9.7k & 9.7k & 842 & 324 \\
+\midrule
+Whole step        & 176.3k & \textbf{44.5k} & 8{,}145 & \textbf{921} & 176.6k & \textbf{38.3k} & 9{,}057 & \textbf{1{,}001} & 176.4k & \textbf{43.2k} & 8{,}479 & \textbf{940} \\
+GPU busy (ms)     & \multicolumn{2}{r}{6{,}308 $\to$ 6{,}403} & & & \multicolumn{2}{r}{5{,}127 $\to$ 5{,}252} & & & \multicolumn{2}{r}{5{,}265 $\to$ 5{,}380} & & \\
+Kernels in graphs & \multicolumn{4}{r}{134{,}218 of 168{,}344 (80\%)} & \multicolumn{4}{r}{140{,}470 of 168{,}790 (83\%)} & \multicolumn{4}{r}{135{,}422 of 168{,}423 (80\%)} \\
+\bottomrule
+\multicolumn{13}{@{}l}{\footnotesize $^*$ not graphed in No-MSA.}
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{CUDA graphs give 1.6--1.8$\times$ on real proteins}, vs.\ 1.89$\times$ on synthetic input. As before, the gain
+        comes entirely from removing idle time: GPU busy time rises by only $\sim$100\,ms (static-buffer copies), while idle
+        time falls by 89\% and CPU launch calls by 75--78\%. In every graphed section idle time drops to tens of ms.
+  \item \textbf{MSA depth sets the ceiling.} After graphing, the step is GPU-bound (busy 5.3--6.4\,s of 5.8--7.1\,s), so the
+        remaining time tracks GPU work. 7zh0 has 1.2\,s more GPU work than 7y8u, almost all in its 16k-row MSA module,
+        hence its lower speedup (1.59$\times$).
+  \item \textbf{Graphing the MSA module is optional with real MSAs.} It is compute-bound at these depths, so the No-MSA
+        configuration loses almost nothing (7y8u: 5.81 vs.\ 5.87\,s; 7xxb: 5.98 vs.\ 5.85\,s) and saves 4--7\,GiB. It is the
+        configuration that fits for every protein, including the 16{,}384-row MSA.
+  \item \textbf{The next target is the EDM atom-permutation alignment.} It is now the largest source of idle time
+        ($\sim$400\,ms per step) and is not graphable as is: it is data-dependent and synchronises with the CPU through
+        device-to-host copies.
+\end{itemize}
+
+\paragraph{Reproduce.} \code{sbatch profiling/build\_real.sh} (builds the batches), \code{sbatch profiling/run\_real.sh}
+(baseline, Full) and \code{sbatch profiling/run\_real2.sh} (No-MSA, expandable segments), then
+\code{python3 profiling/summarize\_real.py}.
+
+\end{document}

@@ -1,0 +1,135 @@
+op0: SchedulerNode(ComputedBuffer)
+op0.writes = [MemoryDep('buf0', c0, {c0: 147456})]
+op0.unmet_dependencies = []
+op0.met_dependencies = 
+    [   MemoryDep('convert_element_type_2', 0, {}),
+        MemoryDep('tangents_1', 0, {}),
+        MemoryDep('unsqueeze_8', c0, {c0: 147456})]
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('cuda:0', torch.float32, size=[1, 1, 384, 384], stride=[147456, 147456, 384, 1])
+    buf0.users = [NodeUser(node=SchedulerNode(name='op1'), can_inplace=False, is_weak=False)]
+]
+op0.group.device = cuda:0
+op0.group.iteration = (147456, 64)
+op0.sizes = ((147456,), (64,))
+unsqueeze_8_layout = FixedLayout('cuda:0', torch.int64, size=[1, 1, 384, 384], stride=[147456, 147456, 384, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.float32, size=[], stride=[])
+convert_element_type_2_layout = FixedLayout('cuda:0', torch.float32, size=[], stride=[])
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[1, 1, 384, 384], stride=[147456, 147456, 384, 1])
+class op0_loop_body:
+    var_ranges = {p0: 147456, p1: 64}
+    index0 = p0
+    index1 = p1
+    index2 = 0
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('unsqueeze_8', get_index)
+        constant = ops.constant(-1, torch.int64)
+        ne = ops.ne(load, constant)
+        get_index_1 = self.get_index('index0')
+        load_1 = ops.load('unsqueeze_8', get_index_1)
+        constant_1 = ops.constant(0, torch.int64)
+        where = ops.where(ne, load_1, constant_1)
+        get_index_2 = self.get_index('index1')
+        index_expr = ops.index_expr(get_index_2, torch.int64)
+        eq = ops.eq(where, index_expr)
+        constant_2 = ops.constant(-1.0, torch.float32)
+        constant_3 = ops.constant(0.0, torch.float32)
+        where_1 = ops.where(eq, constant_2, constant_3)
+        get_index_3 = self.get_index('index0')
+        load_2 = ops.load('unsqueeze_8', get_index_3)
+        constant_4 = ops.constant(-1, torch.int64)
+        ne_1 = ops.ne(load_2, constant_4)
+        get_index_4 = self.get_index('index2')
+        load_3 = ops.load('tangents_1', get_index_4)
+        get_index_5 = self.get_index('index2')
+        load_4 = ops.load('convert_element_type_2', get_index_5)
+        truediv = ops.truediv(load_3, load_4)
+        constant_5 = ops.constant(0.0, torch.float32)
+        where_2 = ops.where(ne_1, truediv, constant_5)
+        mul = ops.mul(where_1, where_2)
+        reduction = ops.reduction(torch.float32, torch.float32, 'sum', mul)
+        get_index_6 = self.get_index('index0')
+        store_reduction = ops.store_reduction('buf0', get_index_6, reduction)
+        return None
+
+
+op1: SchedulerNode(ComputedBuffer)
+op1.writes = [MemoryDep('buf1', c0, {c0: 9437184})]
+op1.unmet_dependencies = [MemoryDep('buf0', c1, {c0: 64, c1: 147456})]
+op1.met_dependencies = 
+    [   MemoryDep('amax', c1, {c0: 64, c1: 147456}),
+        MemoryDep('convert_element_type_2', 0, {}),
+        MemoryDep('log', c1, {c0: 64, c1: 147456}),
+        MemoryDep('primals_3', c0 + 64*c1, {c0: 64, c1: 147456}),
+        MemoryDep('tangents_1', 0, {}),
+        MemoryDep('unsqueeze_8', c1, {c0: 64, c1: 147456})]
+op1.outputs = [
+    buf1: ComputedBuffer
+    buf1.layout = FixedLayout('cuda:0', torch.float32, size=[1, 64, 384, 384], stride=[9437184, 147456, 384, 1])
+    buf1.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op1.group.device = cuda:0
+op1.group.iteration = (9437184, 1)
+op1.sizes = ((64, 147456), ())
+unsqueeze_8_layout = FixedLayout('cuda:0', torch.int64, size=[1, 1, 384, 384], stride=[147456, 147456, 384, 1])
+tangents_1_layout = FixedLayout('cuda:0', torch.float32, size=[], stride=[])
+convert_element_type_2_layout = FixedLayout('cuda:0', torch.float32, size=[], stride=[])
+primals_3_layout = FixedLayout('cuda:0', torch.float32, size=[1, 64, 384, 384], stride=[64, 1, 24576, 64])
+amax_layout = FixedLayout('cuda:0', torch.float32, size=[1, 1, 384, 384], stride=[147456, 147456, 384, 1])
+log_layout = FixedLayout('cuda:0', torch.float32, size=[1, 1, 384, 384], stride=[147456, 147456, 384, 1])
+buf0_layout = FixedLayout('cuda:0', torch.float32, size=[1, 1, 384, 384], stride=[147456, 147456, 384, 1])
+buf1_layout = FixedLayout('cuda:0', torch.float32, size=[1, 64, 384, 384], stride=[9437184, 147456, 384, 1])
+class op1_loop_body:
+    var_ranges = {p0: 64, p1: 147456}
+    index0 = p1
+    index1 = p0
+    index2 = 0
+    index3 = p0 + 64*p1
+    index4 = 147456*p0 + p1
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('unsqueeze_8', get_index)
+        constant = ops.constant(-1, torch.int64)
+        ne = ops.ne(load, constant)
+        get_index_1 = self.get_index('index0')
+        load_1 = ops.load('unsqueeze_8', get_index_1)
+        constant_1 = ops.constant(0, torch.int64)
+        where = ops.where(ne, load_1, constant_1)
+        get_index_2 = self.get_index('index1')
+        index_expr = ops.index_expr(get_index_2, torch.int64)
+        eq = ops.eq(where, index_expr)
+        constant_2 = ops.constant(-1.0, torch.float32)
+        constant_3 = ops.constant(0.0, torch.float32)
+        where_1 = ops.where(eq, constant_2, constant_3)
+        get_index_3 = self.get_index('index0')
+        load_2 = ops.load('unsqueeze_8', get_index_3)
+        constant_4 = ops.constant(-1, torch.int64)
+        ne_1 = ops.ne(load_2, constant_4)
+        get_index_4 = self.get_index('index2')
+        load_3 = ops.load('tangents_1', get_index_4)
+        get_index_5 = self.get_index('index2')
+        load_4 = ops.load('convert_element_type_2', get_index_5)
+        truediv = ops.truediv(load_3, load_4)
+        constant_5 = ops.constant(0.0, torch.float32)
+        where_2 = ops.where(ne_1, truediv, constant_5)
+        mul = ops.mul(where_1, where_2)
+        get_index_6 = self.get_index('index3')
+        load_5 = ops.load('primals_3', get_index_6)
+        get_index_7 = self.get_index('index0')
+        load_6 = ops.load('amax', get_index_7)
+        sub = ops.sub(load_5, load_6)
+        get_index_8 = self.get_index('index0')
+        load_7 = ops.load('log', get_index_8)
+        sub_1 = ops.sub(sub, load_7)
+        exp = ops.exp(sub_1)
+        get_index_9 = self.get_index('index0')
+        load_8 = ops.load('buf0', get_index_9)
+        mul_1 = ops.mul(exp, load_8)
+        sub_2 = ops.sub(mul, mul_1)
+        get_index_10 = self.get_index('index4')
+        store = ops.store('buf1', get_index_10, sub_2, None)
+        return store
+
+

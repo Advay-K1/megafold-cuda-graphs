@@ -1,0 +1,1990 @@
+{
+ "7zh0-assembly1": {
+  "base": {
+   "step_ms_mean": 11249.184205196798,
+   "step_ms_min": 10456.215078942478,
+   "step_ms_all": [
+    68099.8525590403,
+    11435.178539017215,
+    11411.241822061129,
+    11424.559748964384,
+    11847.427189000882,
+    10456.215078942478,
+    11204.365371027961,
+    11313.353638048284
+   ],
+   "peak_mem_gib": 46.95409917831421,
+   "max_reserved_gib": 65.81640625,
+   "first_step_s": 68.0998525590403,
+   "cg_stats": {},
+   "example": {
+    "file_id": "7zh0-assembly1",
+    "filepath": "('/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/zh/7zh0-assembly1.cif',)",
+    "full_num_tokens": 495,
+    "full_num_atoms": 3869,
+    "num_chains": 1,
+    "chain_ids": "A",
+    "resolution": -1.0,
+    "release_date": "2022-11-09",
+    "crop_tokens": 384,
+    "crop_atoms": 3024,
+    "tokens_by_type": {
+     "protein": 384,
+     "rna": 0,
+     "dna": 0,
+     "ligand": 0,
+     "metal_ion": 0
+    },
+    "crop_chains": 1,
+    "msa_rows": 16384,
+    "msa_rows_valid": 16384,
+    "templates": 4,
+    "templates_valid": 0,
+    "templates_nonzero": 4,
+    "resolved_atoms": null,
+    "crop_seed": 0
+   },
+   "msa_depth": 16384,
+   "num_atoms": 3024,
+   "num_templates": 4,
+   "trace": {
+    "step_wall_ms": 14454.501,
+    "gpu_busy_ms": 6308.243,
+    "gpu_idle_ms": 8145.235,
+    "kernels": 165749,
+    "kernels_in_graphs": 0,
+    "cpu_launch_calls": 176308,
+    "launch_api_ms": 2256.777,
+    "host_issue_ms": 14249.619,
+    "blocked_in_sync_ms": 183.268,
+    "graph_launches": 0,
+    "memcpy": 5108,
+    "memset": 8886
+   },
+   "families": {
+    "ATen native (eager)": {
+     "count": 112460,
+     "gpu_time_ms": 2882.825,
+     "launch_api_ms": 1415.685,
+     "launch_api_us_per_op": 12.59
+    },
+    "cuBLAS / cuBLASLt GEMM": {
+     "count": 35212,
+     "gpu_time_ms": 1013.877,
+     "launch_api_ms": 445.252,
+     "launch_api_us_per_op": 12.64
+    },
+    "MegaFold Triton": {
+     "count": 11490,
+     "gpu_time_ms": 2338.595,
+     "launch_api_ms": 151.129,
+     "launch_api_us_per_op": 13.15
+    },
+    "memset": {
+     "count": 8886,
+     "gpu_time_ms": 6.97,
+     "launch_api_ms": 107.481,
+     "launch_api_us_per_op": 12.1
+    },
+    "memcpy": {
+     "count": 5108,
+     "gpu_time_ms": 22.21,
+     "launch_api_ms": 30.455,
+     "launch_api_us_per_op": 5.96
+    },
+    "Inductor Triton": {
+     "count": 3376,
+     "gpu_time_ms": 19.292,
+     "launch_api_ms": 83.312,
+     "launch_api_us_per_op": 24.68
+    },
+    "CUB / Thrust": {
+     "count": 2905,
+     "gpu_time_ms": 18.576,
+     "launch_api_ms": 21.467,
+     "launch_api_us_per_op": 7.39
+    },
+    "Other": {
+     "count": 275,
+     "gpu_time_ms": 1.771,
+     "launch_api_ms": 1.792,
+     "launch_api_us_per_op": 6.52
+    },
+    "Triton (other, non-Inductor)": {
+     "count": 18,
+     "gpu_time_ms": 3.909,
+     "launch_api_ms": 0.14,
+     "launch_api_us_per_op": 7.78
+    },
+    "cuSOLVER / linalg": {
+     "count": 13,
+     "gpu_time_ms": 0.217,
+     "launch_api_ms": 0.063,
+     "launch_api_us_per_op": 4.83
+    }
+   },
+   "sections": {
+    "Token transformer": {
+     "aten": 43102,
+     "kernels": 67834,
+     "cublas": 20352,
+     "megafold": 4368,
+     "inductor": 12,
+     "gpu_ms": 878.3,
+     "launch_api_ms": 637.4,
+     "host_issue_ms": 5281.1,
+     "cpu_launch_calls": 70714,
+     "gpu_idle_ms": 4388.4
+    },
+    "Pairformer": {
+     "aten": 41712,
+     "kernels": 53726,
+     "cublas": 6816,
+     "megafold": 5184,
+     "inductor": 14,
+     "gpu_ms": 2589.0,
+     "launch_api_ms": 679.8,
+     "host_issue_ms": 4599.9,
+     "cpu_launch_calls": 57902,
+     "gpu_idle_ms": 1480.4
+    },
+    "Atom encoder": {
+     "aten": 6093,
+     "kernels": 9213,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "gpu_ms": 123.2,
+     "launch_api_ms": 92.3,
+     "host_issue_ms": 614.8,
+     "cpu_launch_calls": 9903,
+     "gpu_idle_ms": 490.8
+    },
+    "Atom decoder": {
+     "aten": 6067,
+     "kernels": 9213,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "inductor": 26,
+     "gpu_ms": 122.9,
+     "launch_api_ms": 92.4,
+     "host_issue_ms": 610.3,
+     "cpu_launch_calls": 9903,
+     "gpu_idle_ms": 460.2
+    },
+    "EDM (noise, align, atom perm.)": {
+     "inductor": 1211,
+     "kernels": 9130,
+     "gpu_ms": 32.2,
+     "launch_api_ms": 57.2,
+     "host_issue_ms": 380.1,
+     "cpu_launch_calls": 9747,
+     "gpu_idle_ms": 402.0,
+     "aten": 5020,
+     "other": 2874,
+     "cublas": 25
+    },
+    "MSA module": {
+     "aten": 4266,
+     "kernels": 5727,
+     "cublas": 813,
+     "megafold": 544,
+     "inductor": 56,
+     "other": 48,
+     "gpu_ms": 1732.8,
+     "launch_api_ms": 291.6,
+     "host_issue_ms": 711.8,
+     "cpu_launch_calls": 6463,
+     "gpu_idle_ms": 86.0
+    },
+    "Diffusion cond. + glue": {
+     "inductor": 1559,
+     "kernels": 4137,
+     "cublas": 981,
+     "aten": 1324,
+     "gpu_ms": 114.3,
+     "launch_api_ms": 35.2,
+     "host_issue_ms": 254.4,
+     "cpu_launch_calls": 4399,
+     "gpu_idle_ms": 146.8,
+     "megafold": 260,
+     "other": 13
+    },
+    "Confidence head": {
+     "aten": 1325,
+     "kernels": 2005,
+     "cublas": 398,
+     "megafold": 232,
+     "inductor": 35,
+     "other": 15,
+     "gpu_ms": 177.5,
+     "launch_api_ms": 20.4,
+     "host_issue_ms": 155.9,
+     "cpu_launch_calls": 2221,
+     "gpu_idle_ms": 20.9
+    },
+    "Template embedder": {
+     "aten": 1368,
+     "kernels": 1798,
+     "cublas": 215,
+     "megafold": 174,
+     "inductor": 41,
+     "gpu_ms": 298.1,
+     "launch_api_ms": 174.0,
+     "host_issue_ms": 375.3,
+     "cpu_launch_calls": 1978,
+     "gpu_idle_ms": 126.8
+    },
+    "Loss": {
+     "aten": 1430,
+     "kernels": 1590,
+     "cublas": 81,
+     "inductor": 79,
+     "gpu_ms": 116.4,
+     "launch_api_ms": 10.7,
+     "host_issue_ms": 84.8,
+     "cpu_launch_calls": 1673,
+     "gpu_idle_ms": 39.7
+    },
+    "Optimizer + clip": {
+     "aten": 560,
+     "kernels": 560,
+     "gpu_ms": 17.3,
+     "launch_api_ms": 2.8,
+     "host_issue_ms": 86.2,
+     "cpu_launch_calls": 560,
+     "gpu_idle_ms": 0.7
+    },
+    "Embedders / other": {
+     "aten": 193,
+     "kernels": 816,
+     "gpu_ms": 106.4,
+     "launch_api_ms": 163.1,
+     "host_issue_ms": 1095.0,
+     "cpu_launch_calls": 845,
+     "gpu_idle_ms": 502.5,
+     "other": 27,
+     "inductor": 343,
+     "cublas": 227,
+     "megafold": 26
+    }
+   }
+  },
+  "cgnomsa": {
+   "step_ms_mean": 7091.666169185191,
+   "step_ms_min": 6841.033068019897,
+   "step_ms_all": [
+    68083.8512069895,
+    7747.714507975616,
+    6904.537866008468,
+    6925.859589944594,
+    7434.251888014842,
+    7414.573217974976,
+    6842.613081971649,
+    6841.033068019897
+   ],
+   "peak_mem_gib": 56.87094163894653,
+   "max_reserved_gib": 88.548828125,
+   "first_step_s": 68.0838512069895,
+   "cg_stats": {
+    "escape_guards": 5,
+    "ckpt_calls:template": 64,
+    "input_copies": 1340,
+    "shared_buf_MiB": 727,
+    "captured_units": 170,
+    "capture_ms": 7693,
+    "F_replays": 7840,
+    "save_copies": 8968,
+    "escape_clones": 408,
+    "ckpt_calls:diffusion": 6240,
+    "bwd_input_copies": 19504,
+    "B_replays": 6640,
+    "grad_in_clones": 16384
+   },
+   "example": {
+    "file_id": "7zh0-assembly1",
+    "filepath": "('/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/zh/7zh0-assembly1.cif',)",
+    "full_num_tokens": 495,
+    "full_num_atoms": 3869,
+    "num_chains": 1,
+    "chain_ids": "A",
+    "resolution": -1.0,
+    "release_date": "2022-11-09",
+    "crop_tokens": 384,
+    "crop_atoms": 3024,
+    "tokens_by_type": {
+     "protein": 384,
+     "rna": 0,
+     "dna": 0,
+     "ligand": 0,
+     "metal_ion": 0
+    },
+    "crop_chains": 1,
+    "msa_rows": 16384,
+    "msa_rows_valid": 16384,
+    "templates": 4,
+    "templates_valid": 0,
+    "templates_nonzero": 4,
+    "resolved_atoms": null,
+    "crop_seed": 0
+   },
+   "msa_depth": 16384,
+   "num_atoms": 3024,
+   "num_templates": 4,
+   "trace": {
+    "step_wall_ms": 7325.905,
+    "gpu_busy_ms": 6403.378,
+    "gpu_idle_ms": 920.46,
+    "kernels": 168344,
+    "kernels_in_graphs": 134218,
+    "cpu_launch_calls": 44535,
+    "launch_api_ms": 4157.759,
+    "host_issue_ms": 6738.632,
+    "blocked_in_sync_ms": 576.621,
+    "graph_launches": 1810,
+    "memcpy": 26492,
+    "memset": 8864
+   },
+   "families": {
+    "[CUDA graph] ATen native (eager)": {
+     "count": 90794,
+     "gpu_time_ms": 1761.703,
+     "launch_api_ms": 1514.197,
+     "launch_api_us_per_op": 16.68
+    },
+    "[CUDA graph] cuBLAS / cuBLASLt GEMM": {
+     "count": 32772,
+     "gpu_time_ms": 642.623,
+     "launch_api_ms": 0.0,
+     "launch_api_us_per_op": 0.0
+    },
+    "memcpy": {
+     "count": 26492,
+     "gpu_time_ms": 164.586,
+     "launch_api_ms": 292.252,
+     "launch_api_us_per_op": 11.03
+    },
+    "ATen native (eager)": {
+     "count": 24053,
+     "gpu_time_ms": 1097.37,
+     "launch_api_ms": 1652.937,
+     "launch_api_us_per_op": 68.72
+    },
+    "[CUDA graph] MegaFold Triton": {
+     "count": 10418,
+     "gpu_time_ms": 1516.559,
+     "launch_api_ms": 0.0,
+     "launch_api_us_per_op": 0.0
+    },
+    "memset": {
+     "count": 8864,
+     "gpu_time_ms": 8.106,
+     "launch_api_ms": 157.416,
+     "launch_api_us_per_op": 17.76
+    },
+    "Inductor Triton": {
+     "count": 3453,
+     "gpu_time_ms": 19.773,
+     "launch_api_ms": 64.363,
+     "launch_api_us_per_op": 18.64
+    },
+    "CUB / Thrust": {
+     "count": 2905,
+     "gpu_time_ms": 18.675,
+     "launch_api_ms": 26.918,
+     "launch_api_us_per_op": 9.27
+    },
+    "cuBLAS / cuBLASLt GEMM": {
+     "count": 2575,
+     "gpu_time_ms": 383.163,
+     "launch_api_ms": 315.141,
+     "launch_api_us_per_op": 122.38
+    },
+    "MegaFold Triton": {
+     "count": 1068,
+     "gpu_time_ms": 789.585,
+     "launch_api_ms": 133.996,
+     "launch_api_us_per_op": 125.46
+    },
+    "[CUDA graph] Other": {
+     "count": 234,
+     "gpu_time_ms": 1.633,
+     "launch_api_ms": 0.0,
+     "launch_api_us_per_op": 0.0
+    },
+    "Other": {
+     "count": 41,
+     "gpu_time_ms": 0.115,
+     "launch_api_ms": 0.326,
+     "launch_api_us_per_op": 7.96
+    },
+    "Triton (other, non-Inductor)": {
+     "count": 18,
+     "gpu_time_ms": 3.916,
+     "launch_api_ms": 0.144,
+     "launch_api_us_per_op": 8.0
+    },
+    "cuSOLVER / linalg": {
+     "count": 13,
+     "gpu_time_ms": 0.217,
+     "launch_api_ms": 0.068,
+     "launch_api_us_per_op": 5.25
+    }
+   },
+   "sections": {
+    "Token transformer": {
+     "in_graph": 61536,
+     "aten": 44374,
+     "kernels": 69106,
+     "cublas": 20352,
+     "megafold": 4368,
+     "inductor": 12,
+     "gpu_ms": 981.6,
+     "launch_api_ms": 673.0,
+     "host_issue_ms": 955.6,
+     "cpu_launch_calls": 13539,
+     "gpu_idle_ms": 75.6
+    },
+    "Pairformer": {
+     "in_graph": 54096,
+     "aten": 42480,
+     "kernels": 54590,
+     "cublas": 6912,
+     "megafold": 5184,
+     "inductor": 14,
+     "gpu_ms": 2589.4,
+     "launch_api_ms": 1470.6,
+     "host_issue_ms": 1572.7,
+     "cpu_launch_calls": 1419,
+     "gpu_idle_ms": 50.8
+    },
+    "Atom encoder": {
+     "in_graph": 8424,
+     "aten": 6249,
+     "kernels": 9369,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "gpu_ms": 133.1,
+     "launch_api_ms": 75.3,
+     "host_issue_ms": 115.5,
+     "cpu_launch_calls": 1739,
+     "gpu_idle_ms": 16.1
+    },
+    "Atom decoder": {
+     "in_graph": 8424,
+     "aten": 6223,
+     "kernels": 9369,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "inductor": 26,
+     "gpu_ms": 132.4,
+     "launch_api_ms": 73.9,
+     "host_issue_ms": 114.4,
+     "cpu_launch_calls": 1713,
+     "gpu_idle_ms": 14.1
+    },
+    "EDM (noise, align, atom perm.)": {
+     "inductor": 1211,
+     "kernels": 9130,
+     "gpu_ms": 32.2,
+     "launch_api_ms": 58.9,
+     "host_issue_ms": 387.3,
+     "cpu_launch_calls": 9747,
+     "gpu_idle_ms": 406.0,
+     "aten": 5020,
+     "other": 2874,
+     "cublas": 25
+    },
+    "MSA module": {
+     "aten": 4266,
+     "kernels": 5727,
+     "cublas": 813,
+     "megafold": 544,
+     "inductor": 56,
+     "other": 48,
+     "gpu_ms": 1706.1,
+     "launch_api_ms": 1356.8,
+     "host_issue_ms": 1814.4,
+     "cpu_launch_calls": 6463,
+     "gpu_idle_ms": 35.5
+    },
+    "Diffusion cond. + glue": {
+     "inductor": 1609,
+     "kernels": 4223,
+     "cublas": 1017,
+     "aten": 1324,
+     "gpu_ms": 115.7,
+     "launch_api_ms": 58.3,
+     "host_issue_ms": 284.6,
+     "cpu_launch_calls": 4461,
+     "gpu_idle_ms": 86.9,
+     "megafold": 260,
+     "other": 13
+    },
+    "Confidence head": {
+     "aten": 1301,
+     "kernels": 2005,
+     "cublas": 398,
+     "megafold": 228,
+     "inductor": 63,
+     "other": 15,
+     "gpu_ms": 178.3,
+     "launch_api_ms": 19.0,
+     "host_issue_ms": 145.7,
+     "cpu_launch_calls": 2221,
+     "gpu_idle_ms": 16.5
+    },
+    "Template embedder": {
+     "in_graph": 1738,
+     "aten": 1427,
+     "kernels": 1859,
+     "cublas": 217,
+     "megafold": 174,
+     "inductor": 41,
+     "gpu_ms": 299.2,
+     "launch_api_ms": 36.5,
+     "host_issue_ms": 98.5,
+     "cpu_launch_calls": 155,
+     "gpu_idle_ms": 32.8
+    },
+    "Loss": {
+     "aten": 1430,
+     "kernels": 1590,
+     "cublas": 81,
+     "inductor": 79,
+     "gpu_ms": 116.8,
+     "launch_api_ms": 10.7,
+     "host_issue_ms": 55.9,
+     "cpu_launch_calls": 1673,
+     "gpu_idle_ms": 12.0
+    },
+    "Optimizer + clip": {
+     "aten": 560,
+     "kernels": 560,
+     "gpu_ms": 17.3,
+     "launch_api_ms": 200.8,
+     "host_issue_ms": 270.9,
+     "cpu_launch_calls": 560,
+     "gpu_idle_ms": 0.9
+    },
+    "Embedders / other": {
+     "aten": 193,
+     "kernels": 816,
+     "gpu_ms": 106.0,
+     "launch_api_ms": 124.0,
+     "host_issue_ms": 923.3,
+     "cpu_launch_calls": 845,
+     "gpu_idle_ms": 173.5,
+     "other": 27,
+     "inductor": 342,
+     "cublas": 228,
+     "megafold": 26
+    }
+   }
+  },
+  "checknomsa": {
+   "noise_floor": {
+    "loss_a": 7.145860195159912,
+    "loss_b": 7.145860195159912,
+    "grad_rel": 0.0011390822473913431,
+    "missing": 0
+   },
+   "capture_step": {
+    "loss_a": 7.145860195159912,
+    "loss_b": 7.145786762237549,
+    "grad_rel": 0.0014647889183834195,
+    "missing": 0
+   },
+   "replay_step": {
+    "loss_a": 7.145860195159912,
+    "loss_b": 7.14586067199707,
+    "grad_rel": 0.0011361982906237245,
+    "missing": 0
+   }
+  }
+ },
+ "7y8u-assembly1": {
+  "base": {
+   "step_ms_mean": 10371.209821198136,
+   "step_ms_min": 10162.118426989764,
+   "step_ms_all": [
+    65827.00807601213,
+    9811.54249899555,
+    11350.56710592471,
+    10404.288394958712,
+    10834.487013053149,
+    10162.118426989764,
+    10222.843023017049,
+    10232.312247972004
+   ],
+   "peak_mem_gib": 40.852686405181885,
+   "max_reserved_gib": 44.107421875,
+   "first_step_s": 65.82700807601213,
+   "cg_stats": {},
+   "example": {
+    "file_id": "7y8u-assembly1",
+    "filepath": "('/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/y8/7y8u-assembly1.cif',)",
+    "full_num_tokens": 718,
+    "full_num_atoms": 5889,
+    "num_chains": 2,
+    "chain_ids": "A-B",
+    "resolution": 2.1,
+    "release_date": "2022-10-12",
+    "crop_tokens": 384,
+    "crop_atoms": 3136,
+    "tokens_by_type": {
+     "protein": 384,
+     "rna": 0,
+     "dna": 0,
+     "ligand": 0,
+     "metal_ion": 0
+    },
+    "crop_chains": 2,
+    "msa_rows": 2994,
+    "msa_rows_valid": 2994,
+    "templates": 4,
+    "templates_valid": 0,
+    "templates_nonzero": 4,
+    "resolved_atoms": 3136,
+    "crop_seed": 0
+   },
+   "msa_depth": 2994,
+   "num_atoms": 3136,
+   "num_templates": 4,
+   "trace": {
+    "step_wall_ms": 14187.4,
+    "gpu_busy_ms": 5126.507,
+    "gpu_idle_ms": 9057.003,
+    "kernels": 166161,
+    "kernels_in_graphs": 0,
+    "cpu_launch_calls": 176648,
+    "launch_api_ms": 1696.685,
+    "host_issue_ms": 13976.028,
+    "blocked_in_sync_ms": 190.022,
+    "graph_launches": 0,
+    "memcpy": 5252,
+    "memset": 8656
+   },
+   "families": {
+    "ATen native (eager)": {
+     "count": 113213,
+     "gpu_time_ms": 2408.601,
+     "launch_api_ms": 1063.269,
+     "launch_api_us_per_op": 9.39
+    },
+    "cuBLAS / cuBLASLt GEMM": {
+     "count": 35020,
+     "gpu_time_ms": 775.912,
+     "launch_api_ms": 357.896,
+     "launch_api_us_per_op": 10.22
+    },
+    "MegaFold Triton": {
+     "count": 11490,
+     "gpu_time_ms": 1870.316,
+     "launch_api_ms": 118.686,
+     "launch_api_us_per_op": 10.33
+    },
+    "memset": {
+     "count": 8656,
+     "gpu_time_ms": 7.008,
+     "launch_api_ms": 71.998,
+     "launch_api_us_per_op": 8.32
+    },
+    "memcpy": {
+     "count": 5252,
+     "gpu_time_ms": 22.508,
+     "launch_api_ms": 25.277,
+     "launch_api_us_per_op": 4.81
+    },
+    "Inductor Triton": {
+     "count": 3279,
+     "gpu_time_ms": 17.056,
+     "launch_api_ms": 42.069,
+     "launch_api_us_per_op": 12.83
+    },
+    "CUB / Thrust": {
+     "count": 2853,
+     "gpu_time_ms": 18.948,
+     "launch_api_ms": 15.627,
+     "launch_api_us_per_op": 5.48
+    },
+    "Other": {
+     "count": 275,
+     "gpu_time_ms": 1.886,
+     "launch_api_ms": 1.659,
+     "launch_api_us_per_op": 6.03
+    },
+    "Triton (other, non-Inductor)": {
+     "count": 18,
+     "gpu_time_ms": 4.056,
+     "launch_api_ms": 0.138,
+     "launch_api_us_per_op": 7.67
+    },
+    "cuSOLVER / linalg": {
+     "count": 13,
+     "gpu_time_ms": 0.218,
+     "launch_api_ms": 0.066,
+     "launch_api_us_per_op": 5.11
+    }
+   },
+   "sections": {
+    "Token transformer": {
+     "aten": 43102,
+     "kernels": 67834,
+     "cublas": 20352,
+     "megafold": 4368,
+     "inductor": 12,
+     "gpu_ms": 880.2,
+     "launch_api_ms": 640.9,
+     "host_issue_ms": 4519.4,
+     "cpu_launch_calls": 70714,
+     "gpu_idle_ms": 3629.5
+    },
+    "Pairformer": {
+     "aten": 41712,
+     "kernels": 53726,
+     "cublas": 6816,
+     "megafold": 5184,
+     "inductor": 14,
+     "gpu_ms": 2589.1,
+     "launch_api_ms": 572.0,
+     "host_issue_ms": 5429.7,
+     "cpu_launch_calls": 57902,
+     "gpu_idle_ms": 2870.6
+    },
+    "Atom encoder": {
+     "aten": 6717,
+     "kernels": 9837,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "gpu_ms": 132.8,
+     "launch_api_ms": 97.8,
+     "host_issue_ms": 646.8,
+     "cpu_launch_calls": 10605,
+     "gpu_idle_ms": 513.4
+    },
+    "Atom decoder": {
+     "aten": 6691,
+     "kernels": 9837,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "inductor": 26,
+     "gpu_ms": 132.3,
+     "launch_api_ms": 98.2,
+     "host_issue_ms": 646.6,
+     "cpu_launch_calls": 10605,
+     "gpu_idle_ms": 485.4
+    },
+    "EDM (noise, align, atom perm.)": {
+     "inductor": 1122,
+     "kernels": 8943,
+     "gpu_ms": 32.5,
+     "launch_api_ms": 61.6,
+     "host_issue_ms": 381.4,
+     "cpu_launch_calls": 9574,
+     "gpu_idle_ms": 405.2,
+     "aten": 4964,
+     "other": 2832,
+     "cublas": 25
+    },
+    "MSA module": {
+     "aten": 3822,
+     "kernels": 5055,
+     "cublas": 621,
+     "megafold": 544,
+     "inductor": 44,
+     "other": 24,
+     "gpu_ms": 518.4,
+     "launch_api_ms": 55.5,
+     "host_issue_ms": 482.0,
+     "cpu_launch_calls": 5539,
+     "gpu_idle_ms": 90.6
+    },
+    "Diffusion cond. + glue": {
+     "inductor": 1559,
+     "kernels": 4137,
+     "cublas": 981,
+     "aten": 1324,
+     "gpu_ms": 115.4,
+     "launch_api_ms": 35.5,
+     "host_issue_ms": 252.6,
+     "cpu_launch_calls": 4399,
+     "gpu_idle_ms": 144.6,
+     "megafold": 260,
+     "other": 13
+    },
+    "Confidence head": {
+     "aten": 1325,
+     "kernels": 2005,
+     "cublas": 398,
+     "megafold": 232,
+     "inductor": 35,
+     "other": 15,
+     "gpu_ms": 177.7,
+     "launch_api_ms": 20.3,
+     "host_issue_ms": 209.3,
+     "cpu_launch_calls": 2221,
+     "gpu_idle_ms": 71.1
+    },
+    "Template embedder": {
+     "aten": 1368,
+     "kernels": 1798,
+     "cublas": 215,
+     "megafold": 174,
+     "inductor": 41,
+     "gpu_ms": 292.1,
+     "launch_api_ms": 34.5,
+     "host_issue_ms": 237.0,
+     "cpu_launch_calls": 1978,
+     "gpu_idle_ms": 125.9
+    },
+    "Loss": {
+     "aten": 1430,
+     "kernels": 1590,
+     "cublas": 81,
+     "inductor": 79,
+     "gpu_ms": 124.8,
+     "launch_api_ms": 11.1,
+     "host_issue_ms": 86.7,
+     "cpu_launch_calls": 1673,
+     "gpu_idle_ms": 39.7
+    },
+    "Optimizer + clip": {
+     "aten": 560,
+     "kernels": 560,
+     "gpu_ms": 17.3,
+     "launch_api_ms": 2.7,
+     "host_issue_ms": 84.7,
+     "cpu_launch_calls": 560,
+     "gpu_idle_ms": 0.8
+    },
+    "Embedders / other": {
+     "aten": 198,
+     "kernels": 839,
+     "gpu_ms": 113.9,
+     "launch_api_ms": 66.5,
+     "host_issue_ms": 999.6,
+     "cpu_launch_calls": 878,
+     "gpu_idle_ms": 680.0,
+     "other": 41,
+     "inductor": 347,
+     "cublas": 227,
+     "megafold": 26
+    }
+   }
+  },
+  "cg": {
+   "step_ms_mean": 5866.952321608551,
+   "step_ms_min": 5698.049528058618,
+   "step_ms_all": [
+    66532.16157096904,
+    5809.448817977682,
+    5809.088575071655,
+    6460.20218601916,
+    5732.581319054589,
+    5744.308036984876,
+    5699.620537925512,
+    5698.049528058618
+   ],
+   "peak_mem_gib": 54.56281661987305,
+   "max_reserved_gib": 76.728515625,
+   "first_step_s": 66.53216157096904,
+   "cg_stats": {
+    "escape_guards": 6,
+    "ckpt_calls:template": 64,
+    "input_copies": 1527,
+    "shared_buf_MiB": 1374,
+    "captured_units": 186,
+    "capture_ms": 8511,
+    "F_replays": 8352,
+    "save_copies": 9896,
+    "escape_clones": 408,
+    "ckpt_calls:msa": 512,
+    "ckpt_calls:diffusion": 6240,
+    "bwd_input_copies": 19760,
+    "B_replays": 6768,
+    "grad_in_clones": 16576
+   },
+   "example": {
+    "file_id": "7y8u-assembly1",
+    "filepath": "('/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/y8/7y8u-assembly1.cif',)",
+    "full_num_tokens": 718,
+    "full_num_atoms": 5889,
+    "num_chains": 2,
+    "chain_ids": "A-B",
+    "resolution": 2.1,
+    "release_date": "2022-10-12",
+    "crop_tokens": 384,
+    "crop_atoms": 3136,
+    "tokens_by_type": {
+     "protein": 384,
+     "rna": 0,
+     "dna": 0,
+     "ligand": 0,
+     "metal_ion": 0
+    },
+    "crop_chains": 2,
+    "msa_rows": 2994,
+    "msa_rows_valid": 2994,
+    "templates": 4,
+    "templates_valid": 0,
+    "templates_nonzero": 4,
+    "resolved_atoms": 3136,
+    "crop_seed": 0
+   },
+   "msa_depth": 2994,
+   "num_atoms": 3136,
+   "num_templates": 4,
+   "trace": {
+    "step_wall_ms": 6254.08,
+    "gpu_busy_ms": 5251.75,
+    "gpu_idle_ms": 1000.62,
+    "kernels": 168790,
+    "kernels_in_graphs": 140470,
+    "cpu_launch_calls": 38336,
+    "launch_api_ms": 3256.124,
+    "host_issue_ms": 5665.423,
+    "blocked_in_sync_ms": 577.179,
+    "graph_launches": 1890,
+    "memcpy": 27143,
+    "memset": 8662
+   },
+   "families": {
+    "[CUDA graph] ATen native (eager)": {
+     "count": 95870,
+     "gpu_time_ms": 2008.251,
+     "launch_api_ms": 1858.542,
+     "launch_api_us_per_op": 19.39
+    },
+    "[CUDA graph] cuBLAS / cuBLASLt GEMM": {
+     "count": 33380,
+     "gpu_time_ms": 719.431,
+     "launch_api_ms": 0.0,
+     "launch_api_us_per_op": 0.0
+    },
+    "memcpy": {
+     "count": 27143,
+     "gpu_time_ms": 184.901,
+     "launch_api_ms": 267.542,
+     "launch_api_us_per_op": 9.86
+    },
+    "ATen native (eager)": {
+     "count": 19842,
+     "gpu_time_ms": 387.232,
+     "launch_api_ms": 823.425,
+     "launch_api_us_per_op": 41.5
+    },
+    "[CUDA graph] MegaFold Triton": {
+     "count": 10962,
+     "gpu_time_ms": 1707.605,
+     "launch_api_ms": 0.0,
+     "launch_api_us_per_op": 0.0
+    },
+    "memset": {
+     "count": 8662,
+     "gpu_time_ms": 7.621,
+     "launch_api_ms": 28.302,
+     "launch_api_us_per_op": 3.27
+    },
+    "Inductor Triton": {
+     "count": 3307,
+     "gpu_time_ms": 17.191,
+     "launch_api_ms": 144.172,
+     "launch_api_us_per_op": 43.6
+    },
+    "CUB / Thrust": {
+     "count": 2853,
+     "gpu_time_ms": 18.885,
+     "launch_api_ms": 38.177,
+     "launch_api_us_per_op": 13.38
+    },
+    "cuBLAS / cuBLASLt GEMM": {
+     "count": 1746,
+     "gpu_time_ms": 57.727,
+     "launch_api_ms": 88.807,
+     "launch_api_us_per_op": 50.86
+    },
+    "MegaFold Triton": {
+     "count": 524,
+     "gpu_time_ms": 141.51,
+     "launch_api_ms": 6.851,
+     "launch_api_us_per_op": 13.07
+    },
+    "[CUDA graph] Other": {
+     "count": 258,
+     "gpu_time_ms": 1.837,
+     "launch_api_ms": 0.0,
+     "launch_api_us_per_op": 0.0
+    },
+    "Triton (other, non-Inductor)": {
+     "count": 18,
+     "gpu_time_ms": 4.06,
+     "launch_api_ms": 0.142,
+     "launch_api_us_per_op": 7.87
+    },
+    "Other": {
+     "count": 17,
+     "gpu_time_ms": 0.023,
+     "launch_api_ms": 0.094,
+     "launch_api_us_per_op": 5.54
+    },
+    "cuSOLVER / linalg": {
+     "count": 13,
+     "gpu_time_ms": 0.218,
+     "launch_api_ms": 0.07,
+     "launch_api_us_per_op": 5.35
+    }
+   },
+   "sections": {
+    "Token transformer": {
+     "in_graph": 61536,
+     "aten": 44374,
+     "kernels": 69106,
+     "cublas": 20352,
+     "megafold": 4368,
+     "inductor": 12,
+     "gpu_ms": 978.2,
+     "launch_api_ms": 653.0,
+     "host_issue_ms": 975.6,
+     "cpu_launch_calls": 13539,
+     "gpu_idle_ms": 78.0
+    },
+    "Pairformer": {
+     "in_graph": 54096,
+     "aten": 42480,
+     "kernels": 54590,
+     "cublas": 6912,
+     "megafold": 5184,
+     "inductor": 14,
+     "gpu_ms": 2581.6,
+     "launch_api_ms": 1317.9,
+     "host_issue_ms": 1423.9,
+     "cpu_launch_calls": 1419,
+     "gpu_idle_ms": 52.0
+    },
+    "Atom encoder": {
+     "in_graph": 9048,
+     "aten": 6873,
+     "kernels": 9993,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "gpu_ms": 143.0,
+     "launch_api_ms": 73.2,
+     "host_issue_ms": 117.8,
+     "cpu_launch_calls": 1739,
+     "gpu_idle_ms": 16.5
+    },
+    "Atom decoder": {
+     "in_graph": 9048,
+     "aten": 6847,
+     "kernels": 9993,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "inductor": 26,
+     "gpu_ms": 142.1,
+     "launch_api_ms": 77.5,
+     "host_issue_ms": 122.6,
+     "cpu_launch_calls": 1713,
+     "gpu_idle_ms": 14.7
+    },
+    "EDM (noise, align, atom perm.)": {
+     "inductor": 1122,
+     "kernels": 8943,
+     "gpu_ms": 32.4,
+     "launch_api_ms": 65.2,
+     "host_issue_ms": 406.8,
+     "cpu_launch_calls": 9574,
+     "gpu_idle_ms": 427.0,
+     "aten": 4964,
+     "other": 2832,
+     "cublas": 25
+    },
+    "MSA module": {
+     "in_graph": 5004,
+     "aten": 3934,
+     "kernels": 5175,
+     "cublas": 629,
+     "megafold": 544,
+     "inductor": 44,
+     "other": 24,
+     "gpu_ms": 537.2,
+     "launch_api_ms": 401.9,
+     "host_issue_ms": 477.1,
+     "cpu_launch_calls": 466,
+     "gpu_idle_ms": 30.4
+    },
+    "Diffusion cond. + glue": {
+     "inductor": 1559,
+     "kernels": 4137,
+     "cublas": 981,
+     "aten": 1324,
+     "gpu_ms": 115.3,
+     "launch_api_ms": 42.7,
+     "host_issue_ms": 278.2,
+     "cpu_launch_calls": 4399,
+     "gpu_idle_ms": 85.0,
+     "megafold": 260,
+     "other": 13
+    },
+    "Confidence head": {
+     "aten": 1301,
+     "kernels": 2005,
+     "cublas": 398,
+     "megafold": 228,
+     "inductor": 63,
+     "other": 15,
+     "gpu_ms": 177.7,
+     "launch_api_ms": 21.2,
+     "host_issue_ms": 206.9,
+     "cpu_launch_calls": 2221,
+     "gpu_idle_ms": 71.9
+    },
+    "Template embedder": {
+     "in_graph": 1738,
+     "aten": 1427,
+     "kernels": 1859,
+     "cublas": 217,
+     "megafold": 174,
+     "inductor": 41,
+     "gpu_ms": 293.0,
+     "launch_api_ms": 112.4,
+     "host_issue_ms": 194.0,
+     "cpu_launch_calls": 155,
+     "gpu_idle_ms": 32.5
+    },
+    "Loss": {
+     "aten": 1430,
+     "kernels": 1590,
+     "cublas": 81,
+     "inductor": 79,
+     "gpu_ms": 124.7,
+     "launch_api_ms": 11.6,
+     "host_issue_ms": 59.7,
+     "cpu_launch_calls": 1673,
+     "gpu_idle_ms": 12.9
+    },
+    "Optimizer + clip": {
+     "aten": 560,
+     "kernels": 560,
+     "gpu_ms": 17.3,
+     "launch_api_ms": 192.2,
+     "host_issue_ms": 264.2,
+     "cpu_launch_calls": 560,
+     "gpu_idle_ms": 0.9
+    },
+    "Embedders / other": {
+     "aten": 198,
+     "kernels": 839,
+     "gpu_ms": 114.0,
+     "launch_api_ms": 287.4,
+     "host_issue_ms": 1138.7,
+     "cpu_launch_calls": 878,
+     "gpu_idle_ms": 178.9,
+     "other": 41,
+     "inductor": 347,
+     "cublas": 227,
+     "megafold": 26
+    }
+   }
+  },
+  "cgnomsa": {
+   "step_ms_mean": 5813.3981847786345,
+   "step_ms_min": 5659.367949003354,
+   "step_ms_all": [
+    66599.37676304253,
+    5883.786105026957,
+    6498.3143549761735,
+    5659.367949003354,
+    6238.474457000848,
+    5718.004890950397,
+    5669.82263996033,
+    5781.320986978244
+   ],
+   "peak_mem_gib": 50.69621181488037,
+   "max_reserved_gib": 63.97265625,
+   "first_step_s": 66.59937676304253,
+   "cg_stats": {
+    "escape_guards": 5,
+    "ckpt_calls:template": 64,
+    "input_copies": 1340,
+    "shared_buf_MiB": 738,
+    "captured_units": 170,
+    "capture_ms": 7722,
+    "F_replays": 7840,
+    "save_copies": 8968,
+    "escape_clones": 408,
+    "ckpt_calls:diffusion": 6240,
+    "bwd_input_copies": 19504,
+    "B_replays": 6640,
+    "grad_in_clones": 16384
+   },
+   "example": {
+    "file_id": "7y8u-assembly1",
+    "filepath": "('/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/y8/7y8u-assembly1.cif',)",
+    "full_num_tokens": 718,
+    "full_num_atoms": 5889,
+    "num_chains": 2,
+    "chain_ids": "A-B",
+    "resolution": 2.1,
+    "release_date": "2022-10-12",
+    "crop_tokens": 384,
+    "crop_atoms": 3136,
+    "tokens_by_type": {
+     "protein": 384,
+     "rna": 0,
+     "dna": 0,
+     "ligand": 0,
+     "metal_ion": 0
+    },
+    "crop_chains": 2,
+    "msa_rows": 2994,
+    "msa_rows_valid": 2994,
+    "templates": 4,
+    "templates_valid": 0,
+    "templates_nonzero": 4,
+    "resolved_atoms": 3136,
+    "crop_seed": 0
+   },
+   "msa_depth": 2994,
+   "num_atoms": 3136,
+   "num_templates": 4
+  },
+  "check": {
+   "noise_floor": {
+    "loss_a": 7.117619514465332,
+    "loss_b": 7.117619514465332,
+    "grad_rel": 0.0010093244491145015,
+    "missing": 0
+   },
+   "capture_step": {
+    "loss_a": 7.117619514465332,
+    "loss_b": 7.117619514465332,
+    "grad_rel": 0.000995745649561286,
+    "missing": 0
+   },
+   "replay_step": {
+    "loss_a": 7.117619514465332,
+    "loss_b": 7.117620468139648,
+    "grad_rel": 0.001000341260805726,
+    "missing": 0
+   }
+  },
+  "checknomsa": {
+   "noise_floor": {
+    "loss_a": 7.117620468139648,
+    "loss_b": 7.117619514465332,
+    "grad_rel": 0.0009965674253180623,
+    "missing": 0
+   },
+   "capture_step": {
+    "loss_a": 7.117620468139648,
+    "loss_b": 7.11761999130249,
+    "grad_rel": 0.0010005573276430368,
+    "missing": 0
+   },
+   "replay_step": {
+    "loss_a": 7.117620468139648,
+    "loss_b": 7.117619514465332,
+    "grad_rel": 0.0010068435221910477,
+    "missing": 0
+   }
+  }
+ },
+ "7xxb-assembly1": {
+  "base": {
+   "step_ms_mean": 10176.881503826007,
+   "step_ms_min": 9477.885883999988,
+   "step_ms_all": [
+    66897.50250300858,
+    10286.750238970853,
+    10595.803792006336,
+    10677.688990021124,
+    9477.885883999988,
+    10176.070615067147,
+    10228.353212005459,
+    10324.408818036318
+   ],
+   "peak_mem_gib": 42.15335512161255,
+   "max_reserved_gib": 48.7734375,
+   "first_step_s": 66.89750250300858,
+   "cg_stats": {},
+   "example": {
+    "file_id": "7xxb-assembly1",
+    "filepath": "('/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/xx/7xxb-assembly1.cif',)",
+    "full_num_tokens": 780,
+    "full_num_atoms": 5898,
+    "num_chains": 2,
+    "chain_ids": "A-B",
+    "resolution": -1.0,
+    "release_date": "2022-08-10",
+    "crop_tokens": 384,
+    "crop_atoms": 2891,
+    "tokens_by_type": {
+     "protein": 371,
+     "rna": 0,
+     "dna": 0,
+     "ligand": 13,
+     "metal_ion": 0
+    },
+    "crop_chains": 1,
+    "msa_rows": 7338,
+    "msa_rows_valid": 7338,
+    "templates": 0,
+    "templates_valid": 0,
+    "templates_nonzero": 0,
+    "resolved_atoms": null,
+    "crop_seed": 5
+   },
+   "msa_depth": 7338,
+   "num_atoms": 2891,
+   "num_templates": 0,
+   "trace": {
+    "step_wall_ms": 13750.981,
+    "gpu_busy_ms": 5265.344,
+    "gpu_idle_ms": 8478.835,
+    "kernels": 165863,
+    "kernels_in_graphs": 0,
+    "cpu_launch_calls": 176365,
+    "launch_api_ms": 1835.706,
+    "host_issue_ms": 13613.59,
+    "blocked_in_sync_ms": 116.007,
+    "graph_launches": 0,
+    "memcpy": 5148,
+    "memset": 8688
+   },
+   "families": {
+    "ATen native (eager)": {
+     "count": 113065,
+     "gpu_time_ms": 2398.141,
+     "launch_api_ms": 1138.825,
+     "launch_api_us_per_op": 10.07
+    },
+    "cuBLAS / cuBLASLt GEMM": {
+     "count": 35067,
+     "gpu_time_ms": 853.227,
+     "launch_api_ms": 376.112,
+     "launch_api_us_per_op": 10.73
+    },
+    "MegaFold Triton": {
+     "count": 11490,
+     "gpu_time_ms": 1947.803,
+     "launch_api_ms": 143.859,
+     "launch_api_us_per_op": 12.52
+    },
+    "memset": {
+     "count": 8688,
+     "gpu_time_ms": 6.865,
+     "launch_api_ms": 78.935,
+     "launch_api_us_per_op": 9.09
+    },
+    "memcpy": {
+     "count": 5148,
+     "gpu_time_ms": 19.965,
+     "launch_api_ms": 26.089,
+     "launch_api_us_per_op": 5.07
+    },
+    "Inductor Triton": {
+     "count": 3210,
+     "gpu_time_ms": 15.972,
+     "launch_api_ms": 51.31,
+     "launch_api_us_per_op": 15.98
+    },
+    "CUB / Thrust": {
+     "count": 2725,
+     "gpu_time_ms": 17.612,
+     "launch_api_ms": 15.32,
+     "launch_api_us_per_op": 5.62
+    },
+    "Other": {
+     "count": 275,
+     "gpu_time_ms": 1.788,
+     "launch_api_ms": 5.063,
+     "launch_api_us_per_op": 18.41
+    },
+    "Triton (other, non-Inductor)": {
+     "count": 18,
+     "gpu_time_ms": 3.755,
+     "launch_api_ms": 0.131,
+     "launch_api_us_per_op": 7.3
+    },
+    "cuSOLVER / linalg": {
+     "count": 13,
+     "gpu_time_ms": 0.217,
+     "launch_api_ms": 0.062,
+     "launch_api_us_per_op": 4.79
+    }
+   },
+   "sections": {
+    "Token transformer": {
+     "aten": 43102,
+     "kernels": 67834,
+     "cublas": 20352,
+     "megafold": 4368,
+     "inductor": 12,
+     "gpu_ms": 878.0,
+     "launch_api_ms": 650.1,
+     "host_issue_ms": 5173.9,
+     "cpu_launch_calls": 70714,
+     "gpu_idle_ms": 4279.6
+    },
+    "Pairformer": {
+     "aten": 41712,
+     "kernels": 53726,
+     "cublas": 6816,
+     "megafold": 5184,
+     "inductor": 14,
+     "gpu_ms": 2587.7,
+     "launch_api_ms": 559.1,
+     "host_issue_ms": 4355.5,
+     "cpu_launch_calls": 57902,
+     "gpu_idle_ms": 1758.2
+    },
+    "Atom encoder": {
+     "aten": 6717,
+     "kernels": 9837,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "gpu_ms": 123.8,
+     "launch_api_ms": 98.1,
+     "host_issue_ms": 614.9,
+     "cpu_launch_calls": 10605,
+     "gpu_idle_ms": 490.5
+    },
+    "Atom decoder": {
+     "aten": 6691,
+     "kernels": 9837,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "inductor": 26,
+     "gpu_ms": 123.5,
+     "launch_api_ms": 98.3,
+     "host_issue_ms": 611.4,
+     "cpu_launch_calls": 10605,
+     "gpu_idle_ms": 460.5
+    },
+    "EDM (noise, align, atom perm.)": {
+     "inductor": 1060,
+     "kernels": 8586,
+     "gpu_ms": 29.7,
+     "launch_api_ms": 56.6,
+     "host_issue_ms": 338.0,
+     "cpu_launch_calls": 9206,
+     "gpu_idle_ms": 359.4,
+     "aten": 4780,
+     "other": 2721,
+     "cublas": 25
+    },
+    "MSA module": {
+     "aten": 3874,
+     "kernels": 5155,
+     "cublas": 669,
+     "megafold": 544,
+     "inductor": 44,
+     "other": 24,
+     "gpu_ms": 931.0,
+     "launch_api_ms": 137.9,
+     "host_issue_ms": 557.0,
+     "cpu_launch_calls": 5719,
+     "gpu_idle_ms": 113.2
+    },
+    "Diffusion cond. + glue": {
+     "inductor": 1560,
+     "kernels": 4138,
+     "cublas": 981,
+     "aten": 1324,
+     "gpu_ms": 113.4,
+     "launch_api_ms": 36.0,
+     "host_issue_ms": 248.9,
+     "cpu_launch_calls": 4400,
+     "gpu_idle_ms": 143.2,
+     "megafold": 260,
+     "other": 13
+    },
+    "Confidence head": {
+     "aten": 1325,
+     "kernels": 2005,
+     "cublas": 398,
+     "megafold": 232,
+     "inductor": 35,
+     "other": 15,
+     "gpu_ms": 177.7,
+     "launch_api_ms": 21.6,
+     "host_issue_ms": 151.7,
+     "cpu_launch_calls": 2221,
+     "gpu_idle_ms": 18.4
+    },
+    "Template embedder": {
+     "aten": 1353,
+     "kernels": 1773,
+     "cublas": 215,
+     "megafold": 174,
+     "inductor": 31,
+     "gpu_ms": 78.3,
+     "launch_api_ms": 89.5,
+     "host_issue_ms": 284.1,
+     "cpu_launch_calls": 1922,
+     "gpu_idle_ms": 175.4
+    },
+    "Loss": {
+     "aten": 1430,
+     "kernels": 1590,
+     "cublas": 81,
+     "inductor": 79,
+     "gpu_ms": 107.2,
+     "launch_api_ms": 11.2,
+     "host_issue_ms": 82.6,
+     "cpu_launch_calls": 1660,
+     "gpu_idle_ms": 38.9
+    },
+    "Optimizer + clip": {
+     "aten": 560,
+     "kernels": 560,
+     "gpu_ms": 17.3,
+     "launch_api_ms": 2.7,
+     "host_issue_ms": 86.4,
+     "cpu_launch_calls": 560,
+     "gpu_idle_ms": 0.8
+    },
+    "Embedders / other": {
+     "aten": 197,
+     "kernels": 822,
+     "gpu_ms": 97.7,
+     "launch_api_ms": 74.6,
+     "host_issue_ms": 1109.3,
+     "cpu_launch_calls": 851,
+     "gpu_idle_ms": 640.8,
+     "other": 24,
+     "inductor": 349,
+     "cublas": 226,
+     "megafold": 26
+    }
+   }
+  },
+  "cgnomsa": {
+   "step_ms_mean": 5977.553856594022,
+   "step_ms_min": 5817.8777159773745,
+   "step_ms_all": [
+    64711.92736295052,
+    5954.904715006705,
+    5906.704037974123,
+    6593.067476002034,
+    5817.8777159773745,
+    5821.276524977293,
+    5824.97247599531,
+    5830.575090018101
+   ],
+   "peak_mem_gib": 51.720426082611084,
+   "max_reserved_gib": 65.0234375,
+   "first_step_s": 64.71192736295052,
+   "cg_stats": {
+    "escape_guards": 5,
+    "ckpt_calls:template": 64,
+    "input_copies": 1340,
+    "shared_buf_MiB": 563,
+    "captured_units": 170,
+    "capture_ms": 7322,
+    "F_replays": 7840,
+    "save_copies": 8968,
+    "escape_clones": 408,
+    "ckpt_calls:diffusion": 6240,
+    "bwd_input_copies": 19504,
+    "B_replays": 6640,
+    "grad_in_clones": 16384
+   },
+   "example": {
+    "file_id": "7xxb-assembly1",
+    "filepath": "('/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/xx/7xxb-assembly1.cif',)",
+    "full_num_tokens": 780,
+    "full_num_atoms": 5898,
+    "num_chains": 2,
+    "chain_ids": "A-B",
+    "resolution": -1.0,
+    "release_date": "2022-08-10",
+    "crop_tokens": 384,
+    "crop_atoms": 2891,
+    "tokens_by_type": {
+     "protein": 371,
+     "rna": 0,
+     "dna": 0,
+     "ligand": 13,
+     "metal_ion": 0
+    },
+    "crop_chains": 1,
+    "msa_rows": 7338,
+    "msa_rows_valid": 7338,
+    "templates": 0,
+    "templates_valid": 0,
+    "templates_nonzero": 0,
+    "resolved_atoms": null,
+    "crop_seed": 5
+   },
+   "msa_depth": 7338,
+   "num_atoms": 2891,
+   "num_templates": 0,
+   "trace": {
+    "step_wall_ms": 6321.873,
+    "gpu_busy_ms": 5379.756,
+    "gpu_idle_ms": 940.222,
+    "kernels": 168423,
+    "kernels_in_graphs": 135422,
+    "cpu_launch_calls": 43232,
+    "launch_api_ms": 3085.964,
+    "host_issue_ms": 5756.47,
+    "blocked_in_sync_ms": 554.013,
+    "graph_launches": 1810,
+    "memcpy": 26537,
+    "memset": 8666
+   },
+   "families": {
+    "[CUDA graph] ATen native (eager)": {
+     "count": 91998,
+     "gpu_time_ms": 1629.062,
+     "launch_api_ms": 1212.273,
+     "launch_api_us_per_op": 13.18
+    },
+    "[CUDA graph] cuBLAS / cuBLASLt GEMM": {
+     "count": 32772,
+     "gpu_time_ms": 629.617,
+     "launch_api_ms": 0.0,
+     "launch_api_us_per_op": 0.0
+    },
+    "memcpy": {
+     "count": 26537,
+     "gpu_time_ms": 165.322,
+     "launch_api_ms": 231.619,
+     "launch_api_us_per_op": 8.73
+    },
+    "ATen native (eager)": {
+     "count": 23421,
+     "gpu_time_ms": 756.369,
+     "launch_api_ms": 1206.204,
+     "launch_api_us_per_op": 51.5
+    },
+    "[CUDA graph] MegaFold Triton": {
+     "count": 10418,
+     "gpu_time_ms": 1441.715,
+     "launch_api_ms": 0.0,
+     "launch_api_us_per_op": 0.0
+    },
+    "memset": {
+     "count": 8666,
+     "gpu_time_ms": 7.814,
+     "launch_api_ms": 165.003,
+     "launch_api_us_per_op": 19.04
+    },
+    "Inductor Triton": {
+     "count": 3284,
+     "gpu_time_ms": 16.313,
+     "launch_api_ms": 58.716,
+     "launch_api_us_per_op": 17.88
+    },
+    "CUB / Thrust": {
+     "count": 2725,
+     "gpu_time_ms": 17.763,
+     "launch_api_ms": 14.114,
+     "launch_api_us_per_op": 5.18
+    },
+    "cuBLAS / cuBLASLt GEMM": {
+     "count": 2431,
+     "gpu_time_ms": 229.03,
+     "launch_api_ms": 145.853,
+     "launch_api_us_per_op": 60.0
+    },
+    "MegaFold Triton": {
+     "count": 1068,
+     "gpu_time_ms": 485.709,
+     "launch_api_ms": 48.391,
+     "launch_api_us_per_op": 45.31
+    },
+    "[CUDA graph] Other": {
+     "count": 234,
+     "gpu_time_ms": 1.652,
+     "launch_api_ms": 0.0,
+     "launch_api_us_per_op": 0.0
+    },
+    "Other": {
+     "count": 41,
+     "gpu_time_ms": 0.118,
+     "launch_api_ms": 3.587,
+     "launch_api_us_per_op": 87.48
+    },
+    "Triton (other, non-Inductor)": {
+     "count": 18,
+     "gpu_time_ms": 3.758,
+     "launch_api_ms": 0.137,
+     "launch_api_us_per_op": 7.61
+    },
+    "cuSOLVER / linalg": {
+     "count": 13,
+     "gpu_time_ms": 0.218,
+     "launch_api_ms": 0.069,
+     "launch_api_us_per_op": 5.27
+    }
+   },
+   "sections": {
+    "Token transformer": {
+     "in_graph": 61536,
+     "aten": 44374,
+     "kernels": 69106,
+     "cublas": 20352,
+     "megafold": 4368,
+     "inductor": 12,
+     "gpu_ms": 981.8,
+     "launch_api_ms": 634.1,
+     "host_issue_ms": 924.9,
+     "cpu_launch_calls": 13539,
+     "gpu_idle_ms": 75.8
+    },
+    "Pairformer": {
+     "in_graph": 54096,
+     "aten": 42480,
+     "kernels": 54590,
+     "cublas": 6912,
+     "megafold": 5184,
+     "inductor": 14,
+     "gpu_ms": 2585.6,
+     "launch_api_ms": 1031.0,
+     "host_issue_ms": 1134.9,
+     "cpu_launch_calls": 1419,
+     "gpu_idle_ms": 65.5
+    },
+    "Atom encoder": {
+     "in_graph": 9048,
+     "aten": 6873,
+     "kernels": 9993,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "gpu_ms": 135.7,
+     "launch_api_ms": 92.6,
+     "host_issue_ms": 134.0,
+     "cpu_launch_calls": 1739,
+     "gpu_idle_ms": 16.1
+    },
+    "Atom decoder": {
+     "in_graph": 9048,
+     "aten": 6847,
+     "kernels": 9993,
+     "cublas": 2652,
+     "megafold": 351,
+     "other": 117,
+     "inductor": 26,
+     "gpu_ms": 134.8,
+     "launch_api_ms": 100.9,
+     "host_issue_ms": 142.1,
+     "cpu_launch_calls": 1713,
+     "gpu_idle_ms": 14.3
+    },
+    "EDM (noise, align, atom perm.)": {
+     "inductor": 1060,
+     "kernels": 8586,
+     "gpu_ms": 29.8,
+     "launch_api_ms": 57.4,
+     "host_issue_ms": 360.1,
+     "cpu_launch_calls": 9206,
+     "gpu_idle_ms": 378.1,
+     "aten": 4780,
+     "other": 2721,
+     "cublas": 25
+    },
+    "MSA module": {
+     "aten": 3874,
+     "kernels": 5155,
+     "cublas": 669,
+     "megafold": 544,
+     "inductor": 44,
+     "other": 24,
+     "gpu_ms": 923.7,
+     "launch_api_ms": 953.1,
+     "host_issue_ms": 1430.9,
+     "cpu_launch_calls": 5719,
+     "gpu_idle_ms": 34.3
+    },
+    "Diffusion cond. + glue": {
+     "inductor": 1609,
+     "kernels": 4223,
+     "cublas": 1017,
+     "aten": 1324,
+     "gpu_ms": 114.7,
+     "launch_api_ms": 52.3,
+     "host_issue_ms": 278.4,
+     "cpu_launch_calls": 4461,
+     "gpu_idle_ms": 84.2,
+     "megafold": 260,
+     "other": 13
+    },
+    "Confidence head": {
+     "aten": 1301,
+     "kernels": 2005,
+     "cublas": 398,
+     "megafold": 228,
+     "inductor": 63,
+     "other": 15,
+     "gpu_ms": 177.7,
+     "launch_api_ms": 18.8,
+     "host_issue_ms": 145.4,
+     "cpu_launch_calls": 2221,
+     "gpu_idle_ms": 17.3
+    },
+    "Template embedder": {
+     "in_graph": 1694,
+     "aten": 1379,
+     "kernels": 1801,
+     "cublas": 217,
+     "megafold": 174,
+     "inductor": 31,
+     "gpu_ms": 77.6,
+     "launch_api_ms": 11.7,
+     "host_issue_ms": 91.4,
+     "cpu_launch_calls": 145,
+     "gpu_idle_ms": 32.2
+    },
+    "Loss": {
+     "aten": 1430,
+     "kernels": 1590,
+     "cublas": 81,
+     "inductor": 79,
+     "gpu_ms": 107.4,
+     "launch_api_ms": 10.3,
+     "host_issue_ms": 55.4,
+     "cpu_launch_calls": 1660,
+     "gpu_idle_ms": 12.2
+    },
+    "Optimizer + clip": {
+     "aten": 560,
+     "kernels": 560,
+     "gpu_ms": 17.3,
+     "launch_api_ms": 48.1,
+     "host_issue_ms": 114.9,
+     "cpu_launch_calls": 560,
+     "gpu_idle_ms": 0.8
+    },
+    "Embedders / other": {
+     "aten": 197,
+     "kernels": 821,
+     "gpu_ms": 98.5,
+     "launch_api_ms": 75.7,
+     "host_issue_ms": 944.0,
+     "cpu_launch_calls": 850,
+     "gpu_idle_ms": 209.5,
+     "other": 24,
+     "inductor": 346,
+     "cublas": 228,
+     "megafold": 26
+    }
+   }
+  },
+  "cgES": {
+   "step_ms_mean": 5849.677009601146,
+   "step_ms_min": 5836.982951965183,
+   "step_ms_all": [
+    67960.88031202089,
+    5995.308268989902,
+    5934.551560028922,
+    5836.982951965183,
+    5845.423782011494,
+    5853.727145004086,
+    5856.633617018815,
+    5855.6175520061515
+   ],
+   "peak_mem_gib": 58.94033336639404,
+   "max_reserved_gib": 74.494140625,
+   "first_step_s": 67.96088031202089,
+   "cg_stats": {
+    "escape_guards": 6,
+    "ckpt_calls:template": 64,
+    "input_copies": 1527,
+    "shared_buf_MiB": 1808,
+    "captured_units": 186,
+    "capture_ms": 10542,
+    "F_replays": 8352,
+    "save_copies": 9896,
+    "escape_clones": 408,
+    "ckpt_calls:msa": 512,
+    "ckpt_calls:diffusion": 6240,
+    "bwd_input_copies": 19760,
+    "B_replays": 6768,
+    "grad_in_clones": 16576
+   },
+   "example": {
+    "file_id": "7xxb-assembly1",
+    "filepath": "('/work/hdd/bcjw/akadam2/megafold_data/pdb_data/val_mmcifs/xx/7xxb-assembly1.cif',)",
+    "full_num_tokens": 780,
+    "full_num_atoms": 5898,
+    "num_chains": 2,
+    "chain_ids": "A-B",
+    "resolution": -1.0,
+    "release_date": "2022-08-10",
+    "crop_tokens": 384,
+    "crop_atoms": 2891,
+    "tokens_by_type": {
+     "protein": 371,
+     "rna": 0,
+     "dna": 0,
+     "ligand": 13,
+     "metal_ion": 0
+    },
+    "crop_chains": 1,
+    "msa_rows": 7338,
+    "msa_rows_valid": 7338,
+    "templates": 0,
+    "templates_valid": 0,
+    "templates_nonzero": 0,
+    "resolved_atoms": null,
+    "crop_seed": 5
+   },
+   "msa_depth": 7338,
+   "num_atoms": 2891,
+   "num_templates": 0
+  },
+  "check": {
+   "noise_floor": {
+    "loss_a": 7.222130298614502,
+    "loss_b": 7.222129821777344,
+    "grad_rel": 0.0015656370669603348,
+    "missing": 0
+   },
+   "capture_step": {
+    "loss_a": 7.222130298614502,
+    "loss_b": 7.222114562988281,
+    "grad_rel": 0.0016168822767212987,
+    "missing": 0
+   },
+   "replay_step": {
+    "loss_a": 7.222130298614502,
+    "loss_b": 7.22213077545166,
+    "grad_rel": 0.001566168386489153,
+    "missing": 0
+   }
+  },
+  "checknomsa": {
+   "noise_floor": {
+    "loss_a": 7.222129821777344,
+    "loss_b": 7.222130298614502,
+    "grad_rel": 0.0010540703078731894,
+    "missing": 0
+   },
+   "capture_step": {
+    "loss_a": 7.222129821777344,
+    "loss_b": 7.222102165222168,
+    "grad_rel": 0.001616535009816289,
+    "missing": 0
+   },
+   "replay_step": {
+    "loss_a": 7.222129821777344,
+    "loss_b": 7.222102165222168,
+    "grad_rel": 0.001619027927517891,
+    "missing": 0
+   }
+  }
+ }
+}
